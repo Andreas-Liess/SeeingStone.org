@@ -30,16 +30,18 @@
         <span class="brand-name">Schwerkraft</span>
       </a>
       <nav aria-label="Main">
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
           <li><a href="#product">Product</a></li>
           <li><a href="#privacy">Privacy</a></li>
           <li><a href="#approach">Approach</a></li>
           <li><a href="#founder">Founder</a></li>
+          <li class="nav-cta-mobile"><a href="#contact">Stay in touch</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <a class="lang" href="/de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
+        <span class="lang-switch"><span class="lang is-current" aria-current="true">EN</span><span class="lang-sep" aria-hidden="true">/</span><a class="lang" href="/de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></span>
         <a class="btn btn-primary btn-sm" href="#contact">Stay in touch</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
     </div>
   </header>
@@ -114,10 +116,6 @@
                       <button type="button" class="finding-link" data-show="daniel">3 sources →</button>
                     </li>
                   </ol>
-                  <div class="best-move">
-                    <p class="eyebrow">Best move</p>
-                    <p>Lead with the DPA and discount before they ask.</p>
-                  </div>
                 </div>
 
                 <aside class="meeting" aria-label="The meeting">
@@ -142,6 +140,10 @@
                     <div><span class="v num">3</span><span class="k">PDFs</span></div>
                   </div>
                 </aside>
+                <div class="best-move">
+                  <p class="eyebrow">Best move</p>
+                  <p>Lead with the DPA and discount before they ask.</p>
+                </div>
               </div>
             </div>
 
@@ -153,8 +155,7 @@
                 <span><b>7</b> email threads</span>
                 <span><b>3</b> PDF attachments</span>
                 <span><b>2</b> calendar entries</span>
-                <span><b>1</b> contact record</span>
-                <span><b>1</b> old proposal</span>
+                <span><b>2</b> contacts</span>
               </div>
               <div class="ev-filter" data-filter hidden>
                 <span>Showing sources for <strong data-filter-label>—</strong></span>
@@ -175,6 +176,7 @@
                     <tr data-group="daniel"><td class="ev-date">07</td><td class="ev-type">CONTACT</td><td class="ev-src">Daniel Kraus</td><td class="ev-date">—</td><td class="ev-who">Finance</td><td class="ev-signal">Finance approver. Appears in one earlier thread about invoice errors.</td><td><span class="st st-open">NEW</span></td></tr>
                     <tr data-group="context"><td class="ev-date">08</td><td class="ev-type">EMAIL</td><td class="ev-src">“Renewal terms — Q2”</td><td class="ev-date">04 Nov</td><td class="ev-who">Monica</td><td class="ev-signal">Asked for updated pricing before the next call.</td><td><span class="st st-open">OPEN</span></td></tr>
                     <tr data-group="context"><td class="ev-date">09</td><td class="ev-type">CONTACT</td><td class="ev-src">Monica Weber</td><td class="ev-date">—</td><td class="ev-who">Client</td><td class="ev-signal">Main relationship owner. Positive on the product.</td><td><span class="st st-ok">ACTIVE</span></td></tr>
+                  <tr class="ev-more"><td class="ev-date">+5</td><td class="ev-type">MORE</td><td class="ev-src" colspan="5">4 older email threads and 1 calendar entry — not relevant for this call.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -200,7 +202,6 @@
           <li><span>03</span>What changed.</li>
           <li><span>04</span>What to do next.</li>
         </ul>
-        <p class="statement-note">Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in inboxes, folders, attachments, PDFs, calendar entries, and old threads. Schwerkraft makes that memory usable again.</p>
       </div>
     </section>
 
@@ -210,6 +211,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">What it does</p>
           <h2 class="h2" id="product-title">Four ways Schwerkraft makes old data useful.</h2>
+          <p class="lead">Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in inboxes, folders, attachments, PDFs, calendar entries, and old threads. Schwerkraft makes that memory usable again.</p>
         </div>
 
         <div class="cap-grid">
@@ -228,8 +230,11 @@
                 <li><span>Email threads</span><span class="sv-bar"><i class="w-100"></i></span><span class="n">7</span></li>
                 <li><span>PDF attachments</span><span class="sv-bar"><i class="w-43"></i></span><span class="n">3</span></li>
                 <li><span>Calendar entries</span><span class="sv-bar"><i class="w-29"></i></span><span class="n">2</span></li>
-                <li><span>Contact record</span><span class="sv-bar"><i class="w-14"></i></span><span class="n">1</span></li>
-                <li><span>Old proposal</span><span class="sv-bar"><i class="w-14"></i></span><span class="n">1</span></li>
+                <li><span>Contacts</span><span class="sv-bar"><i class="w-29"></i></span><span class="n">2</span></li>
+              </ul>
+              <ul class="sv-hits">
+                <li><span class="t">EMAIL</span><span>“Security questionnaire / DPA”<small>You promised the revised DPA by Friday.</small></span><span class="d">08 Nov</span></li>
+                <li><span class="t">PDF</span><span>Proposal_Q2_Renewal.pdf<small>12% renewal discount if signed before month-end.</small></span><span class="d">30 Oct</span></li>
               </ul>
             </div>
           </article>
@@ -253,13 +258,13 @@
                     <circle cx="170" cy="98" r="17"/><text class="init" x="170" y="102" text-anchor="middle">YOU</text>
                   </g>
                   <g class="node" tabindex="0" data-why="<b>Monica Weber.</b> Main relationship owner. Positive on the product, waiting on pricing and the revised DPA.">
-                    <circle cx="74" cy="52" r="15"/><text class="init" x="74" y="56" text-anchor="middle">MW</text><text x="74" y="83" text-anchor="middle">Monica Weber</text>
+                    <circle cx="74" cy="52" r="15"/><text class="init" x="74" y="56" text-anchor="middle">MW</text><text x="74" y="29" text-anchor="middle">Monica Weber</text>
                   </g>
                   <g class="node new" tabindex="0" data-why="<b>Daniel Kraus.</b> Finance approver. New on tomorrow’s call. Linked to the earlier invoice errors.">
                     <circle cx="80" cy="150" r="15"/><text class="init" x="80" y="154" text-anchor="middle">DK</text><text x="80" y="181" text-anchor="middle">Daniel Kraus</text>
                   </g>
                   <g class="node" tabindex="0" data-why="<b>Markus Stein.</b> Introduced you to Monica. Worth a short thank-you once the renewal is signed.">
-                    <circle cx="270" cy="56" r="15"/><text class="init" x="270" y="60" text-anchor="middle">MS</text><text x="270" y="87" text-anchor="middle">Markus Stein</text>
+                    <circle cx="270" cy="56" r="15"/><text class="init" x="270" y="60" text-anchor="middle">MS</text><text x="270" y="33" text-anchor="middle">Markus Stein</text>
                   </g>
                   <g class="node" tabindex="0" data-why="<b>Elena Rossi.</b> Handled the last technical complaint. Knows the history behind the invoice errors.">
                     <circle cx="268" cy="146" r="15"/><text class="init" x="268" y="150" text-anchor="middle">ER</text><text x="268" y="177" text-anchor="middle">Elena Rossi</text>
@@ -457,6 +462,7 @@
             <h3 class="h3">Get early access</h3>
             <p>Early access is reviewed by hand. You hear from me when there is real progress — nothing else.</p>
             <a class="btn btn-primary" href="mailto:andreas@schwerkraft.tech?subject=Early%20access%20%E2%80%94%20Schwerkraft&amp;body=Please%20keep%20me%20posted%20about%20Schwerkraft." data-early-access>Get early access</a>
+            <p class="fine">Opens your email app.</p>
           </div>
 
           <form class="option reveal" data-need-form action="mailto:andreas@schwerkraft.tech" method="get" enctype="text/plain">
@@ -475,6 +481,7 @@
         <div class="contact-trust reveal">
           <p>Conversations stay confidential. Logos or testimonials are never expected.</p>
           <p>This website sets no cookies, uses no tracking and loads nothing from third parties.</p>
+          <div class="verify"><button type="button" class="copy-btn" data-verify>Check this page</button><output class="verify-out" data-verify-out aria-live="polite"></output></div>
         </div>
       </div>
     </section>

@@ -26,7 +26,10 @@
       copied: "Copied",
       copy: "Copy",
       copiedStatus: "Email address copied.",
-      needSubject: "What I need — Schwerkraft"
+      needSubject: "What I need — Schwerkraft",
+      evAll: "Evidence · 14 matches from 4 source types",
+      evGroup: "Evidence · {n} sources for {g}",
+      verify: "Checked in your browser just now: {c} cookies · {x} requests to other servers."
     },
     de: {
       thinking: [
@@ -43,7 +46,10 @@
       copied: "Kopiert",
       copy: "Kopieren",
       copiedStatus: "E-Mail-Adresse kopiert.",
-      needSubject: "Was ich brauche — Schwerkraft"
+      needSubject: "Was ich brauche — Schwerkraft",
+      evAll: "Belege · 14 Treffer aus 4 Quellenarten",
+      evGroup: "Belege · {n} Quellen für {g}",
+      verify: "Soeben in Ihrem Browser geprüft: {c} Cookies · {x} Anfragen an fremde Server."
     }
   };
   var T = TEXT[lang] || TEXT.en;
@@ -54,6 +60,20 @@
     var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    nav.querySelectorAll(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -118,6 +138,13 @@
       if (thinkingText) { thinkingText.classList.remove("is-changing"); thinkingText.textContent = T.done; }
     };
     var later = function (fn, ms) { window.setTimeout(function () { if (!finished) fn(); }, ms); };
+    var status = function (view, group) {
+      if (!finished || !thinkingText) return;
+      if (view !== "evidence") { thinkingText.textContent = T.done; return; }
+      if (!group) { thinkingText.textContent = T.evAll; return; }
+      var n = demo.querySelectorAll('.ev-table tbody tr[data-group="' + group + '"]').length;
+      thinkingText.textContent = T.evGroup.replace("{n}", n).replace("{g}", T.groups[group] || group);
+    };
 
     var play = function () {
       if (!question || reduceMotion) { finish(); return; }
@@ -151,6 +178,7 @@
         finish();
         setFilter(null);
         setView(b.getAttribute("data-view"), false);
+        status(b.getAttribute("data-view"), null);
       });
     });
 
@@ -159,11 +187,12 @@
         finish();
         setView("evidence", true);
         setFilter(link.getAttribute("data-show"));
+        status("evidence", link.getAttribute("data-show"));
       });
     });
 
     var clear = demo.querySelector("[data-clear]");
-    if (clear) clear.addEventListener("click", function () { setFilter(null); });
+    if (clear) clear.addEventListener("click", function () { setFilter(null); status("evidence", null); });
 
     if ("IntersectionObserver" in window && !reduceMotion) {
       demo.classList.add("is-pending");
@@ -222,6 +251,21 @@
       var body = field ? field.value.trim() : "";
       var href = "mailto:" + email + "?subject=" + encodeURIComponent(T.needSubject) + (body ? "&body=" + encodeURIComponent(body) : "");
       window.location.href = href;
+    });
+  }
+  /* ---------- Check this page: verified in the visitor's own browser ---------- */
+  var vBtn = document.querySelector("[data-verify]");
+  var vOut = document.querySelector("[data-verify-out]");
+  if (vBtn && vOut) {
+    vBtn.addEventListener("click", function () {
+      var cookies = document.cookie ? document.cookie.split(";").filter(function (c) { return c.trim(); }).length : 0;
+      var foreign = 0;
+      if (window.performance && performance.getEntriesByType) {
+        performance.getEntriesByType("resource").forEach(function (r) {
+          try { if (new URL(r.name).origin !== window.location.origin) foreign += 1; } catch (e) { /* ignore */ }
+        });
+      }
+      vOut.textContent = T.verify.replace("{c}", cookies).replace("{x}", foreign);
     });
   }
 })();
