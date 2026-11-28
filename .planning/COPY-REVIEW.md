@@ -16,6 +16,8 @@ Part 1 lists the changes I recommend but have NOT made. Part 2 is the full recor
 | 7 | Outcome as a Service, 02 | Our engineers set it up… | I set it up… / We set it up… | Only if you work alone today. A lawyer may ask "which engineers?" |
 | 8 | Privacy eyebrow | Private data // your control | Private data · your control | "//" looks like code; nothing else on the site uses it. |
 | 9 | Founder caption | ICC International Commercial Mediation Competition, 2026 | keep, or add your role | Confirm it is correct and that you want ICC named. |
+| 10 | German version: card names | SEARCH · PEOPLE GRAPH · SIGNALS · NEXT ACTIONS (kept in English as product names) | keep, or SUCHE · PERSONENGRAPH · SIGNALE · NÄCHSTE SCHRITTE | You asked to keep product names. A German reader may expect German labels. Your call. |
+| 11 | Stay in touch, card 03 label | Tell us what you want Schwerkraft to remember. (DE: Sagen Sie uns, …) | Tell me what you want Schwerkraft to remember. (DE: Sagen Sie mir, …) | The card speaks as "I" ("Tell me what you need"); "us" in the next line clashes. |
 
 ## Part 1b — New wording I wrote (needs your OK too)
 

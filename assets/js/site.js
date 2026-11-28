@@ -25,6 +25,8 @@
       groups: { dpa: "the revised DPA", discount: "the missing discount", daniel: "Daniel from finance" },
       copied: "Copied",
       copy: "Copy",
+      menu: "Menu",
+      close: "Close",
       copiedStatus: "Email address copied.",
       needSubject: "What I need — Schwerkraft",
       evAll: "Evidence · 14 matches from 4 source types",
@@ -45,6 +47,8 @@
       groups: { dpa: "den überarbeiteten AVV", discount: "den fehlenden Rabatt", daniel: "Daniel aus dem Finanzbereich" },
       copied: "Kopiert",
       copy: "Kopieren",
+      menu: "Menü",
+      close: "Schließen",
       copiedStatus: "E-Mail-Adresse kopiert.",
       needSubject: "Was ich brauche — Schwerkraft",
       evAll: "Belege · 14 Treffer aus 4 Quellenarten",
@@ -67,8 +71,13 @@
   if (toggle && nav) {
     var setOpen = function (open) {
       nav.classList.toggle("is-open", open);
+      doc.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? T.close : T.menu;
     };
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target)) setOpen(false);
+    });
     toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
     nav.querySelectorAll(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
     document.addEventListener("keydown", function (e) {
@@ -188,6 +197,11 @@
         setView("evidence", true);
         setFilter(link.getAttribute("data-show"));
         status("evidence", link.getAttribute("data-show"));
+        var first = demo.querySelector(".ev-table tr.is-focus");
+        if (first) {
+          var r = first.getBoundingClientRect();
+          if (r.top < 90 || r.bottom > window.innerHeight) first.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        }
       });
     });
 
