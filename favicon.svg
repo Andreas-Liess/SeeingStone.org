@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 44 56 56">
-  <g transform="translate(38, 38)">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M14 12 H22 V17 H26 V12 H38 V17 H42 V12 H50 V24 H46 V48 H52 V56 H12 V48 H18 V24 H14 V12 Z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#17201B"/>
+  <g transform="translate(0, 0)">
+    <path fill="#FAFAF7" fill-rule="evenodd" d="M19 14 H25.5 V18 H28.8 V14 H35.2 V18 H38.5 V14 H45 V24 H41.75 V43.5 H46.6 V50 H17.4 V43.5 H22.25 V24 H19 V14 Z"/>
   </g>
 </svg>

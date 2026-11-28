@@ -1,245 +1,494 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Schwerkraft | Intelligence without surrendering your data</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css-new/main.css" />
-    <style>
-        /* Home Page Specifics - Ultra Minimal & Refined */
-        :root {
-            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schwerkraft — Intelligence without surrendering your data</title>
+  <meta name="description" content="When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.">
+  <link rel="canonical" href="https://www.schwerkraft.tech/">
+  <link rel="alternate" hreflang="en" href="https://www.schwerkraft.tech/">
+  <link rel="alternate" hreflang="de" href="https://www.schwerkraft.tech/de/">
+  <link rel="alternate" hreflang="x-default" href="https://www.schwerkraft.tech/">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Schwerkraft — Intelligence without surrendering your data">
+  <meta property="og:description" content="Schwerkraft finds the relationships hidden in your emails and documents. Your database lives on your device.">
+  <meta property="og:url" content="https://www.schwerkraft.tech/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body data-lang="en">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        .hero-minimal {
-            min-height: calc(100vh - 100px);
-            display: flex;
-            align-items: center;
-            position: relative;
-            background: radial-gradient(circle at 75% 35%, rgba(255, 255, 255, 0.015) 0%, rgba(10, 10, 10, 0) 50%),
-                        var(--color-bg-primary);
-            overflow: hidden;
-        }
-
-        .hero-minimal .content-split {
-            grid-template-columns: 1fr 1fr; /* Widen right side for product preview feel */
-            gap: var(--space-8); /* Reduced gap to bring columns closer */
-            align-items: center; /* Center vertically for integrated preview balance */
-        }
-
-        @media (max-width: 992px) {
-            .hero-minimal .content-split {
-                grid-template-columns: 1fr;
-                gap: var(--space-8);
-            }
-        }
-        
-        .hero-title-massive {
-            font-size: clamp(2rem, 3.8vw, 3rem); /* Reduced H1 size by 10-15% for calmer executive hierarchy */
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            margin-bottom: var(--space-4);
-            color: var(--color-white);
-        }
-        
-        .hero-lead {
-            font-size: 19px;
-            color: #D4D4D4;
-            line-height: 1.6;
-            max-width: 34rem;
-            margin-bottom: 0;
-        }
-
-        /* Refined Hero CTA Button overrides */
-        .hero-cta {
-            margin-top: 2rem;
-            margin-bottom: var(--space-4);
-            justify-content: flex-start;
-            margin-left: 0;
-        }
-
-        .hero-cta .btn {
-            font-size: 13px; /* Smaller labels and disciplined spacing */
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            padding: 10px 20px;
-            border: 1px solid transparent;
-            border-radius: var(--border-radius); /* 4px */
-            white-space: nowrap;
-        }
-
-        .hero-cta .btn-inverse {
-            background-color: var(--color-white);
-            color: var(--color-black);
-            border-color: var(--color-white);
-        }
-
-        .hero-cta .btn-inverse:hover {
-            background-color: transparent;
-            color: var(--color-white);
-            border-color: var(--color-white);
-        }
-
-        .hero-cta .btn-secondary-outline {
-            background-color: transparent;
-            color: var(--color-text-secondary);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .hero-cta .btn-secondary-outline:hover {
-            color: var(--color-white);
-            border-color: rgba(255, 255, 255, 0.35);
-            background-color: rgba(255, 255, 255, 0.02);
-        }
-
-        /* Demo Box Container - Refined product preview, integrated flat style */
-        .demo-window-container {
-            border: 1px solid rgba(255, 255, 255, 0.05); /* Very thin, integrated border */
-            border-radius: var(--border-radius); /* 4px */
-            background-color: var(--color-bg-primary); /* Blend seamlessly with iframe bg */
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 580px; /* Reduced height to feel integrated and balanced */
-            padding: 24px; /* Added breathing room around the iframe content */
-            box-sizing: border-box;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); /* Softer shadow to sit flat in layout */
-            transition: border-color var(--transition-base), box-shadow var(--transition-base);
-        }
-
-        .demo-window-container:hover {
-            border-color: rgba(255, 255, 255, 0.12); /* Subtle hover outline */
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-        }
-
-        @media (min-width: 993px) {
-            .demo-window-container {
-                margin-left: -24px; /* Move slightly left to anchor within the layout grid */
-            }
-        }
-        
-        /* Modal for Manifesto */
-        #manifesto-modal {
-            display: none;
-        }
-        #manifesto-modal.open {
-            display: flex;
-        }
-    </style>
-  </head>
-
-  <body>
-    <!-- Navigation -->
-    <nav class="nav">
-      <div class="nav-container">
-        <a href="index.html" class="nav-logo flex items-center gap-2">
-          <svg width="80" height="80" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g transform="translate(38, 38)">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M14 12 H22 V17 H26 V12 H38 V17 H42 V12 H50 V24 H46 V48 H52 V56 H12 V48 H18 V24 H14 V12 Z" fill="#ffffff"/>
-            </g>
-          </svg>
-          <span>Schwerkraft</span>
-        </a>
-        <div class="nav-menu">
-          <a href="index.html" class="nav-link active">Home</a>
-          <a href="pages/features/index.html" class="nav-link">Features</a>
-          <a href="pages/enterprise/index.html" class="nav-link">Why Schwerkraft</a>
-          <a href="pages/signup/index.html">
-            <button class="btn btn-primary btn-sm">Get Access</button>
-          </a>
-        </div>
-        <button class="nav-toggle" id="hamburger-btn">&#9776;</button>
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Schwerkraft — home">
+        <svg viewBox="12 12 40 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M14 12 H22 V17 H26 V12 H38 V17 H42 V12 H50 V24 H46 V48 H52 V56 H12 V48 H18 V24 H14 V12 Z"/></svg>
+        <span class="brand-name">Schwerkraft</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#product">Product</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#founder">Founder</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang" href="/de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Stay in touch</a>
       </div>
-    </nav>
+    </div>
+  </header>
 
-    <main>
-      <!-- Ultra-Minimal Hero -->
-      <section class="hero-minimal section-dark">
-        <div class="container">
-          <div class="content-split">
-            <!-- Left: Impact -->
-            <div class="text-left">
+  <main id="main">
 
-              <h1 class="hero-title-massive">
-                Intelligence without surrendering your data.
-              </h1>
-              
-              <p class="hero-lead">
-                When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.
-              </p>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>In development · Built with its first users</p>
+        <h1 class="display" id="hero-title">Intelligence without surrendering your data.</h1>
+        <p class="lead">When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#product">Explore Features <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#privacy">Security Architecture</a>
+        </div>
+      </div>
+    </section>
 
-              <div class="hero-cta justify-start mb-6">
-                <a href="pages/features/index.html" class="btn btn-inverse">Explore Features</a>
-                <a href="pages/enterprise/index.html" class="btn btn-secondary-outline">Security Architecture</a>
+    <!-- ============ PRODUCT WINDOW: brief first, evidence one click deeper ============ -->
+    <section class="stage" aria-label="Example: preparing a renewal call">
+      <div class="container">
+        <div class="window" data-demo>
+          <div class="window-bar">
+            <div class="window-title">
+              <svg viewBox="12 12 40 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M14 12 H22 V17 H26 V12 H38 V17 H42 V12 H50 V24 H46 V48 H52 V56 H12 V48 H18 V24 H14 V12 Z"/></svg>
+              <strong>Schwerkraft</strong><span class="sep hide-sm" aria-hidden="true">/</span><span class="hide-sm">Private workspace</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Depth">
+              <button type="button" data-view="brief" aria-pressed="true">Brief</button>
+              <button type="button" data-view="evidence" aria-pressed="false">Evidence</button>
+            </div>
+            <span class="local-pill"><span class="status-dot" aria-hidden="true"></span>On this device</span>
+          </div>
+
+          <div class="query">
+            <span class="query-label">Ask</span>
+            <p class="query-text"><span data-question>What should I know before Monica’s renewal call?</span><span class="caret" aria-hidden="true"></span></p>
+          </div>
+
+          <div class="thinking" data-thinking>
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="thinking-text" data-thinking-text>Brief ready · 14 sources checked on this device</span>
+          </div>
+
+          <div class="views">
+            <!-- BRIEF: the calm layer -->
+            <div class="view" data-panel="brief">
+              <div class="brief">
+                <div>
+                  <div class="brief-head">
+                    <p class="eyebrow">Before the call</p>
+                    <h3 class="h3">Go in prepared.</h3>
+                  </div>
+                  <ol class="findings">
+                    <li class="finding">
+                      <span class="finding-n">01</span>
+                      <p class="finding-main">Monica is still waiting for the revised DPA.</p>
+                      <p class="finding-sub">The file exists, but you never sent it.</p>
+                      <button type="button" class="finding-link" data-show="dpa">2 sources →</button>
+                    </li>
+                    <li class="finding">
+                      <span class="finding-n">02</span>
+                      <p class="finding-main">The contract is missing the <span class="hl">12%</span> discount.</p>
+                      <p class="finding-sub">The proposal has it. The draft does not.</p>
+                      <button type="button" class="finding-link" data-show="discount">2 sources →</button>
+                    </li>
+                    <li class="finding">
+                      <span class="finding-n">03</span>
+                      <p class="finding-main">Daniel from finance is joining.</p>
+                      <p class="finding-sub">Expect questions about earlier invoice errors.</p>
+                      <button type="button" class="finding-link" data-show="daniel">3 sources →</button>
+                    </li>
+                  </ol>
+                  <div class="best-move">
+                    <p class="eyebrow">Best move</p>
+                    <p>Lead with the DPA and discount before they ask.</p>
+                  </div>
+                </div>
+
+                <aside class="meeting" aria-label="The meeting">
+                  <div class="meeting-time">
+                    <span class="eyebrow">Tomorrow</span>
+                    <span class="big num">10:00</span>
+                  </div>
+                  <p class="meeting-title">Renewal call — Monica + Daniel</p>
+                  <ul class="people">
+                    <li class="person">
+                      <span class="avatar" aria-hidden="true">MW</span>
+                      <span><span class="person-name">Monica Weber</span><br><span class="person-role">Main relationship owner. Waiting on pricing and DPA.</span></span>
+                    </li>
+                    <li class="person">
+                      <span class="avatar is-new" aria-hidden="true">DK</span>
+                      <span><span class="person-name">Daniel Kraus<span class="tag">New</span></span><br><span class="person-role">Finance approver. One earlier thread about invoice errors.</span></span>
+                    </li>
+                  </ul>
+                  <div class="meeting-stats">
+                    <div><span class="v num">14</span><span class="k">matches</span></div>
+                    <div><span class="v num">7</span><span class="k">email threads</span></div>
+                    <div><span class="v num">3</span><span class="k">PDFs</span></div>
+                  </div>
+                </aside>
               </div>
             </div>
 
-            <!-- Right: The Evidence (Demo Box 1) -->
-            <div class="hide-mobile">
-              <div class="demo-window-container">
-
-                <iframe
-                  src="components/demo-box-1-home/index.html"
-                  id="demo-box-1-home"
-                  title="Before the Call Demo"
-                  style="width: 100%; height: 100%; border: none;"
-                ></iframe>
+            <!-- EVIDENCE: the dense layer -->
+            <div class="view evidence" data-panel="evidence" hidden>
+              <div class="ev-head">
+                <span>Query <b class="q">“Monica”</b></span>
+                <span><b>14</b> matches</span>
+                <span><b>7</b> email threads</span>
+                <span><b>3</b> PDF attachments</span>
+                <span><b>2</b> calendar entries</span>
+                <span><b>1</b> contact record</span>
+                <span><b>1</b> old proposal</span>
+              </div>
+              <div class="ev-filter" data-filter hidden>
+                <span>Showing sources for <strong data-filter-label>—</strong></span>
+                <button type="button" data-clear>Show all</button>
+              </div>
+              <div class="ev-scroll" tabindex="0" role="region" aria-label="Evidence table">
+                <table class="ev-table">
+                  <thead>
+                    <tr><th scope="col">#</th><th scope="col">Type</th><th scope="col">Source</th><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Signal</th><th scope="col">Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-group="dpa"><td class="ev-date">01</td><td class="ev-type">EMAIL</td><td class="ev-src">“Security questionnaire / DPA”</td><td class="ev-date">08 Nov</td><td class="ev-who">You → Monica</td><td class="ev-signal">Promise: “I will send the revised DPA by Friday.” No sent follow-up found.</td><td><span class="st st-open">OPEN</span></td></tr>
+                    <tr data-group="dpa"><td class="ev-date">02</td><td class="ev-type">PDF</td><td class="ev-src">DPA_Revised.pdf</td><td class="ev-date">11 Nov</td><td class="ev-who">You</td><td class="ev-signal">Exists locally. Not found in the sent thread.</td><td><span class="st st-open">NOT SENT</span></td></tr>
+                    <tr data-group="discount"><td class="ev-date">03</td><td class="ev-type">PDF</td><td class="ev-src">Proposal_Q2_Renewal.pdf</td><td class="ev-date">30 Oct</td><td class="ev-who">You → Monica</td><td class="ev-signal">12% renewal discount if signed before month-end.</td><td><span class="st">TERM</span></td></tr>
+                    <tr data-group="discount"><td class="ev-date">04</td><td class="ev-type">PDF</td><td class="ev-src">Contract_Draft_v4.pdf</td><td class="ev-date">06 Nov</td><td class="ev-who">Legal</td><td class="ev-signal">Does not include the 12% renewal discount.</td><td><span class="st st-risk">MISMATCH</span></td></tr>
+                    <tr data-group="daniel"><td class="ev-date">05</td><td class="ev-type">EMAIL</td><td class="ev-src">“Pilot feedback”</td><td class="ev-date">21 Oct</td><td class="ev-who">Monica, Daniel</td><td class="ev-signal">Two invoice errors flagged. Team wants to continue if finance approves the renewal.</td><td><span class="st st-risk">RISK</span></td></tr>
+                    <tr data-group="daniel"><td class="ev-date">06</td><td class="ev-type">CAL</td><td class="ev-src">“Renewal call — Monica + Daniel”</td><td class="ev-date">Tomorrow 10:00</td><td class="ev-who">Monica, Daniel, you</td><td class="ev-signal">Renewal decision call. Daniel is new in the invite.</td><td><span class="st">UPCOMING</span></td></tr>
+                    <tr data-group="daniel"><td class="ev-date">07</td><td class="ev-type">CONTACT</td><td class="ev-src">Daniel Kraus</td><td class="ev-date">—</td><td class="ev-who">Finance</td><td class="ev-signal">Finance approver. Appears in one earlier thread about invoice errors.</td><td><span class="st st-open">NEW</span></td></tr>
+                    <tr data-group="context"><td class="ev-date">08</td><td class="ev-type">EMAIL</td><td class="ev-src">“Renewal terms — Q2”</td><td class="ev-date">04 Nov</td><td class="ev-who">Monica</td><td class="ev-signal">Asked for updated pricing before the next call.</td><td><span class="st st-open">OPEN</span></td></tr>
+                    <tr data-group="context"><td class="ev-date">09</td><td class="ev-type">CONTACT</td><td class="ev-src">Monica Weber</td><td class="ev-date">—</td><td class="ev-who">Client</td><td class="ev-signal">Main relationship owner. Positive on the product.</td><td><span class="st st-ok">ACTIVE</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ev-foot">
+                <span>Sources: email · attachments · calendar · contacts</span>
+                <span class="ok">● Read on this device</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
-    </main>
+        <p class="stage-caption"><span>The brief first. The evidence one click deeper.</span><span class="mono">Press “Evidence” or any source link.</span></p>
+      </div>
+    </section>
 
-    <!-- Manifesto Modal (Hidden) -->
-    <div id="manifesto-modal" class="modal-overlay">
-        <div class="modal card-dark" style="max-width: 700px;">
-            <div class="modal-header">
-                <h3 class="modal-title text-orange">THE PEOPLE LAYER</h3>
-                <button onclick="toggleManifesto()" class="modal-close">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p class="mb-4 text-white text-lg">Your business already has the answers.</p>
-                <p class="mb-4 text-secondary">They are buried in emails, PDFs, attachments, and old threads.</p>
-                <p class="mb-4 text-secondary">Schwerkraft pulls them together and links every useful detail to a person.</p>
-                <p class="mb-4 text-secondary">Who said what. Who promised what. What changed. What to do next.</p>
-                <div class="p-4 border border-gray-800 bg-black mt-6">
-                    <strong class="text-white block mb-2">YOUR DATA STAYS YOURS</strong>
-                    <p class="text-dim text-sm">Your database lives on your device. We do not access it. GDPR compliant.</p>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button onclick="toggleManifesto()" class="btn btn-inverse">Close</button>
-            </div>
+    <!-- ============ THE PEOPLE LAYER ============ -->
+    <section class="section" aria-labelledby="people-title">
+      <div class="container statement reveal">
+        <p class="eyebrow">The people layer</p>
+        <h2 class="statement-big" id="people-title">Your business already has the answers. <span class="soft">They are buried in emails, PDFs, attachments, and old threads. Schwerkraft pulls them together and links every useful detail to a person.</span></h2>
+        <ul class="statement-list">
+          <li><span>01</span>Who said what.</li>
+          <li><span>02</span>Who promised what.</li>
+          <li><span>03</span>What changed.</li>
+          <li><span>04</span>What to do next.</li>
+        </ul>
+        <p class="statement-note">Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in inboxes, folders, attachments, PDFs, calendar entries, and old threads. Schwerkraft makes that memory usable again.</p>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IT DOES ============ -->
+    <section class="section band" id="product" aria-labelledby="product-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What it does</p>
+          <h2 class="h2" id="product-title">Four ways Schwerkraft makes old data useful.</h2>
         </div>
-    </div>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-bottom">
-          <p class="footer-copyright">
-            &copy; 2025 Schwerkraft. Your data. Your people. Your control.
+        <div class="cap-grid">
+          <!-- SEARCH -->
+          <article class="cap reveal">
+            <div class="cap-text">
+              <h3 class="cap-name">SEARCH</h3>
+              <p class="cap-line">Find any person, file, promise, or thread in seconds.</p>
+            </div>
+            <div class="cap-visual" aria-hidden="true">
+              <div class="sv-query">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+                <span>Monica</span><span class="sv-count">14 matches</span>
+              </div>
+              <ul class="sv-bars">
+                <li><span>Email threads</span><span class="sv-bar"><i class="w-100"></i></span><span class="n">7</span></li>
+                <li><span>PDF attachments</span><span class="sv-bar"><i class="w-43"></i></span><span class="n">3</span></li>
+                <li><span>Calendar entries</span><span class="sv-bar"><i class="w-29"></i></span><span class="n">2</span></li>
+                <li><span>Contact record</span><span class="sv-bar"><i class="w-14"></i></span><span class="n">1</span></li>
+                <li><span>Old proposal</span><span class="sv-bar"><i class="w-14"></i></span><span class="n">1</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PEOPLE GRAPH -->
+          <article class="cap reveal">
+            <div class="cap-text">
+              <h3 class="cap-name">PEOPLE GRAPH</h3>
+              <p class="cap-line">See who knows whom, and why it matters.</p>
+            </div>
+            <div class="cap-visual">
+              <div class="graph" data-graph>
+                <svg viewBox="0 0 340 190" role="img" aria-label="Relationship graph: you, Monica Weber, Daniel Kraus and Markus Stein">
+                  <path class="edge" d="M170 98 L74 52"/>
+                  <path class="edge is-hot" d="M170 98 L80 150"/>
+                  <path class="edge" d="M74 52 L80 150"/>
+                  <path class="edge" d="M170 98 L270 56"/>
+                  <path class="edge" d="M270 56 L74 52"/>
+                  <path class="edge" d="M170 98 L268 146"/>
+                  <g class="node you" tabindex="0" data-why="<b>You.</b> 14 matches across email, attachments, calendar and contacts.">
+                    <circle cx="170" cy="98" r="17"/><text class="init" x="170" y="102" text-anchor="middle">YOU</text>
+                  </g>
+                  <g class="node" tabindex="0" data-why="<b>Monica Weber.</b> Main relationship owner. Positive on the product, waiting on pricing and the revised DPA.">
+                    <circle cx="74" cy="52" r="15"/><text class="init" x="74" y="56" text-anchor="middle">MW</text><text x="74" y="83" text-anchor="middle">Monica Weber</text>
+                  </g>
+                  <g class="node new" tabindex="0" data-why="<b>Daniel Kraus.</b> Finance approver. New on tomorrow’s call. Linked to the earlier invoice errors.">
+                    <circle cx="80" cy="150" r="15"/><text class="init" x="80" y="154" text-anchor="middle">DK</text><text x="80" y="181" text-anchor="middle">Daniel Kraus</text>
+                  </g>
+                  <g class="node" tabindex="0" data-why="<b>Markus Stein.</b> Introduced you to Monica. Worth a short thank-you once the renewal is signed.">
+                    <circle cx="270" cy="56" r="15"/><text class="init" x="270" y="60" text-anchor="middle">MS</text><text x="270" y="87" text-anchor="middle">Markus Stein</text>
+                  </g>
+                  <g class="node" tabindex="0" data-why="<b>Elena Rossi.</b> Handled the last technical complaint. Knows the history behind the invoice errors.">
+                    <circle cx="268" cy="146" r="15"/><text class="init" x="268" y="150" text-anchor="middle">ER</text><text x="268" y="177" text-anchor="middle">Elena Rossi</text>
+                  </g>
+                </svg>
+                <p class="graph-why" data-graph-why aria-live="polite"><b>Daniel Kraus.</b> Finance approver. New on tomorrow’s call. Linked to the earlier invoice errors.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SIGNALS -->
+          <article class="cap reveal">
+            <div class="cap-text">
+              <h3 class="cap-name">SIGNALS</h3>
+              <p class="cap-line">Pull out dates, tasks, IDs, and promises.</p>
+            </div>
+            <div class="cap-visual" aria-hidden="true">
+              <ul class="sig">
+                <li><span class="k">DATE</span><span>Friday — revised DPA due<span class="from">“Security questionnaire / DPA”, 08 Nov</span></span></li>
+                <li><span class="k">TASK</span><span>Send DPA_Revised.pdf to Monica<span class="from">Derived from your promise</span></span></li>
+                <li><span class="k">ID</span><span>Contract_Draft_v4.pdf<span class="from">Missing the 12% renewal discount</span></span></li>
+                <li><span class="k">PROMISE</span><span>12% discount if signed before month-end<span class="from">Proposal_Q2_Renewal.pdf</span></span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- NEXT ACTIONS -->
+          <article class="cap reveal">
+            <div class="cap-text">
+              <h3 class="cap-name">NEXT ACTIONS</h3>
+              <p class="cap-line">Prep meetings. Draft follow-ups. Catch what slipped.</p>
+            </div>
+            <div class="cap-visual" aria-hidden="true">
+              <ul class="acts">
+                <li class="act"><span class="box"></span><span>Prep: renewal call brief<small>3 findings · best move ready</small></span><span class="when">Today</span></li>
+                <li class="act"><span class="box"></span><span>Draft: follow-up to Monica<small>“The revised DPA is ready, but I do not see it in the sent thread…”</small></span><span class="when">Draft</span></li>
+                <li class="act is-slipped"><span class="box"></span><span>Slipped: revised DPA promised<small>Promised 08 Nov · never sent</small></span><span class="when">3 days late</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY ============ -->
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container privacy-grid">
+        <div class="reveal">
+          <p class="eyebrow">Private data // your control</p>
+          <h2 class="h2" id="privacy-title">Your data stays yours.</h2>
+          <ol class="privacy-claims">
+            <li><span class="n">01</span><span>Your database lives on your device.</span></li>
+            <li><span class="n">02</span><span>We do not access it.</span></li>
+            <li><span class="n">03</span><span>GDPR compliant.</span></li>
+          </ol>
+          <p class="privacy-note">Intelligence relies on a European, GDPR-compliant LLM with zero central databases.</p>
+        </div>
+
+        <div class="boundary reveal" aria-label="Where your data lives">
+          <div class="device">
+            <span class="device-label">Your device</span>
+            <div class="sources">
+              <span class="chip">Emails</span><span class="chip">PDFs</span><span class="chip">Attachments</span><span class="chip">Calendar</span><span class="chip">Contacts</span><span class="chip">Notes</span>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v13M4 10l5 5 5-5"/></svg></div>
+            <div class="db">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+              <div><strong>A private database on your device.</strong><span>Your memory stays with you. Never touches our server.</span></div>
+            </div>
+          </div>
+          <p class="runs-label">You choose where intelligence runs</p>
+          <ul class="runs">
+            <li>GDPR-compliant EU hosting</li>
+            <li>Your private cloud</li>
+            <li>Fully on-premise</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY + PLANS + HOW ============ -->
+    <section class="section band" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <p class="eyebrow reveal">Why Schwerkraft</p>
+        <div class="why-grid reveal">
+          <h2 class="why-quote" id="approach-title">In today's world, as automation increases, the future points toward a renaissance of the value of human capital—relationships, connections, friends, trust.</h2>
+          <div class="why-side">
+            <p>Schwerkraft lets you remember every detail, making your business partners feel valued, and value you as competent.</p>
+            <p><strong>Your PC becomes the place where business memory lives.</strong> You install the analysis layer on top! Build intelligence around the data you already control.</p>
+          </div>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <div class="plan-top"><h3 class="h3">For You</h3><span class="eyebrow">01</span></div>
+            <p>Run Schwerkraft on your Laptop, your contacts, emails, files, notes, and client history.</p>
+            <div class="plan-get">
+              <span class="eyebrow">What you get</span>
+              <ul class="checks">
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>A private database on your device.</li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Your memory stays with you. Never touches our server.</li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Intelligence relies on a European, GDPR-compliant LLM with zero central databases.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="plan reveal">
+            <div class="plan-top"><h3 class="h3">For Small Teams</h3><span class="eyebrow">02</span></div>
+            <p>Turn scattered company memory into shared context. Clients. Suppliers. Deals. Old threads. Important PDFs. Every contact, thread, and agreement feeds one company network.</p>
+            <div class="plan-get">
+              <span class="eyebrow">What you get</span>
+              <ul class="checks">
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>One controlled memory layer for the team.</li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>When employees leave, their relationships and agreements stay with the company.</li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Your company keeps the database.</li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Intelligence relies on your Self Hosted OR European, GDPR-compliant LLM with zero central databases.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="oaas-title">
+      <div class="container">
+        <div class="steps-head section-head reveal">
+          <p class="eyebrow">How it starts</p>
+          <h2 class="h2" id="oaas-title">Outcome as a Service</h2>
+          <p class="lead">You stay in control. You choose where intelligence runs. We bring the outcome to your infrastructure.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">01</span>
+            <h3 class="h3">Choose the Boundary</h3>
+            <p>Your data stays local — always. You choose where Schwerkraft’s AI runs: GDPR-compliant EU hosting, your private cloud, or fully on-premise.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">02</span>
+            <h3 class="h3">We Come to You</h3>
+            <p>Our engineers set it up where your privacy requires it — remotely or on-site.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">03</span>
+            <h3 class="h3">The Outcome Is Now Live</h3>
+            <p>Your private intelligence layer is active — accessible only to you, under your rules.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDER ============ -->
+    <section class="section band" id="founder" aria-labelledby="founder-title">
+      <div class="container founder">
+        <figure class="portrait reveal">
+          <div class="portrait-frame">
+            <img src="/assets/img/founder-800.webp" srcset="/assets/img/founder-400.webp 400w, /assets/img/founder-800.webp 800w" sizes="(min-width: 900px) 340px, 80vw" width="800" height="1000" alt="Portrait of Andreas Liess, founder of Schwerkraft" loading="lazy" decoding="async">
+          </div>
+          <figcaption>ICC International Commercial Mediation Competition, 2026</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="eyebrow">Founder</p>
+          <h2 class="founder-name" id="founder-title">Andreas Liess</h2>
+          <p class="founder-role">Founder, Schwerkraft</p>
+          <div class="founder-story">
+            <p class="placeholder">[Founder story — 120 to 180 words, first person. Text follows.]</p>
+          </div>
+          <p class="founder-principle">I build Schwerkraft together with its first users. Every conversation starts with how you work — not with a pitch.</p>
+          <p class="founder-links">
+            <a href="mailto:andreas@schwerkraft.tech" data-email-link>andreas@schwerkraft.tech</a>
+            <a href="#" class="placeholder">LinkedIn</a>
           </p>
         </div>
       </div>
-    </footer>
+    </section>
 
-    <script src="js/navigation.js"></script>
-    <script>
-        function toggleManifesto() {
-            const modal = document.getElementById('manifesto-modal');
-            modal.classList.toggle('open');
-        }
-        
-        // Close on outside click
-        document.getElementById('manifesto-modal').addEventListener('click', function(e) {
-            if (e.target === this) toggleManifesto();
-        });
-    </script>
-  </body>
+    <!-- ============ STAY IN TOUCH ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title" data-contact-email="andreas@schwerkraft.tech">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Stay in touch</p>
+          <h2 class="h2" id="contact-title">No funnel. No pitch.</h2>
+          <p class="lead">Three ways to stay in touch. Pick the one that suits you.</p>
+        </div>
+
+        <div class="options">
+          <div class="option reveal">
+            <span class="option-n">01</span>
+            <h3 class="h3">Write to me</h3>
+            <p>I read and answer every message myself.</p>
+            <p class="email-line"><a href="mailto:andreas@schwerkraft.tech" data-email-link>andreas@schwerkraft.tech</a><button type="button" class="copy-btn" data-copy-email>Copy</button></p>
+            <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+          </div>
+
+          <div class="option reveal">
+            <span class="option-n">02</span>
+            <h3 class="h3">Get early access</h3>
+            <p>Early access is reviewed by hand. You hear from me when there is real progress — nothing else.</p>
+            <a class="btn btn-primary" href="mailto:andreas@schwerkraft.tech?subject=Early%20access%20%E2%80%94%20Schwerkraft&amp;body=Please%20keep%20me%20posted%20about%20Schwerkraft." data-early-access>Get early access</a>
+          </div>
+
+          <form class="option reveal" data-need-form action="mailto:andreas@schwerkraft.tech" method="get" enctype="text/plain">
+            <span class="option-n">03</span>
+            <h3 class="h3">Tell me what you need</h3>
+            <div class="field">
+              <label for="need">Tell us what you want Schwerkraft to remember.</label>
+              <textarea id="need" name="body" placeholder="For example: who promised what, in which thread — and what slipped."></textarea>
+            </div>
+            <input type="hidden" name="subject" value="What I need — Schwerkraft">
+            <button class="btn btn-ghost" type="submit">Send by email <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="fine">Opens your email app. Nothing you type is stored on this website.</p>
+          </form>
+        </div>
+
+        <div class="contact-trust reveal">
+          <p>Conversations stay confidential. Logos or testimonials are never expected.</p>
+          <p>This website sets no cookies, uses no tracking and loads nothing from third parties.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2025 Schwerkraft. Your data. Your people. Your control.</p>
+      <ul class="footer-links">
+        <li><a href="/legal-notice/">Legal notice</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>

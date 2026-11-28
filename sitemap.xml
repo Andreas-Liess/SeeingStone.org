@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.schwerkraft.tech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.schwerkraft.tech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.schwerkraft.tech/de/"/>
   </url>
   <url>
-    <loc>https://www.schwerkraft.tech/pages/features/index.html</loc>
+    <loc>https://www.schwerkraft.tech/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.schwerkraft.tech/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.schwerkraft.tech/de/"/>
   </url>
-  <url>
-    <loc>https://www.schwerkraft.tech/pages/enterprise/index.html</loc>
-  </url>
-  <url>
-    <loc>https://www.schwerkraft.tech/pages/signup/index.html</loc>
-  </url>
+  <url><loc>https://www.schwerkraft.tech/legal-notice/</loc></url>
+  <url><loc>https://www.schwerkraft.tech/privacy/</loc></url>
+  <url><loc>https://www.schwerkraft.tech/de/impressum/</loc></url>
+  <url><loc>https://www.schwerkraft.tech/de/datenschutz/</loc></url>
 </urlset>

@@ -1,1 +1,4 @@
 .planning/
+
+# Original photos (contain other people / full resolution) - never commit or deploy
+assets/photos/source/
