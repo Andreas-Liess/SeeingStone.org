@@ -10,7 +10,7 @@ const LINKS = [
   { href: "/why/", label: "Why Schwerkraft", key: "why" },
 ]
 
-export function Nav({ current }: { current: "home" | "why" | "access" }) {
+export function Nav({ current }: { current: "home" | "why" | "access" | "legal" }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">

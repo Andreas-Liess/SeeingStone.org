@@ -1,0 +1,20 @@
+import { Footer, Nav } from "@/components/site/Layout"
+import legal from "@/data/legal.json"
+
+const DOCS = legal as Record<string, string>
+
+export function Legal({ doc }: { doc: "legal-en" | "privacy-en" | "impressum-de" | "datenschutz-de" }) {
+  const de = doc.endsWith("-de")
+  return (
+    <>
+      <Nav current="legal" />
+      <main id="main" lang={de ? "de" : "en"}>
+        <article
+          className="legal mx-auto max-w-[68ch] px-5 pt-14 pb-24 sm:pt-20"
+          dangerouslySetInnerHTML={{ __html: DOCS[doc] }}
+        />
+      </main>
+      <Footer line={de ? "© 2025 Schwerkraft." : "© 2025 Schwerkraft. Database on your device. GDPR compliant."} />
+    </>
+  )
+}
