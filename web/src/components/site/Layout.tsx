@@ -6,11 +6,11 @@ import { RookMark } from "./RookMark"
 
 const LINKS = [
   { href: "/", label: "Home", key: "home" },
-  { href: "/#features", label: "Features", key: "features" },
   { href: "/why/", label: "Why Schwerkraft", key: "why" },
+  { href: "/founder/", label: "Founder", key: "founder" },
 ]
 
-export function Nav({ current }: { current: "home" | "why" | "access" | "legal" }) {
+export function Nav({ current }: { current: "home" | "why" | "access" | "legal" | "founder" }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">

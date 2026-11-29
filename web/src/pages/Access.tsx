@@ -45,6 +45,7 @@ export function Access() {
             </label>
             <Button type="submit" size="lg" className="mt-7 w-full">Get Early Access</Button>
             <p className="mt-4 text-center text-[14px] text-muted-foreground">Early access is reviewed by hand.</p>
+            <p className="mt-3 text-center text-[13px] leading-relaxed text-muted-foreground">Sending opens your email app. Nothing you enter is stored on this website. <a className="underline underline-offset-4 hover:text-foreground" href="/privacy/">Privacy policy</a></p>
           </form>
           <p className="mt-6 text-center text-[14px] text-muted-foreground">Database on your device. We do not access it. GDPR compliant.</p>
         </div>

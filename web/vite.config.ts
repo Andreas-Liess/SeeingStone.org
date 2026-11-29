@@ -12,6 +12,7 @@ export default defineConfig({
         home: path.resolve(__dirname, "index.html"),
         why: path.resolve(__dirname, "why/index.html"),
         access: path.resolve(__dirname, "access/index.html"),
+        founder: path.resolve(__dirname, "founder/index.html"),
         legal: path.resolve(__dirname, "legal-notice/index.html"),
         privacy: path.resolve(__dirname, "privacy/index.html"),
         impressum: path.resolve(__dirname, "de/impressum/index.html"),

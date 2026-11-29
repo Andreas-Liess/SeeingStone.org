@@ -8,9 +8,10 @@ import { Home } from "./pages/Home"
 import { Why } from "./pages/Why"
 import { Access } from "./pages/Access"
 import { Legal } from "./pages/Legal"
+import { Founder } from "./pages/Founder"
 
 const pages = {
-  home: Home, why: Why, access: Access,
+  home: Home, why: Why, access: Access, founder: Founder,
   "legal-en": () => <Legal doc="legal-en" />, "privacy-en": () => <Legal doc="privacy-en" />,
   "impressum-de": () => <Legal doc="impressum-de" />, "datenschutz-de": () => <Legal doc="datenschutz-de" />,
 }
