@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "law-firm-germany",
+    "audience": "Einzelanwälte sowie kleine und mittelständische Kanzleien (inkl. Deutschland)",
+    "setting": "Dr. Katrin Brenner, Partnerin einer neunköpfigen Wirtschaftskanzlei in München, vertritt den Maschinenbauzulieferer Nordwerk Präzision GmbH in einem Gewährleistungsstreit über EUR 620.000 gegen die Veltmann Automatisierung AG. Da ein Verjährungsverzicht am 4. Dezember 2026 ausläuft und die Gegenseite einen überarbeiteten Vergleichsentwurf verschickt hat, bereitet sie sich auf das Mandantengespräch am Montagmorgen vor.",
+    "question": "Was sollte ich vor dem morgigen Vergleichsgespräch mit Nordwerk wissen?",
+    "meeting": {
+      "title": "Mandantengespräch – Prüfung Vergleichsentwurf Nordwerk",
+      "when": "Morgen, 09:30 Uhr",
+      "date": "2026-11-30T09:30"
+    },
+    "findings": [
+      {
+        "title": "Der Gegenanwalt hat die Haftungshöchstgrenze von EUR 180.000 in Entwurf v4 gestrichen.",
+        "detail": "Entwurf v2 begrenzte die gesamte Gewährleistungshaftung auf EUR 180.000; Entwurf v4 nimmt hingegen Produktionsausfälle und Folgeschäden ohne Hinweis im Änderungsvergleich aus.",
+        "sources": [
+          "d2",
+          "d4",
+          "e11"
+        ]
+      },
+      {
+        "title": "Der CFO von Nordwerk hat die Verlängerung des Verjährungsverzichts zum 4. Dezember nie bestätigt.",
+        "detail": "Sie haben die Fristverlängerung des Verjährungsverzichts am 18. November ohne Lesebestätigung per E-Mail versandt; ein gegengezeichnetes Exemplar kam nicht zurück, und Ihre Rechtsanwältin ging davon aus, dass es zur Akte gelangt sei.",
+        "sources": [
+          "d1",
+          "e8",
+          "e10",
+          "n3"
+        ]
+      },
+      {
+        "title": "Wirtschaftsprüfer Martin Seidel nimmt wegen einer Nachbesserungsdifferenz von EUR 42.000 teil.",
+        "detail": "Nordwerks eigener QS-Bericht beziffert die tatsächlichen Nachbesserungskosten auf EUR 38.000 – im Widerspruch zur Rechnungsgutschrift von EUR 80.000 im Zahlungsplan des Vergleichs.",
+        "sources": [
+          "d3",
+          "e12",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Senden Sie vor 09:00 Uhr eine bereinigte Änderungsfassung zu Klausel 6.3 im Vergleich zwischen Entwurf v2 und Entwurf v4, holen Sie noch heute die unterzeichnete Verlängerung des Verjährungsverzichts von CFO Tobias Krenn ein und klären Sie die QS-Gutschriftdifferenz von EUR 42.000, bevor Martin Seidel hinzustößt.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "Sie",
+        "fullName": "Dr. Katrin Brenner",
+        "role": "Partnerin, Wirtschaftsprozesse & Vertragsrecht",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 46,
+        "meetings": 9,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Federführende Partnerin im Mandat Nordwerk Präzision; verantwortlich für die Einhaltung von § 43a BRAO / § 203 StGB und die finale Freigabe des Vergleichs."
+      },
+      {
+        "id": "p1",
+        "name": "Tobias Krenn",
+        "role": "Kaufmännischer Leiter (CFO)",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 19,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Operativer Ansprechpartner auf Mandantenseite; stark in die Vorbereitung des Jahresabschlusses eingebunden und hat nie auf die E-Mail vom 18. November zur Verlängerung des Verjährungsverzichts geantwortet."
+      },
+      {
+        "id": "p2",
+        "name": "Ingrid Hartmann",
+        "role": "Geschäftsführerin",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 9,
+        "meetings": 3,
+        "strength": "high",
+        "lastContact": "2026-11-25",
+        "note": "Letztentscheiderin der Mandantin; hat die Vergleichsvollmacht am 19. Oktober ausdrücklich bei EUR 180.000 gegen vollständige Abgeltung gedeckelt."
+      },
+      {
+        "id": "p3",
+        "name": "Dr. Thomas Voss",
+        "role": "Partner (Gegenanwalt)",
+        "organisation": "Voss & Partner Rechtsanwälte",
+        "emails": 16,
+        "meetings": 3,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Vertritt die Veltmann Automatisierung AG; versandte Vergleichsentwurf v4 mit dem Hinweis auf „kleinere sprachliche Bereinigungen“, während er die Haftungshöchstgrenze aushöhlte."
+      },
+      {
+        "id": "p4",
+        "name": "Sabine Bergmann",
+        "role": "Rechtsanwältin (Senior Associate)",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 14,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Hat die ersten Anlagen entworfen; ging davon aus, dass Krenn die Verlängerung des Verjährungsverzichts unterzeichnet hat, und führte keinen vollständigen Änderungsabgleich zu Entwurf v4 durch."
+      },
+      {
+        "id": "p5",
+        "name": "Martin Seidel",
+        "role": "Wirtschaftsprüfer",
+        "organisation": "Seidel & Koch Treuhand GmbH",
+        "emails": 4,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-27",
+        "note": "Neuer Teilnehmer im morgigen Gespräch; prüft Nordwerks Gewährleistungsrückstellung und hinterfragt die Nachbesserungsgutschrift über EUR 80.000."
+      },
+      {
+        "id": "p6",
+        "name": "Jörg Wagner",
+        "role": "Leiter Qualitätssicherung",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 7,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-19",
+        "note": "Verfasser des technischen Prüfberichts vom Oktober, der die direkten Nachbesserungskosten für Charge NW-2025-14 auf EUR 38.000 beziffert."
+      },
+      {
+        "id": "p7",
+        "name": "Claudia Richter",
+        "role": "Syndikusrechtsanwältin (Leiterin Recht)",
+        "organisation": "Veltmann Automatisierung AG",
+        "emails": 5,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-20",
+        "note": "Syndikusrechtsanwältin der Gegenseite; befürwortete im Vergleichsgespräch vom 20. Oktober mündlich eine saubere Gesamtobergrenze von EUR 180.000 mit vollständiger Abgeltung."
+      },
+      {
+        "id": "p8",
+        "name": "Jonas Meier",
+        "role": "Rechtsanwaltsfachangestellter (Fristenkontrolle)",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 6,
+        "meetings": 1,
+        "strength": "medium",
+        "lastContact": "2026-11-25",
+        "note": "Führt den Fristenkalender des Münchner Büros; meldete vor fünf Tagen das Fehlen der unterzeichneten Verlängerung des Verjährungsverzichts."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Förmliche Mängelrüge – Liefercharge NW-2025-14",
+        "date": "2026-09-14",
+        "from": "Dr. Thomas Voss",
+        "to": "Tobias Krenn; Sie",
+        "signal": "Veltmann macht Forderung über EUR 620.000 geltend: „Die geltend gemachten Gesamtschäden belaufen sich einschließlich Bandstillstand und Kundenvertragsstrafen auf EUR 620.000.“",
+        "status": "risk"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Mandatsauftakt & Risikoaufnahme – Nordwerk",
+        "date": "2026-09-16",
+        "from": "Sie",
+        "to": "Ingrid Hartmann; Tobias Krenn; Sabine Bergmann",
+        "signal": "Mandatsumfang bestätigt: „Zunächst außergerichtlichen Vergleich ausloten und zugleich die Verjährungsposition nach § 203 BGB absichern.“",
+        "status": "done"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "AW: Technischer Sachverhalt zu Spindeltoleranzen",
+        "date": "2026-09-17",
+        "from": "Jörg Wagner",
+        "to": "Sie; Tobias Krenn",
+        "signal": "Erste QS-Einschätzung widerspricht Veltmanns Zahlen: „Nur 14 von 120 Einheiten wiesen Verschleiß außerhalb der Toleranz auf; die Ursache erscheint teilweise betriebsbedingt.“",
+        "status": "done"
+      },
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Standstill_Agreement_Verjaehrungshemmung_v1.pdf",
+        "date": "2026-09-18",
+        "from": "Sie",
+        "to": "Dr. Thomas Voss; Tobias Krenn",
+        "signal": "Harte Verjährungsfrist dokumentiert: „Die Verjährungshemmung läuft bis zum 4. Dezember 2026 um 24:00 Uhr MEZ, sofern sie nicht vor Ablauf schriftlich verlängert wird.“",
+        "status": "term"
+      },
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "Telefonat mit Claudia Richter – Vergleichsrahmen",
+        "date": "2026-09-21",
+        "from": "Sie",
+        "to": "Claudia Richter",
+        "signal": "Gegnerische Leiterin Recht signalisiert wirtschaftlichen Pragmatismus: „Wir wollen laufende Maschinen und einen sauberen wirtschaftlichen Kompromiss, keinen zweijährigen Gutachterstreit vor dem Landgericht.“",
+        "status": "done"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "Aktenvermerk – Erste Risikoeinschätzung & Fristeneintrag",
+        "date": "2026-09-22",
+        "from": "Sie",
+        "to": "Interne Aktennotiz",
+        "signal": "Fristeneintrag vermerkt: „Ablauf des Verjährungsverzichts am 4. Dez. 2026 bei Jonas Meier eingetragen; schriftliche Fristverlängerung bis 20. Nov. sichern, falls Vergleich bis dahin nicht unterzeichnet ist.“",
+        "status": "done"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Nordwerk_QA_Inspection_Report_Batch14.pdf",
+        "date": "2026-10-12",
+        "from": "Jörg Wagner",
+        "to": "Tobias Krenn; Ingrid Hartmann; Sie",
+        "signal": "Technische Prüfung begrenzt direkte Nachbesserungskosten: „Nachgewiesener Komponentenaustausch und Technikerstunden betragen netto EUR 38.000; kein Hinweis auf einen systematischen Chargenfehler.“",
+        "status": "term"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "AW: Vergleichsmandat & bilanzielle Rückstellung",
+        "date": "2026-10-14",
+        "from": "Tobias Krenn",
+        "to": "Sie; Ingrid Hartmann",
+        "signal": "CFO schlägt wirtschaftliche Gutschriftenstruktur vor: „Wir können eine Barzahlung von EUR 100.000 zuzüglich Nachbesserungsgutschriften bis EUR 80.000 anbieten, um den Liquiditätsabfluss gering zu halten.“",
+        "status": "term"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "Mandanten-Strategiegespräch – Geschäftsleitung Nordwerk",
+        "date": "2026-10-19",
+        "from": "Sie",
+        "to": "Ingrid Hartmann; Tobias Krenn; Jörg Wagner; Sabine Bergmann",
+        "signal": "Feste Mandatsobergrenze durch Geschäftsführerin gesetzt: „Ingrid hat maximal EUR 180.000 pauschal ausschließlich unter der Bedingung einer vollständigen und endgültigen Abgeltung aller Folgeschäden freigegeben.“",
+        "status": "done"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "Gemeinsames Anwaltsgespräch zum Vergleich – Veltmann / Nordwerk",
+        "date": "2026-10-20",
+        "from": "Sie",
+        "to": "Dr. Thomas Voss; Claudia Richter; Sabine Bergmann",
+        "signal": "Wirtschaftlicher Rahmen grundsätzlich vereinbart: „Claudia Richter bestätigte, dass Veltmann mit EUR 180.000 pauschal vorbehaltlich des schriftlichen Vergleichstextes leben kann.“",
+        "status": "done"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "Erster Vergleichsentwurf – Liefercharge NW-2025-14",
+        "date": "2026-10-21",
+        "from": "Sabine Bergmann",
+        "to": "Dr. Thomas Voss; Claudia Richter; Sie",
+        "signal": "Erstentwurf mit voller Haftungshöchstgrenze übermittelt: „Anbei Vergleichsentwurf v1 auf Basis des gestern vereinbarten Gesamtrahmens von EUR 180.000.“",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "Nordwerk_Settlement_Draft_v2.pdf",
+        "date": "2026-10-23",
+        "from": "Sie",
+        "to": "Dr. Thomas Voss; Tobias Krenn; Ingrid Hartmann",
+        "signal": "Vereinbarte Ausgangsfassung von Klausel 6.3: „Die Gesamthaftung für sämtliche Ansprüche einschließlich Mängeln, Nachbesserung und Produktionsunterbrechung ist strikt auf EUR 180.000 begrenzt.“",
+        "status": "term"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "AW: Prüfung Entwurf v2 – Zeitplan Vorstand Veltmann",
+        "date": "2026-10-29",
+        "from": "Dr. Thomas Voss",
+        "to": "Sie; Sabine Bergmann",
+        "signal": "Gegenanwalt kündigt leichte Prüfungsverzögerung an: „Der Vorstand unserer Mandantin tagt Mitte November; wir erwarten lediglich kleinere steuerliche und gutschriftenbezogene Klarstellungen.“",
+        "status": "done"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "Anmerkungen zu Entwurf v3 – Formulierung Zahlungsplan",
+        "date": "2026-11-16",
+        "from": "Dr. Thomas Voss",
+        "to": "Sie; Sabine Bergmann",
+        "signal": "Entwurf v3 regelt Zahlungsaufteilung ohne Änderung der Haftungshöchstgrenze: „Anbei v3 mit Anpassungen zur Gutschriftenmechanik in Klausel 4; Klausel 6 bleibt vorbehaltlich der finalen Vorstandsfreigabe unverändert.“",
+        "status": "done"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "Entwurf Verlängerung Verjährungsverzicht – unterschriftsreif",
+        "date": "2026-11-17",
+        "from": "Dr. Thomas Voss",
+        "to": "Sie; Sabine Bergmann",
+        "signal": "Gegenanwalt bietet 60-tägige Fristverlängerung an: „Angesichts der verbleibenden Abstimmung bis zur Unterzeichnung sind wir bereit, den am 4. Dezember auslaufenden Verjährungsverzicht bei beiderseitiger Unterzeichnung bis zum 2. Februar 2027 zu verlängern.“",
+        "status": "open"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "DRINGEND: Verlängerung des Verjährungsverzichts vor dem 4. Dezember unterzeichnen",
+        "date": "2026-11-18",
+        "from": "Sie",
+        "to": "Tobias Krenn; CC Sabine Bergmann",
+        "signal": "Fristen-E-Mail ohne Bestätigung versandt: „Bitte unterzeichnen und retournieren Sie die beigefügte Verlängerung des Verjährungsverzichts bis zum 22. November, damit wir vor dem 4. Dezember keine fristwahrende Klage einreichen müssen.“ Weder Antwort noch Lesebestätigung dokumentiert.",
+        "status": "risk"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Kurze Rücksprache mit Jörg Wagner zur QS-Anlage",
+        "date": "2026-11-19",
+        "from": "Sabine Bergmann",
+        "to": "Jörg Wagner",
+        "signal": "QS-Leiter weist früh auf Gutschriftdifferenz hin: „Warum stehen im Vergleichs-Zahlungsplan EUR 80.000 Nachbesserungsgutschrift, wenn mein unterzeichneter Bericht EUR 38.000 ausweist?“",
+        "status": "mismatch"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "AW: Zeitplan für die Vergleichsunterzeichnung",
+        "date": "2026-11-20",
+        "from": "Claudia Richter",
+        "to": "Sie; Dr. Thomas Voss",
+        "signal": "Veltmann-Syndika übergibt Endredaktion an externe Kanzlei: „Ich bin nächste Woche auf Dienstreise; Thomas sendet nach der Prüfung durch unseren CFO die finale Reinfassung zur Unterschrift.“",
+        "status": "done"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Warnung Fristenkontrolle – Verjährungsverzicht Nordwerk fehlt",
+        "date": "2026-11-25",
+        "from": "Jonas Meier",
+        "to": "Sabine Bergmann; Sie",
+        "signal": "Interne Fristenwarnung ungeklärt: „Noch neun Tage bis zum Ablauf des Verjährungsverzichts am 4. Dezember – die gegengezeichnete Verlängerung von Tobias Krenn fehlt weiterhin in der e-Akte.“",
+        "status": "open"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Vorgespräch – Ingrid Hartmann",
+        "date": "2026-11-25",
+        "from": "Sie",
+        "to": "Ingrid Hartmann",
+        "signal": "Geschäftsführerin bekräftigt Nulltoleranz für offene Nachhaftungsrisiken: „Ich unterschreibe nichts, was Veltmann die Möglichkeit lässt, später wegen Werksstillstands nachzufordern.“",
+        "status": "term"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "Reinfassung zur Unterzeichnung – Vergleichsentwurf v4",
+        "date": "2026-11-26",
+        "from": "Dr. Thomas Voss",
+        "to": "Sie; Tobias Krenn; Sabine Bergmann",
+        "signal": "Stillschweigende Auslassung im Begleitschreiben: „Anbei Entwurf v4 mit kleineren sprachlichen Bereinigungen des Veltmann-CFO – bereit für die Durchsicht und Unterzeichnung am Montag.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Nordwerk_Settlement_Draft_v4.pdf",
+        "date": "2026-11-26",
+        "from": "Dr. Thomas Voss",
+        "to": "Sie; Tobias Krenn; Sabine Bergmann",
+        "signal": "Klausel 6.3 stillschweigend ausgehöhlt: „Ansprüche wegen Produktionsausfalls, Vertragsstrafen Dritter und wirtschaftlicher Folgeschäden bleiben von dieser Haftungshöchstgrenze ausdrücklich ausgenommen und bestehen über die Unterzeichnung hinaus fort.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "n3",
+        "type": "note",
+        "source": "Interne Schreibtisch-Notiz – Sabine vor dem Wochenende",
+        "date": "2026-11-27",
+        "from": "Sabine Bergmann",
+        "to": "Sie",
+        "signal": "Ungeprüfte Annahme zu Frist & Änderungsabgleich: „Bin davon ausgegangen, dass Tobias die Verlängerung direkt mit Voss unterzeichnet hat; Begleit-E-Mail zu v4 überflogen, sieht für Montag sauber aus.“",
+        "status": "risk"
+      },
+      {
+        "id": "e12",
+        "type": "email",
+        "source": "Prüfungsrückfrage: Abweichung von EUR 42.000 bei der Veltmann-Nachbesserungsgutschrift",
+        "date": "2026-11-27",
+        "from": "Martin Seidel",
+        "to": "Tobias Krenn; Sie",
+        "signal": "Wirtschaftsprüfer hinterfragt Vergleichsbilanzierung: „Ihr QS-Bericht belegt EUR 38.000, nicht EUR 80.000 – ich nehme am Montagsgespräch teil, um zu prüfen, weshalb EUR 42.000 nicht belegt sind.“",
+        "status": "risk"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Mandantengespräch – Prüfung Vergleichsentwurf Nordwerk",
+        "date": "2026-11-30T09:30",
+        "from": "Tobias Krenn",
+        "to": "Sie; Ingrid Hartmann; Sabine Bergmann; Martin Seidel",
+        "signal": "Abschließende Mandantenprüfung vor Unterzeichnung: „Martin Seidel am 27. Nov. zur Einladung hinzugefügt; Frist des Verjährungsverzichts läuft in 4 Tagen ab.“",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Klausel 6.3 – Haftungshöchstgrenze & Gewährleistungsabgeltung",
+      "before": {
+        "file": "Nordwerk_Settlement_Draft_v2.pdf",
+        "text": "Die Gesamthaftung der Nordwerk Präzision GmbH für sämtliche Ansprüche aus oder im Zusammenhang mit der Liefercharge NW-2025-14, einschließlich Mängeln, Nachbesserung und Produktionsunterbrechung, ist strikt auf EUR 180.000 begrenzt und stellt mit Zahlung eine vollständige und endgültige Abgeltung dar."
+      },
+      "after": {
+        "file": "Nordwerk_Settlement_Draft_v4.pdf",
+        "text": "Die Haftung der Nordwerk Präzision GmbH für unmittelbare Nachbesserungskosten aus der Liefercharge NW-2025-14 ist auf EUR 180.000 begrenzt; Ansprüche wegen Produktionsausfalls, Vertragsstrafen Dritter und wirtschaftlicher Folgeschäden bleiben von dieser Haftungshöchstgrenze ausdrücklich ausgenommen und bestehen über die Unterzeichnung hinaus fort."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "14.–22. Sep. 2026",
+        "label": "Mängelrüge & Auftakt Verjährungsverzicht",
+        "itemCount": 6,
+        "summary": "Veltmann erhebt Gewährleistungsforderung über EUR 620.000; Nordwerk mandatiert Brenner & Falk und schließt einen ersten Verjährungsverzicht bis zum 4. Dezember ab."
+      },
+      {
+        "window": "12.–29. Okt. 2026",
+        "label": "QS-Prüfung & Vergleichsentwurf über EUR 180.000",
+        "itemCount": 7,
+        "summary": "QS-Bericht beziffert Nachbesserung auf EUR 38.000, Geschäftsführerin deckelt Vollmacht auf EUR 180.000 pauschal und Entwurf v2 verankert die volle Haftungshöchstgrenze."
+      },
+      {
+        "window": "16.–30. Nov. 2026",
+        "label": "Fristendruck, Abweichung in Entwurf v4 & Prüfer-Eskalation",
+        "itemCount": 12,
+        "summary": "Unbestätigte E-Mail zum Verjährungsverzicht, stillschweigende Streichung der Haftungshöchstgrenze in Klausel 6.3 von Entwurf v4, interne Übergabelücke und Teilnahme des Wirtschaftsprüfers am Montagsgespräch."
+      }
+    ],
+    "pattern": "Vereint die drei häufigsten dokumentierten Haftungsfallen im Anwaltsberuf: (1) Fristversäumnis und unbestätigte Fristen-E-Mails in Deutschland (25–40 % der deutschen Berufshaftpflichtfälle; BGH I ZR 125/21 mit der Feststellung, dass der Versand einer dringenden Fristen-E-Mail ohne Anforderung einer Lesebestätigung ein Kanzleiorganisationsverschulden begründet); (2) Vertragsgestaltung und stillschweigende Klauselabweichungen (ABA 2020–2023: häufigste Schadensursache mit über 35 %); sowie (3) Kommunikations- und Weisungslücken zwischen Anwalt und Mandant (LawPRO: Hauptursache mit über 33 %) – alles unter strenger strafbewehrter Verschwiegenheitspflicht (§ 203 StGB, § 43a/§ 43e BRAO, BRAK-Hinweise zu KI vom Dez. 2024), die generische Cloud-KI ausschließt.",
+    "sources": [
+      {
+        "title": "BGH, Beschluss vom 18.11.2021 – I ZR 125/21 (Wiedereinsetzung & E-Mail-Lesebestätigung)",
+        "publisher": "Burhoff Online / Bundesgerichtshof",
+        "url": "https://burhoff.de/blog/wiedereinsetzung-i-wenn-fristablauf-droht-oder-rechtsanwalt-musste-email-lesebestatigung-anfordern/"
+      },
+      {
+        "title": "Profile of Legal Malpractice Claims (2016–2019 & 2020–2023)",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org"
+      },
+      {
+        "title": "Clio Legal Trends Report (Utilization & Non-Billable Overhead)",
+        "publisher": "Clio",
+        "url": "https://www.clio.com/resources/legal-trends"
+      },
+      {
+        "title": "6 Most Common Legal Malpractice Claims",
+        "publisher": "ALPS Insurance",
+        "url": "https://www.alpsinsurance.com/blog/6-most-common-legal-malpractice-claims"
+      },
+      {
+        "title": "§ 203 StGB — Verletzung von Privatgeheimnissen",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/stgb/__203.html"
+      },
+      {
+        "title": "§ 43a & § 43e BRAO — Verschwiegenheitspflicht & Inanspruchnahme von Dienstleistern",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/brao/__43e.html"
+      },
+      {
+        "title": "ABA Formal Opinion 512 — Generative Artificial Intelligence Tools",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf"
+      }
+    ]
+  },
+  {
+    "id": "boutique-ma-advisory",
+    "audience": "Boutique-M&A-Berater",
+    "setting": "Henrik Solberg leitet eine vierköpfige Sell-Side-M&A-Boutique und berät die Gründer der Kestrel Telemetry AG bei der Übernahme für EUR 28 Mio. durch den mittelständischen Private-Equity-Investor AlpenPeak Capital. Fünf Monate nach Beginn der Due Diligence kursiert SPA-Entwurf v6, die Verhandlungsmüdigkeit der Gründer steigt, und er bereitet sich auf das finale Pre-Signing-Gespräch am Montag vor dem angepeilten Signing am 3. Dezember vor.",
+    "question": "Was ist vor dem morgigen Pre-Signing-Gespräch zu Projekt Kestrel noch ungeklärt?",
+    "meeting": {
+      "title": "Pre-Signing-Prüfung SPA & Closing – Projekt Kestrel",
+      "when": "Morgen, 14:00 Uhr",
+      "date": "2026-11-30T14:00"
+    },
+    "findings": [
+      {
+        "title": "SPA-Entwurf v6 verschiebt EUR 640.000 an abgegrenzten Umsatzerlösen in die Net Debt.",
+        "detail": "Der unterzeichnete LOI und SPA v4 ordneten jährliche SaaS-Vorauszahlungen dem Working Capital zu; die Käuferanwälte nahmen sie jedoch ohne Hinweis in der Offene-Punkte-Liste in die Finanzverbindlichkeiten (Indebtedness) nach Klausel 1.1 auf.",
+        "sources": [
+          "d1",
+          "d2",
+          "d5",
+          "e11"
+        ]
+      },
+      {
+        "title": "Offenlegungsanlage 4.14 widerspricht Anlage 4.12 beim Streitfall RheinGrid.",
+        "detail": "CTO Nadia Al-Mansoor meldete die SLA-Vertragsstrafenforderung über EUR 95.000 bereits im Oktober und Anlage 4.12 führt sie auf; in Anlage 4.14 steht jedoch weiterhin „Keine“, was die RWI-Freigabe blockiert.",
+        "sources": [
+          "e4",
+          "d4",
+          "e9"
+        ]
+      },
+      {
+        "title": "Die Zustimmung von Borealis Energy steht noch aus, während CEO Lukas Brandt zunehmend transaktionsmüde ist.",
+        "detail": "Die Schlüsselkunden-Vollzugsbedingung 7.2(d) stockt seit zehn Tagen, und Lukas warnte am 24. November in einer vertraulichen E-Mail, er werde den Verkauf aussetzen, falls sich das Signing über den 3. Dezember hinaus verzögert.",
+        "sources": [
+          "e7",
+          "e8",
+          "k3",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Weisen Sie die Umklassifizierung unter Finanzverbindlichkeiten in Klausel 1.1 noch heute Abend unter Verweis auf den LOI und das QoE-Memo schriftlich zurück, gleichen Sie Offenlegungsanlage 4.14 vor Rachel Parks RWI-Deckungsgespräch mit Anlage 4.12 ab und eskalieren Sie die Zustimmung von Borealis Energy über Lukas’ Kontakt auf Geschäftsleitungsebene.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "Sie",
+        "fullName": "Henrik Solberg",
+        "role": "Geschäftsführer",
+        "organisation": "Solberg Partners M&A",
+        "emails": 64,
+        "meetings": 12,
+        "strength": "high",
+        "lastContact": "2026-11-29",
+        "note": "Sell-Side-M&A-Berater mit Federführung bei Projekt Kestrel unter strenger beiderseitiger Vertraulichkeitsvereinbarung (NDA) und MNPI-Kontrollen."
+      },
+      {
+        "id": "p1",
+        "name": "Lukas Brandt",
+        "role": "Mitgründer & CEO",
+        "organisation": "Kestrel Telemetry AG",
+        "emails": 28,
+        "meetings": 7,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Führt das Tagesgeschäft parallel zu fünf Monaten Due Diligence; zeigt akute Transaktionsmüdigkeit und droht mit dem Abbruch, falls der 3. Dezember gerissen wird."
+      },
+      {
+        "id": "p2",
+        "name": "Nadia Al-Mansoor",
+        "role": "Mitgründerin & CTO",
+        "organisation": "Kestrel Telemetry AG",
+        "emails": 15,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-25",
+        "note": "Legte die RheinGrid-SLA-Forderung am 14. Oktober offen; geht davon aus, dass die Verkäuferanwältin sie in allen relevanten Anlagen querverwiesen hat."
+      },
+      {
+        "id": "p3",
+        "name": "Marcus Vance",
+        "role": "Partner (Transaktionsleitung)",
+        "organisation": "AlpenPeak Capital",
+        "emails": 21,
+        "meetings": 6,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Transaktionsleiter des PE-Käufers; unterzeichnete im September den LOI mit Cash-free/Debt-free-Struktur und Zuordnung der SaaS-Vorauszahlungen zum Working Capital."
+      },
+      {
+        "id": "p4",
+        "name": "Dr. Eva Hofstetter",
+        "role": "M&A-Rechtsberaterin (Verkäuferseite)",
+        "organisation": "Hofstetter Corporate Law",
+        "emails": 24,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Stellte die Offenlegungsanlagen v3 zusammen; führte RheinGrid unter Anlage 4.12 (Rechtsstreitigkeiten) auf, ließ jedoch Anlage 4.14 (Wesentliche Verträge) leer."
+      },
+      {
+        "id": "p5",
+        "name": "Oliver Grant",
+        "role": "M&A-Rechtsberater (Käuferseite)",
+        "organisation": "Grant & Sterling LLP",
+        "emails": 19,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Versandte SPA-Entwurf v6 am späten Donnerstagabend und zog dabei abgegrenzte Umsatzerlöse mit über 90 Tagen Restlaufzeit in die Finanzverbindlichkeiten nach Klausel 1.1."
+      },
+      {
+        "id": "p6",
+        "name": "Matthias Krüger",
+        "role": "Finanz- & QoE-Berater",
+        "organisation": "Krüger Transaction Services",
+        "emails": 12,
+        "meetings": 3,
+        "strength": "medium",
+        "lastContact": "2026-11-27",
+        "note": "Verkäuferseitiger QoE-Leiter; bestätigte, dass Klausel 1.1 jährliche Vorauszahlungen über EUR 640.000 gegenüber dem Working-Capital-Zielwert doppelt anrechnet."
+      },
+      {
+        "id": "p7",
+        "name": "Rachel Park",
+        "role": "Leiterin Underwriting (RWI-Versicherung)",
+        "organisation": "Meridian Specialty Insurance",
+        "emails": 6,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-27",
+        "note": "Prüft die RWI-Garantieversicherungspolice über EUR 4,2 Mio.; beanstandete den Widerspruch zwischen Anlage 4.12 und Anlage 4.14."
+      },
+      {
+        "id": "p8",
+        "name": "Tomasz Kowalski",
+        "role": "Leiter Einkauf",
+        "organisation": "Borealis Energy SE",
+        "emails": 4,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-20",
+        "note": "Schlüsselkunde (14 % des ARR); hat die gemäß Vollzugsbedingung 7.2(d) erforderliche Change-of-Control-Zustimmung noch nicht unterzeichnet."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Project_Kestrel_LOI_Executed.pdf",
+        "date": "2026-09-07",
+        "from": "Marcus Vance",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; Sie",
+        "signal": "Unterzeichneter Kaufpreisrahmen & Zielwert: „Unternehmenswert EUR 28,0 Mio., Cash-free/Debt-free, Ziel-Net-Working-Capital von EUR 1,15 Mio. einschließlich regulärer abgegrenzter SaaS-Umsatzerlöse.“",
+        "status": "term"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Auftakt bestätigende Due Diligence & Datenraum – Projekt Kestrel",
+        "date": "2026-09-09",
+        "from": "Sie",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; Marcus Vance; Dr. Eva Hofstetter; Oliver Grant",
+        "signal": "Exklusivitätszeitplan fixiert: „Zieltermin für das finale SPA-Signing ist der 3. Dezember 2026; wöchentliche Gesamtrunde jeden Montag.“",
+        "status": "done"
+      },
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Vertraulichkeitsprotokoll – Datenraum & KI-Beschränkung",
+        "date": "2026-09-11",
+        "from": "Oliver Grant",
+        "to": "Sie; Dr. Eva Hofstetter",
+        "signal": "Strenge NDA-Datenregel: „Finanzdaten, Kundenlisten oder SPA-Entwürfe von Projekt Kestrel dürfen nicht bei externen Cloud-KI-Diensten hochgeladen werden.“",
+        "status": "term"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "Prüfung Kontrollwechselklausel Schlüsselkunde – Vertrag Borealis Energy",
+        "date": "2026-09-14",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Sie; Lukas Brandt",
+        "signal": "Vollzugsbedingung früh identifiziert: „Rahmenvertrag Borealis Energy Ziffer 14.3 verlangt vor dem Closing eine schriftliche Change-of-Control-Zustimmung; der Käufer wird dies als Vollzugsbedingung 7.2(d) aufnehmen.“",
+        "status": "open"
+      },
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "QoE-Abstimmungsgespräch – Behandlung abgegrenzter Umsatzerlöse",
+        "date": "2026-09-16",
+        "from": "Matthias Krüger",
+        "to": "Marcus Vance; Sie",
+        "signal": "Käufer bestätigt NWC-Zuordnung mündlich: „Marcus stimmte zu, dass jährliche SaaS-Vorausrechnungen im Working Capital verbleiben und nicht als schuldähnliche Positionen behandelt werden.“",
+        "status": "done"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "Ergänzendes Due-Diligence-Paket Nr. 7 (84 neue Punkte)",
+        "date": "2026-10-12",
+        "from": "Oliver Grant",
+        "to": "Sie; Dr. Eva Hofstetter; Lukas Brandt",
+        "signal": "Starker Anstieg der Prüfungsanfragen mitten im Prozess: „Anbei 84 rechtliche und wirtschaftliche Folgefragen, die vor der ersten SPA-Überarbeitung geklärt werden müssen.“",
+        "status": "done"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "Zur Kenntnis: RheinGrid-Mitteilung zu SLA-Ausfallpönale",
+        "date": "2026-10-14",
+        "from": "Nadia Al-Mansoor",
+        "to": "Sie; Dr. Eva Hofstetter; Lukas Brandt",
+        "signal": "Wesentliche Kundenforderung aufgetreten: „RheinGrid hat wegen des Telemetrie-Ausfalls im September eine förmliche SLA-Gutschrift über EUR 95.000 gefordert; wir bestreiten eine Haftung nach Ziffer 9.“",
+        "status": "risk"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "Prüfung QoE-Entwurf – Verifizierung Working-Capital-Zielwert",
+        "date": "2026-10-16",
+        "from": "Matthias Krüger",
+        "to": "Sie; Lukas Brandt; Marcus Vance",
+        "signal": "Working-Capital-Zielwert finalisiert: „Der vereinbarte Zielwert von EUR 1,15 Mio. berücksichtigt EUR 640.000 an vorausbezahlten 12-Monats-Abonnements.“",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "Project_Kestrel_SPA_v4.pdf",
+        "date": "2026-10-20",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Oliver Grant; Sie; Marcus Vance",
+        "signal": "Saubere Ausgangsfassung von Klausel 1.1: „Finanzverbindlichkeiten (Indebtedness) schließen Verbindlichkeiten aus Lieferungen und Leistungen sowie im Net Working Capital berücksichtigte abgegrenzte Kundenumsätze ausdrücklich aus.“",
+        "status": "term"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Meridian_RWI_NBIL_Kestrel.pdf",
+        "date": "2026-10-22",
+        "from": "Rachel Park",
+        "to": "Sie; Marcus Vance; Dr. Eva Hofstetter",
+        "signal": "RWI-Underwriting-Bedingung festgelegt: „Deckungssumme EUR 4,2 Mio. vorbehaltlich bereinigter, in sich widerspruchsfreier finaler Offenlegungsanlagen und Bring-Down-Gespräch.“",
+        "status": "term"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "Beraternotiz – Belastungscheck bei den Gründern",
+        "date": "2026-10-23",
+        "from": "Sie",
+        "to": "Interne Aktennotiz",
+        "signal": "Frühes Ermüdungssignal dokumentiert: „Lukas hat diese Woche 14 Stunden für Q&A aufgewendet und zwei Vertriebsgespräche mit Großkunden verpasst; wir müssen die Gründer vor Nebenkriegsschauplätzen der Anwälte abschirmen.“",
+        "status": "risk"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "Borealis Energy – Entwurf Change-of-Control-Zustimmung versandt",
+        "date": "2026-11-18",
+        "from": "Lukas Brandt",
+        "to": "Tomasz Kowalski; CC Sie",
+        "signal": "Förmliche Zustimmungsanfrage versandt: „Anbei die Kurzfassung der Change-of-Control-Zustimmung für den Einstieg von AlpenPeak; wir streben ein Closing Anfang Dezember an.“",
+        "status": "open"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "AW: Fertigstellung der Offenlegungsanlagen",
+        "date": "2026-11-19",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Nadia Al-Mansoor; Sie",
+        "signal": "Enges Zeitfenster bei der Anlagenerstellung: „Wir haben RheinGrid in Anlage 4.12 (Rechtsstreitigkeiten) aufgenommen; bitte bestätigen Sie die übrigen Anlagen bis Freitag, damit wir die RWI-Frist einhalten.“",
+        "status": "done"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "AW: Borealis Energy – Anfrage Change-of-Control-Zustimmung",
+        "date": "2026-11-20",
+        "from": "Tomasz Kowalski",
+        "to": "Lukas Brandt; CC Sie",
+        "signal": "Zustimmung hängt in der Einkaufsprüfung fest: „Unsere Rechtsabteilung wünscht vor der Weiterleitung zur Freigabe durch die Einkaufsleitung eine kurze Patronatserklärung der Muttergesellschaft zur Preisstabilität.“",
+        "status": "open"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Project_Kestrel_Disclosure_Schedules_v3.pdf",
+        "date": "2026-11-23",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Oliver Grant; Rachel Park; Sie",
+        "signal": "Interner Widerspruch zwischen Anlagen: „Anlage 4.12 führt den RheinGrid-SLA-Streitfall über EUR 95.000 auf, während Anlage 4.14 (Vertragsverletzungen & Ansprüche aus wesentlichen Verträgen) ‚Keine‘ angibt.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "Vertraulich – mir geht hier ehrlich gesagt die Luft aus",
+        "date": "2026-11-24",
+        "from": "Lukas Brandt",
+        "to": "Sie",
+        "signal": "Akute Transaktionsmüdigkeit des Gründers: „Wenn AlpenPeak weiter die Torpfosten verschiebt und wir den 3. Dezember verpassen, ziehe ich bis Q2 die Reißleine – wir haben ein Unternehmen zu führen.“",
+        "status": "risk"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Rücksprache mit Nadia Al-Mansoor zur Anlagenfreigabe",
+        "date": "2026-11-25",
+        "from": "Sie",
+        "to": "Nadia Al-Mansoor",
+        "signal": "CTO weiß nichts von Auslassung in Anlage 4.14: „Ich dachte, Eva hätte RheinGrid nach meiner Oktober-E-Mail in jeder einschlägigen Anlage querverwiesen.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "RWI-Underwriting-Rückfrage – Widerspruch in Anlage 4.14",
+        "date": "2026-11-26",
+        "from": "Rachel Park",
+        "to": "Dr. Eva Hofstetter; Oliver Grant; Sie",
+        "signal": "Versicherer hält Deckungszusage wegen Anlagenlücke zurück: „Bitte gleichen Sie Anlage 4.12 und Anlage 4.14 hinsichtlich RheinGrid ab; andernfalls müssen wir einen gesonderten Ausschluss für wesentliche Verträge aufnehmen.“",
+        "status": "risk"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Projekt Kestrel – SPA-Entwurf v6 (Überarbeitung für Montag)",
+        "date": "2026-11-26",
+        "from": "Oliver Grant",
+        "to": "Dr. Eva Hofstetter; Sie; Marcus Vance",
+        "signal": "Stillschweigende Kaufpreisänderung fehlt in der Offene-Punkte-Liste: „Der beigefügte SPA v6 übernimmt die Closing-Mechanik und technische Definitionen; die übrige Offene-Punkte-Liste bleibt unverändert.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "d5",
+        "type": "pdf",
+        "source": "Project_Kestrel_SPA_v6.pdf",
+        "date": "2026-11-26",
+        "from": "Oliver Grant",
+        "to": "Dr. Eva Hofstetter; Sie; Marcus Vance",
+        "signal": "Klausel 1.1 ordnet abgegrenzte Umsatzerlöse den Finanzverbindlichkeiten zu: „… sowie sämtliche Kundenvorauszahlungen oder Verpflichtungen aus abgegrenzten Umsatzerlösen mit einer verbleibenden Leistungsdauer von mehr als neunzig (90) Tagen.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Gründerabstimmung – Eskalationsplan für Borealis",
+        "date": "2026-11-26",
+        "from": "Sie",
+        "to": "Lukas Brandt",
+        "signal": "Gründer stimmt einem letzten Vorstoß zu: „Ich kann am Montagmorgen den COO von Borealis anrufen, wenn Marcus zusagt, dass es keine weiteren Kaufpreisnachverhandlungen gibt.“",
+        "status": "open"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "WARNUNG: SPA v6 Klausel 1.1 kürzt Verkäufererlös um EUR 640.000",
+        "date": "2026-11-27",
+        "from": "Matthias Krüger",
+        "to": "Sie; Dr. Eva Hofstetter",
+        "signal": "QoE-Berater beziffert Doppelzählung: „Die Verschiebung abgegrenzter Umsatzerlöse mit über 90 Tagen Laufzeit in die Finanzverbindlichkeiten zieht Euro für Euro EUR 640.000 vom Closing-Kaufpreis ab, obwohl sie bereits im Zielwert von EUR 1,15 Mio. enthalten sind.“",
+        "status": "risk"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "RWI-Bring-Down- & Underwriting-Gespräch – Meridian",
+        "date": "2026-11-27",
+        "from": "Marcus Vance",
+        "to": "Sie; Dr. Eva Hofstetter; Oliver Grant; Rachel Park",
+        "signal": "Versicherer setzt Frist Montagmittag: „Rachel bestätigte, dass die RWI-Deckungszusage noch am Dienstag erteilt werden kann, sofern die bereinigte Anlage 4.14 bis Montag 12:00 Uhr eingeht.“",
+        "status": "open"
+      },
+      {
+        "id": "n2",
+        "type": "note",
+        "source": "Sonntags-Vorbereitungsnotiz – Stand Closing-Checkliste",
+        "date": "2026-11-29",
+        "from": "Sie",
+        "to": "Interne Aktennotiz",
+        "signal": "Drei offene Hürden vor dem Signing: „Nachverhandlung bei Klausel 1.1 heute Abend vom Tisch nehmen, bereinigte Anlage 4.14 bis Montagmittag liefern und Borealis-Vollzugsbedingung 7.2(d) schließen, bevor Lukas abspringt.“",
+        "status": "open"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Pre-Signing-Prüfung SPA & Closing – Projekt Kestrel",
+        "date": "2026-11-30T14:00",
+        "from": "Sie",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; Marcus Vance; Dr. Eva Hofstetter; Oliver Grant; Matthias Krüger",
+        "signal": "Finale Pre-Signing-Gesamtrunde: „Entscheidungstermin zur Fixierung von SPA v7, RWI-Anlagen und dem weiteren Vorgehen zu Vollzugsbedingung 7.2(d) für das Signing am 3. Dezember.“",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Klausel 1.1 – Definition der Finanzverbindlichkeiten (Indebtedness)",
+      "before": {
+        "file": "Project_Kestrel_SPA_v4.pdf",
+        "text": "„Finanzverbindlichkeiten“ (Indebtedness) bezeichnet ohne Doppelzählung sämtliche Kapitalbeträge, aufgelaufene Zinsen und Vorfälligkeitsentschädigungen aus aufgenommenen Darlehen, aktivierten Leasingverhältnissen und Gesellschafterdarlehen und schließt zur Klarstellung Verbindlichkeiten aus Lieferungen und Leistungen sowie im Net Working Capital berücksichtigte abgegrenzte Kundenumsätze aus."
+      },
+      "after": {
+        "file": "Project_Kestrel_SPA_v6.pdf",
+        "text": "„Finanzverbindlichkeiten“ (Indebtedness) bezeichnet ohne Doppelzählung sämtliche Kapitalbeträge, aufgelaufene Zinsen und Vorfälligkeitsentschädigungen aus aufgenommenen Darlehen, aktivierten Leasingverhältnissen, Gesellschafterdarlehen sowie sämtliche Kundenvorauszahlungen oder Verpflichtungen aus abgegrenzten Umsatzerlösen mit einer verbleibenden Leistungsdauer von mehr als neunzig (90) Tagen."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "07.–16. Sep. 2026",
+        "label": "LOI-Unterzeichnung & Start der Due Diligence",
+        "itemCount": 5,
+        "summary": "LOI über EUR 28 Mio. mit abgegrenzten Umsatzerlösen im Working Capital unterzeichnet, striktes NDA mit Cloud-KI-Verbot vereinbart und Change-of-Control-Zustimmung von Borealis Energy identifiziert."
+      },
+      {
+        "window": "12.–23. Okt. 2026",
+        "label": "Due-Diligence-Welle, RheinGrid-Forderung & SPA v4",
+        "itemCount": 6,
+        "summary": "84 zusätzliche Q&A-Anfragen belasten die Gründer, CTO meldet RheinGrid-SLA-Forderung über EUR 95.000, SPA v4 verankert saubere Klausel 1.1 und RWI-Indikation geht ein."
+      },
+      {
+        "window": "18.–30. Nov. 2026",
+        "label": "Pre-Signing-Endspurt, Anlagenwiderspruch & Abweichung in SPA v6",
+        "itemCount": 14,
+        "summary": "Borealis-Zustimmung stockt, Offenlegungsanlage 4.14 widerspricht 4.12, Gründer droht mit Aussetzung und SPA v6 verschiebt stillschweigend EUR 640.000 in die Net Debt."
+      }
+    ],
+    "pattern": "Verkörpert vier dokumentierte Bruchmuster im Boutique-M&A-Geschäft: (1) Widersprüchliche Offenlegungsanlagen zwischen einzelnen Abschnitten mit Täuschungs- und RWI-Deckungsrisiko (unmittelbar angelehnt an die Entscheidung des Delaware Court of Chancery in Aldrich Capital Partners Fund, LP v. Bray, Mayer Brown Jan. 2025); (2) Kaufpreisnachverhandlungen bei Working Capital / Net Debt durch stillschweigende Abweichungen zwischen Entwurfsfassungen (SRS Acquiom Deal Terms Study 2024–2025; r/biglaw-Diskussionen zu vFinal- und Closing-Checklisten-Müdigkeit); (3) Späte Verkäufer-Transaktionsmüdigkeit und stockende Drittzustimmungen als Vollzugsbedingungen (Beraterinterviews von Axial/Firmex mit Alan Crossley und Ashley Edwards); sowie (4) Existenzielle MNPI-/NDA-Verbote für Cloud-KI (Intralinks-Studie zu Deal Leaks mit 50,2 % gegenüber 28,6 % Prämien bei durchgesickerten Transaktionen).",
+    "sources": [
+      {
+        "title": "Delaware Law Alert: Avoiding Ambiguities in M&A Disclosure Schedules (Aldrich Capital Partners Fund, LP v. Bray)",
+        "publisher": "Mayer Brown",
+        "url": "https://www.mayerbrown.com/en/insights/publications/2025/01/delaware-law-alert-avoiding-ambiguities-in-ma-disclosure-schedules"
+      },
+      {
+        "title": "Deal Fatigue — Reasons Mergers & Acquisitions Fall Apart",
+        "publisher": "Wall Street Oasis",
+        "url": "https://www.wallstreetoasis.com/resources/skills/finance/deal-fatigue"
+      },
+      {
+        "title": "Interview with Ashley Edwards of Husch Blackwell (Preventing Deal Fatigue)",
+        "publisher": "Firmex",
+        "url": "https://www.firmex.com/resources/insight/interview-with-ashley-edwards-of-husch-blackwell/"
+      },
+      {
+        "title": "The Purchase Agreement — A Primer for Business Owners (Disclosure Schedules)",
+        "publisher": "Axial",
+        "url": "https://www.axial.net/blog/purchase-agreement-primer-business-owners/"
+      },
+      {
+        "title": "The Messy Marketplace: Q&A with Brent Beshore",
+        "publisher": "Firmex",
+        "url": "https://www.firmex.com/resources/blog/the-messy-marketplace-qa-with-brent-beshore/"
+      },
+      {
+        "title": "Global M&A Insights & Virtual Data Room Resources",
+        "publisher": "Datasite",
+        "url": "https://www.datasite.com/en/resources"
+      }
+    ]
+  },
+  {
+    "id": "commercial-mediation",
+    "audience": "Mediatoren (Wirtschaft, Familie, Arbeitsplatz)",
+    "setting": "Claire Delacroix ist eine unabhängige Wirtschaftsmediatorin und begleitet einen Gesellschafterstreit über die Anteilsübernahme zwischen der ausscheidenden CTO Hannah Lindholm (45 %) und dem verbleibenden CEO Stefan Baumann (55 %) der Veridian MedTech GmbH. Nachdem Mediationssitzung 2 am 10. November ein unterzeichnetes unverbindliches Eckpunktepapier hervorgebracht hatte, übernahmen die Anwälte die Ausarbeitung der finalen Vergleichsvereinbarung; die morgige Abschlusssitzung muss die verbleibenden Lücken schließen, bevor das gerichtliche Ruhen des Verfahrens am 7. Dezember ausläuft.",
+    "question": "Was hat sich seit Mediationssitzung 2 vor der morgigen Abschlusssitzung zu Veridian geändert?",
+    "meeting": {
+      "title": "Abschließende Mediationssitzung – Gesellschafter Veridian",
+      "when": "Morgen, 11:00 Uhr",
+      "date": "2026-11-30T11:00"
+    },
+    "findings": [
+      {
+        "title": "Vergleichsvereinbarung v3 ersetzt das 12-monatige Abwerbeverbot durch ein 24-monatiges Wettbewerbsverbot.",
+        "detail": "Das Eckpunktepapier vom 10. November beschränkte Klausel 8.2 auf 18 namentlich genannte Klinikkunden für 12 Monate; Stefans Anwalt fügte in v3 jedoch ein DACH-weites Branchenverbot ein.",
+        "sources": [
+          "d3",
+          "d4",
+          "e10"
+        ]
+      },
+      {
+        "title": "Vertraulichkeitsgrenze im Einzelgespräch: Hannahs Spielraum von EUR 40.000 bei Tranche 1 ist streng vertraulich.",
+        "detail": "In ihrem vertraulichen Einzelgespräch am 12. November erklärte Hannah, sie könne eine geringere Sofortzahlung nur bei einem Closing vor dem 31. Dezember akzeptieren, und untersagte jede Weitergabe, solange Klausel 8.2 nicht bereinigt ist.",
+        "sources": [
+          "d1",
+          "n2",
+          "k2"
+        ]
+      },
+      {
+        "title": "Die steuerliche Treuhand-Stellungnahme der neutralen Steuerberaterin Dr. Petra Vogel ist seit dem 23. November überfällig.",
+        "detail": "Beide Seiten machten die Auszahlungstermine der Tranchen von ihrem für Montag zugesagten Steuervermerk abhängig; das angekündigte PDF ging vor der morgigen Mediationssitzung nie ein.",
+        "sources": [
+          "e6",
+          "e11",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Führen Sie zunächst ein 15-minütiges Einzelgespräch mit Dr. Philipp Weber, um Klausel 8.2 auf das Eckpunktepapier vom 10. November zurückzuführen, haken Sie bis 09:30 Uhr bei Dr. Petra Vogel wegen der steuerlichen Treuhand-Stellungnahme nach und halten Sie Hannahs Zugeständnis bei Tranche 1 strikt vertraulich, bis das Wettbewerbsverbot gestrichen ist.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "Sie",
+        "fullName": "Claire Delacroix",
+        "role": "Zertifizierte Wirtschaftsmediatorin",
+        "organisation": "Delacroix Dispute Resolution",
+        "emails": 41,
+        "meetings": 10,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Neutrale Mediatorin, gebunden an die gesetzliche Verschwiegenheitspflicht (§ 4 MediationsG & Mediationsvereinbarung) sowie an strikte Vertraulichkeit in Einzelgesprächen."
+      },
+      {
+        "id": "p1",
+        "name": "Hannah Lindholm",
+        "role": "Ausscheidende Mitgründerin & CTO (45 %)",
+        "organisation": "Veridian MedTech GmbH",
+        "emails": 13,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Ein Wettbewerbsverbot ist ihre absolute rote Linie; offenbarte in Einzelgespräch 2 vertraulich einen steuerjahresbezogenen Spielraum von EUR 40.000 bei Tranche 1 (NICHT WEITERGEBEN)."
+      },
+      {
+        "id": "p2",
+        "name": "Stefan Baumann",
+        "role": "Verbleibender Mitgründer & CEO (55 %)",
+        "organisation": "Veridian MedTech GmbH",
+        "emails": 12,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Benötigt vor dem 15. Dezember einen unterzeichneten Gesellschaftervergleich, um die Series-B-Brückenfinanzierung freizuschalten; akzeptierte in Mediationssitzung 2 mündlich das 12-monatige Abwerbeverbot."
+      },
+      {
+        "id": "p3",
+        "name": "Dr. Philipp Weber",
+        "role": "Rechtsanwalt von Stefan Baumann",
+        "organisation": "Weber & Söhne Rechtsanwälte",
+        "emails": 14,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Entwarf Vergleichsvereinbarung v3 und weitete Klausel 8.2 eigenmächtig zu einem 24-monatigen Diagnostik-Wettbewerbsverbot im DACH-Raum aus."
+      },
+      {
+        "id": "p4",
+        "name": "Anja Roth",
+        "role": "Rechtsanwältin von Hannah Lindholm",
+        "organisation": "Roth Corporate Disputes",
+        "emails": 13,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Wies Entwurf v3 am 27. November zurück und warnte, dass Hannah das Ruhen des Verfahrens am 7. Dezember auslaufen lassen wird, falls Klausel 8.2 nicht zum Eckpunktepapier zurückkehrt."
+      },
+      {
+        "id": "p5",
+        "name": "Dr. Petra Vogel",
+        "role": "Gemeinsame neutrale Steuer- & Treuhandberaterin",
+        "organisation": "Vogel Steuerberatung",
+        "emails": 6,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-27",
+        "note": "Nach Mediationssitzung 2 gemeinsam beauftragt, bis zum 23. November eine Stellungnahme zur steuerneutralen Treuhandabwicklung zu liefern; letzte Antwort am 20. November, auf die Erinnerung vom 27. November keine Reaktion."
+      },
+      {
+        "id": "p6",
+        "name": "Julian Hart",
+        "role": "Beiratsbeobachter (Lead-Investor)",
+        "organisation": "Helvetia BioVentures",
+        "emails": 5,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-24",
+        "note": "Macht die Brückenfinanzierungstranche für Veridian über EUR 3,5 Mio. von einer bis zum 15. Dezember vollständig unterzeichneten Ausstiegsvereinbarung der Gesellschafter abhängig."
+      },
+      {
+        "id": "p7",
+        "name": "Nora Sjöberg",
+        "role": "Unabhängige Unternehmensbewerterin",
+        "organisation": "Nordic Valuation Partners",
+        "emails": 4,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-10-28",
+        "note": "Lieferte die neutrale Bewertungsbandbreite (EUR 1,35–1,55 Mio.), die in Mediationssitzung 2 den Vergleichspreis von EUR 1,44 Mio. ermöglichte."
+      },
+      {
+        "id": "p8",
+        "name": "Daniela Frei",
+        "role": "Justizangestellte (Verwaltung Verfahrensruhen)",
+        "organisation": "Handelsgericht (Geschäftsstelle)",
+        "emails": 3,
+        "meetings": 0,
+        "strength": "low",
+        "lastContact": "2026-11-16",
+        "note": "Bestätigte, dass das Ruhen des Verfahrens am 7. Dezember 2026 um 17:00 Uhr endet, sofern keine gemeinsame Klagerücknahme eingereicht wird."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "Vorgespräch vor Mediationsbeginn – Hannah Lindholm",
+        "date": "2026-09-15",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Anja Roth",
+        "signal": "Zentrale rote Linie von Anfang an benannt: „Über Kaufpreis und Tranchen kann ich verhandeln, aber ich werde niemals ein breites Branchen-Wettbewerbsverbot unterschreiben, das mich aus der Medizintechnik aussperrt.“",
+        "status": "term"
+      },
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Positionspapier vor Mediationsbeginn – Stefan Baumann",
+        "date": "2026-09-17",
+        "from": "Dr. Philipp Weber",
+        "to": "Sie; Stefan Baumann",
+        "signal": "Prioritäten des CEO umrissen: „Stefans Hauptanliegen ist der Schutz unserer 18 aktiven Klinikverträge sowie ein Abschluss vor dem Dezember-Meilenstein für die Brückenfinanzierung von Helvetia BioVentures.“",
+        "status": "term"
+      },
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Agreement_to_Mediate_Veridian_Signed.pdf",
+        "date": "2026-09-21",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Strenge Einzelgesprächs- und Lokalitätsklausel: „Informationen aus vertraulichen Einzelgesprächen dürfen ohne ausdrückliche Freigabe nicht weitergegeben werden; Mediationsnotizen dürfen nicht auf externen Cloud-KI-Servern verarbeitet werden.“",
+        "status": "term"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "Gemeinsamer Auftrag – neutrale Anteilsbewertung",
+        "date": "2026-09-24",
+        "from": "Sie",
+        "to": "Nora Sjöberg; Anja Roth; Dr. Philipp Weber",
+        "signal": "Parteien vereinbaren neutralen Bewertungsanker: „Beide Gesellschafter beauftragen gemeinsam Nordic Valuation Partners mit einer unverbindlichen Verkehrswertbandbreite bis Ende Oktober.“",
+        "status": "done"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "Bestätigung Ruhen des Verfahrens – Verfahren HG-2026-419",
+        "date": "2026-09-25",
+        "from": "Daniela Frei",
+        "to": "Anja Roth; Dr. Philipp Weber; Sie",
+        "signal": "Verfahrensruhen für die Mediation gewährt: „Das Verfahren ruht für die Dauer der Mediation bis zum 7. Dezember 2026.“",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "NordicValuation_Veridian_45pct_Range.pdf",
+        "date": "2026-10-28",
+        "from": "Nora Sjöberg",
+        "to": "Sie; Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Bewertungsbandbreite verankert Übernahmegespräche: „Der ermittelte faire Marktwert für Frau Lindholms Beteiligung von 45 % liegt zwischen EUR 1.350.000 und EUR 1.550.000.“",
+        "status": "term"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Mediationssitzung 1 – gemeinsame Eröffnung & erste Einzelgespräche",
+        "date": "2026-11-03",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Abstand von EUR 650.000 auf EUR 180.000 verringert: „Die Parteien rückten von ihren Prozesspositionen ab und vereinbarten, in Mediationssitzung 2 eine Übernahmestruktur in zwei Tranchen zu prüfen.“",
+        "status": "done"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "Notiz Einzelgespräch 1 – Stefan Baumann (VERTRAULICH)",
+        "date": "2026-11-03",
+        "from": "Sie",
+        "to": "Vertrauliche Einzelgesprächsakte – Seite B",
+        "signal": "Vertrauliche Liquiditätsgrenze festgehalten: „Stefan räumte ein, dass Veridian vor Eingang der Helvetia-Brückenfinanzierung nicht mehr als EUR 900.000 sofort überweisen kann; Investorendruck NICHT OFFENLEGEN.“",
+        "status": "term"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "Mediationssitzung 2 – Durchbruch & Eckpunktepapier",
+        "date": "2026-11-10",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Grundsatzeinigung erzielt: „Vereinbart wurden EUR 1.440.000 Gesamtabfindung (EUR 880.000 beim Closing + EUR 560.000 nach 12 Monaten über Treuhandkonto) sowie ein 12-monatiges Klinik-Abwerbeverbot gemäß Anlage B.“",
+        "status": "done"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Veridian_Heads_of_Terms_10Nov.pdf",
+        "date": "2026-11-10",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Unterzeichnete unverbindliche Ausgangsfassung von Klausel 8.2: „Für zwölf (12) Monate nach dem Closing wird Frau Lindholm die achtzehn (18) in Anlage B aufgeführten Klinikkunden nicht direkt abwerben; es steht ihr weiterhin frei, in der Medizintechnik tätig zu sein, zu beraten oder zu investieren.“",
+        "status": "term"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "Gemeinsame steuerliche Treuhandfrage – Strukturierung Tranche 2",
+        "date": "2026-11-11",
+        "from": "Sie",
+        "to": "Dr. Petra Vogel; Anja Roth; Dr. Philipp Weber",
+        "signal": "Nachgelagerte steuerliche Prüfung beauftragt: „Bitte bestätigen Sie bis Montag, den 23. November, ob die Auszahlung von Tranche 2 aus dem Notaranderkonto im Dez. 2027 die steuerliche Behandlung als Veräußerungsgewinn für Frau Lindholm wahrt.“",
+        "status": "open"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Vertrauliches Einzelgespräch (Telefonat) – Hannah Lindholm (STRENG VERTRAULICH)",
+        "date": "2026-11-12",
+        "from": "Hannah Lindholm",
+        "to": "Sie",
+        "signal": "Bedingtes Zugeständnis unter Einzelgesprächs-Vertraulichkeit: „Falls Stefan bei der Liquidität eng ist, könnte ich Tranche 1 um EUR 40.000 auf EUR 840.000 senken – NUR wenn wir vor dem 31. Dezember vollziehen; sagen Sie seiner Seite NICHTS davon, solange die Schutzklausel nicht sauber bleibt.“",
+        "status": "risk"
+      },
+      {
+        "id": "n2",
+        "type": "note",
+        "source": "Vertraulichkeitssperre Einzelgespräch 2 – Hannah Lindholm",
+        "date": "2026-11-12",
+        "from": "Sie",
+        "to": "Vertrauliche Einzelgesprächsakte – Seite A",
+        "signal": "Harte Grenze nach § 4 MediationsG markiert: „Hannahs Spielraum von EUR 40.000 bei Tranche 1 NICHT ohne erneute ausdrückliche Zustimmung an Stefan oder Dr. Weber weitergeben.“",
+        "status": "risk"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "Erinnerung: Ruhen des Verfahrens endet am 7. Dezember 2026",
+        "date": "2026-11-16",
+        "from": "Daniela Frei",
+        "to": "Anja Roth; Dr. Philipp Weber; Sie",
+        "signal": "Verfahrensrechtliche Fristwarnung: „Geht bis zum 7. Dezember um 17:00 Uhr keine gemeinsame Klagerücknahme oder Verlängerungsbitte bei der Geschäftsstelle ein, wird der Termin zur Beweisaufnahme automatisch fortgesetzt.“",
+        "status": "open"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "AW: Gemeinsame steuerliche Treuhandfrage – Liefertermin",
+        "date": "2026-11-20",
+        "from": "Dr. Petra Vogel",
+        "to": "Sie; Anja Roth; Dr. Philipp Weber",
+        "signal": "Nicht eingehaltene Lieferzusage: „Ich schließe gerade die kantonale Steuerprüfung ab – das unterzeichnete PDF der Treuhand-Stellungnahme sende ich bis Montagabend, den 23. November.“ Kein Folge-PDF vorhanden.",
+        "status": "open"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "Vergleichsvereinbarung v1 – erster Langfassungsentwurf",
+        "date": "2026-11-23",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; Sie",
+        "signal": "Erste Langfassung entspricht beim Preis dem Eckpunktepapier: „Anbei die Langfassung des Anteilsübertragungs- und Vergleichsvertrags v1; die Klinikliste in Anlage B wird noch ergänzt.“",
+        "status": "done"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "Meilenstein Brückenfinanzierung – Frist 15. Dezember",
+        "date": "2026-11-24",
+        "from": "Julian Hart",
+        "to": "Stefan Baumann; CC Sie",
+        "signal": "Investorendruck verschärft sich: „Der Investitionsausschuss von Helvetia BioVentures verlangt bis zum 15. Dezember einen unterzeichneten, unbedingten Gesellschaftervergleich, um die Brückenfinanzierung über EUR 3,5 Mio. freizugeben.“",
+        "status": "risk"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "Pendelgespräch – Stefan Baumann & Dr. Philipp Weber",
+        "date": "2026-11-25",
+        "from": "Sie",
+        "to": "Stefan Baumann; Dr. Philipp Weber",
+        "signal": "Seite B äußert kurzfristige wirtschaftliche Sorge: „Stefan befürchtete, Investoren könnten stärkeren Konkurrenzschutz verlangen; Dr. Weber versprach, in v3 ‚Standardklauseln nachzuschärfen‘.“",
+        "status": "risk"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "Vergleichsvereinbarung v3 – bereit für die Abschlusssitzung",
+        "date": "2026-11-26",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; Sie; Stefan Baumann",
+        "signal": "Begleittext verschleiert inhaltliche Verschiebung: „Anbei Vergleichsvereinbarung v3 mit investorenüblichen Standardanpassungen vor der Abschlusssitzung am Montag.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Veridian_Settlement_Agreement_v3.pdf",
+        "date": "2026-11-26",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; Sie; Stefan Baumann",
+        "signal": "Klausel 8.2 zu 24-monatigem Branchenverbot ausgeweitet: „Für vierundzwanzig (24) Monate nach dem Closing darf Frau Lindholm für kein Unternehmen der medizinischen Diagnostik im DACH-Raum tätig werden, es beraten, gründen oder mehr als 2 % Anteile daran halten.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Dringender Anruf von Hannah Lindholm nach Lektüre von v3",
+        "date": "2026-11-26",
+        "from": "Hannah Lindholm",
+        "to": "Sie",
+        "signal": "Grundsatzeinigung steht vor dem Scheitern: „Dieses 24-monatige Wettbewerbsverbot ist ein glatter Bruch dessen, was wir am 10. November unterschrieben haben – ich unterschreibe nichts, solange es nicht verschwindet.“",
+        "status": "risk"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Widerspruch zu Vergleichsvereinbarung v3 – Verstoß von Klausel 8.2 gegen das Eckpunktepapier",
+        "date": "2026-11-27",
+        "from": "Anja Roth",
+        "to": "Sie; Dr. Philipp Weber",
+        "signal": "Anwältin droht mit Wiederaufnahme des Prozesses: „Klausel 8.2 in v3 widerspricht unmittelbar dem Eckpunktepapier vom 10. November; erfolgt am Montag keine Rücknahme, lassen wir das Ruhen des Verfahrens am 7. Dezember auslaufen.“",
+        "status": "mismatch"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "Nachfrage: Überfällige steuerliche Treuhand-Stellungnahme (PDF)",
+        "date": "2026-11-27",
+        "from": "Sie",
+        "to": "Dr. Petra Vogel; CC Anja Roth; Dr. Philipp Weber",
+        "signal": "Fehlende Voraussetzung angemahnt: „Kurze Nachfrage – wir haben die für den 23. November zugesagte steuerliche Treuhand-Stellungnahme noch nicht erhalten und benötigen sie vor der Abschlusssitzung am Montag um 11:00 Uhr.“",
+        "status": "open"
+      },
+      {
+        "id": "n3",
+        "type": "note",
+        "source": "Vorbereitungs-Checkliste Mediatorin – Abschlusssitzung am Montag",
+        "date": "2026-11-27",
+        "from": "Sie",
+        "to": "Interne Aktennotiz",
+        "signal": "Ablaufplan festgelegt: „Zuerst Einzelgespräch mit Weber zur Rücknahme von Klausel 8.2 unter Verweis auf die Investorenfrist am 15. Dez.; Hannahs Spielraum von EUR 40.000 bei Tranche 1 strikt in Reserve halten.“",
+        "status": "open"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Abschließende Mediationssitzung – Gesellschafter Veridian",
+        "date": "2026-11-30T11:00",
+        "from": "Sie",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Entscheidende Abschlusssitzung: „90-minütige abschließende Mediationssitzung zur Fixierung verbindlicher Vergleichsbedingungen 7 Tage vor Ablauf des Verfahrensruhens.“",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Klausel 8.2 – Nachvertragliches Wettbewerbs- und Abwerbeverbot",
+      "before": {
+        "file": "Veridian_Heads_of_Terms_10Nov.pdf",
+        "text": "Für zwölf (12) Monate nach dem Closing wird Frau Lindholm die achtzehn (18) in Anlage B aufgeführten Klinikkunden nicht direkt abwerben; es steht ihr weiterhin frei, im Bereich Medizintechnik und Diagnostik tätig zu sein, zu beraten oder zu investieren."
+      },
+      "after": {
+        "file": "Veridian_Settlement_Agreement_v3.pdf",
+        "text": "Für vierundzwanzig (24) Monate nach dem Closing darf Frau Lindholm weder unmittelbar noch mittelbar für ein Unternehmen der medizinischen Diagnostik oder klinischen Software mit Geschäftstätigkeit in Deutschland, Österreich oder der Schweiz tätig werden, es beraten, gründen oder mehr als 2 % der Anteile daran halten."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "15.–25. Sep. 2026",
+        "label": "Vorgespräche, Vertraulichkeitsprotokoll & Verfahrensruhen",
+        "itemCount": 5,
+        "summary": "Vorgespräche klären Hannahs rote Linie beim Wettbewerbsverbot, die Parteien unterzeichnen die Mediationsvereinbarung mit Cloud-KI-Verbot und das gerichtliche Ruhen des Verfahrens beginnt."
+      },
+      {
+        "window": "28. Okt.–12. Nov. 2026",
+        "label": "Bewertung, Mediationssitzungen 1–2 & Eckpunktepapier",
+        "itemCount": 8,
+        "summary": "Neutrale Bewertung verankert die Übernahme über EUR 1,44 Mio., Mediationssitzung 2 führt zum Eckpunktepapier und Hannah teilt in Einzelgespräch 2 streng vertraulich ihren Spielraum von EUR 40.000 bei Tranche 1."
+      },
+      {
+        "window": "16.–30. Nov. 2026",
+        "label": "Abweichungen in der Ausarbeitung & überfälliger Steuervermerk",
+        "itemCount": 12,
+        "summary": "Dr. Vogels steuerliche Treuhand-Stellungnahme überschreitet den 23. Nov., Dr. Weber wandelt Klausel 8.2 in v3 stillschweigend in ein 24-monatiges Wettbewerbsverbot um und der Vergleich droht vor dem 7. Dez. zu scheitern."
+      }
+    ],
+    "pattern": "Verkörpert das zentrale Risikoprofil nach Mediationssitzungen, wie es von CEDR dokumentiert wird (17–20 % der mediierten Fälle schließen erst kurz nach dem eigentlichen Mediationstag in einer fragilen Nachverhandlungsphase im Pendelverfahren ab), ergänzt durch die kalifornische Rechtsprechung zu anfälligen Grundsatzeinigungen und Eckpunktepapieren (Fair v. Bakhtiari; Olam v. Congress Mortgage Co.), John Fords Fachliteratur zur Nachbetreuung nach Mediationssitzungen sowie die absolute gesetzliche und einzelgesprächsbezogene Verschwiegenheitspflicht (§ 4 & § 2 Abs. 3 MediationsG, ABA Model Standards Standard V, Cassel v. Superior Court, Rojas v. Superior Court sowie Jim Melameds Warnungen auf Mediate.com vor dem Verlust des Mediationsprivilegs durch Cloud-KI).",
+    "sources": [
+      {
+        "title": "The Tenth & Eleventh Mediation Audits (2023 & 2025)",
+        "publisher": "Centre for Effective Dispute Resolution (CEDR)",
+        "url": "https://www.cedr.com"
+      },
+      {
+        "title": "The Importance Of Follow Up",
+        "publisher": "Mediate.com (John Ford)",
+        "url": "https://mediate.com/the-importance-of-follow-up/"
+      },
+      {
+        "title": "Agreement to Mediate – Confidential AI Use in Mediation",
+        "publisher": "Mediate.com (Jim Melamed)",
+        "url": "https://mediate.com/agreement-to-mediate-confidential-ai-use-in-mediation/"
+      },
+      {
+        "title": "Mediation Confidentiality: Misconceptions, Pitfalls, and Best Practices",
+        "publisher": "Mediate.com",
+        "url": "https://www.mediate.com/mediation-confidentiality-misconceptions-pitfalls-and-best-practices/"
+      },
+      {
+        "title": "§ 4 MediationsG — Verschwiegenheitspflicht",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/mediationsg/__4.html"
+      },
+      {
+        "title": "ABA Model Standards of Conduct for Mediators (Standard V: Confidentiality)",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org/content/dam/aba/administrative/dispute_resolution/dispute_resolution/model_standards_conduct_april2007.pdf"
+      },
+      {
+        "title": "Fair v. Bakhtiari — Settlement Agreements Executed During Mediation",
+        "publisher": "Legal 500",
+        "url": "https://www.legal500.com/developments/thought-leadership/settlement-agreements-executed-during-mediation-s-only-admissible-if-they-include-clear-language-demonstrating-the-parties-intent-to-be-bound/"
+      },
+      {
+        "title": "Cassel v. Superior Court, 51 Cal. 4th 113 (2011)",
+        "publisher": "FindLaw / Supreme Court of California",
+        "url": "https://caselaw.findlaw.com/court/ca-supreme-court/1531631.html"
+      }
+    ]
+  }
+]

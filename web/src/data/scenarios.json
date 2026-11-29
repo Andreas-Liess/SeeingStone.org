@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "law-firm-germany",
+    "audience": "Solo lawyers and small/mid-sized law firms (incl. Germany)",
+    "setting": "Dr. Katrin Brenner, a partner at a nine-lawyer commercial law firm in Munich, represents machinery supplier Nordwerk Präzision GmbH in a EUR 620,000 warranty dispute with Veltmann Automatisierung AG. With a statutory limitation standstill expiring on 4 December 2026 and opposing counsel circulating a revised settlement draft, she prepares for Monday morning's client review call.",
+    "question": "What should I know before tomorrow's settlement call with Nordwerk?",
+    "meeting": {
+      "title": "Mandantengespräch — Nordwerk settlement review",
+      "when": "Tomorrow, 09:30",
+      "date": "2026-11-30T09:30"
+    },
+    "findings": [
+      {
+        "title": "Opposing counsel removed the EUR 180,000 liability cap in Draft v4.",
+        "detail": "Draft v2 capped total warranty liability at EUR 180,000, but Draft v4 carves out production downtime and consequential losses without a redline note.",
+        "sources": [
+          "d2",
+          "d4",
+          "e11"
+        ]
+      },
+      {
+        "title": "Nordwerk's CFO never confirmed the 4 December limitation waiver.",
+        "detail": "You emailed the standstill extension on 18 November without a read receipt; no countersigned copy came back and your associate assumed it was filed.",
+        "sources": [
+          "d1",
+          "e8",
+          "e10",
+          "n3"
+        ]
+      },
+      {
+        "title": "External auditor Martin Seidel is joining over a EUR 42,000 rework gap.",
+        "detail": "Nordwerk's own QA report puts actual rework costs at EUR 38,000, contradicting the EUR 80,000 invoice credit written into the settlement schedule.",
+        "sources": [
+          "d3",
+          "e12",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Send a clean Clause 6.3 redline comparing Draft v2 and Draft v4 before 09:00, obtain CFO Tobias Krenn's signed standstill extension today, and reconcile the EUR 42,000 QA credit before Martin Seidel joins.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "You",
+        "fullName": "Dr. Katrin Brenner",
+        "role": "Partner, Commercial Litigation & Contracts",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 46,
+        "meetings": 9,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Lead partner on the Nordwerk Präzision mandate; responsible for § 43a BRAO / § 203 StGB compliance and final settlement sign-off."
+      },
+      {
+        "id": "p1",
+        "name": "Tobias Krenn",
+        "role": "Chief Financial Officer",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 19,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Day-to-day client contact; tied up in year-end audit prep and never replied to the 18 November standstill-extension email."
+      },
+      {
+        "id": "p2",
+        "name": "Ingrid Hartmann",
+        "role": "Managing Director (Geschäftsführerin)",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 9,
+        "meetings": 3,
+        "strength": "high",
+        "lastContact": "2026-11-25",
+        "note": "Final client decision maker; explicitly capped settlement authority at EUR 180,000 with full release on 19 October."
+      },
+      {
+        "id": "p3",
+        "name": "Dr. Thomas Voss",
+        "role": "Partner (Opposing Counsel)",
+        "organisation": "Voss & Partner Rechtsanwälte",
+        "emails": 16,
+        "meetings": 3,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Represents Veltmann Automatisierung AG; circulated Settlement Draft v4 calling edits 'minor wording clean-ups' while stripping the liability cap."
+      },
+      {
+        "id": "p4",
+        "name": "Sabine Bergmann",
+        "role": "Senior Associate",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 14,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Drafted early schedules; assumed Krenn had signed the standstill extension and did not run a full redline on Draft v4."
+      },
+      {
+        "id": "p5",
+        "name": "Martin Seidel",
+        "role": "External Auditor (Wirtschaftsprüfer)",
+        "organisation": "Seidel & Koch Treuhand GmbH",
+        "emails": 4,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-27",
+        "note": "New participant on tomorrow's call; reviewing Nordwerk's warranty provision and challenging the EUR 80,000 rework credit."
+      },
+      {
+        "id": "p6",
+        "name": "Jörg Wagner",
+        "role": "Head of Quality Assurance",
+        "organisation": "Nordwerk Präzision GmbH",
+        "emails": 7,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-19",
+        "note": "Authored the October technical inspection report quantifying direct rework on Batch NW-2025-14 at EUR 38,000."
+      },
+      {
+        "id": "p7",
+        "name": "Claudia Richter",
+        "role": "General Counsel",
+        "organisation": "Veltmann Automatisierung AG",
+        "emails": 5,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-20",
+        "note": "Opposing in-house counsel; verbally endorsed a clean EUR 180,000 full-and-final cap during the 20 October settlement call."
+      },
+      {
+        "id": "p8",
+        "name": "Jonas Meier",
+        "role": "Paralegal (Fristenkontrolle)",
+        "organisation": "Brenner & Falk Rechtsanwälte PartG mbB",
+        "emails": 6,
+        "meetings": 1,
+        "strength": "medium",
+        "lastContact": "2026-11-25",
+        "note": "Maintains the Munich office deadline register; flagged the missing signed standstill extension five days ago."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Formal defect notice — Delivery Batch NW-2025-14",
+        "date": "2026-09-14",
+        "from": "Dr. Thomas Voss",
+        "to": "Tobias Krenn; You",
+        "signal": "Veltmann asserts EUR 620,000 claim: \"Total claimed damages stand at EUR 620,000 including line stoppage and customer penalties.\"",
+        "status": "risk"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Mandate kickoff & risk intake — Nordwerk",
+        "date": "2026-09-16",
+        "from": "You",
+        "to": "Ingrid Hartmann; Tobias Krenn; Sabine Bergmann",
+        "signal": "Mandate scope confirmed: \"Explore out-of-court settlement first while protecting limitation position under § 203 BGB.\"",
+        "status": "done"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "Re: Technical facts on spindle tolerances",
+        "date": "2026-09-17",
+        "from": "Jörg Wagner",
+        "to": "You; Tobias Krenn",
+        "signal": "Initial QA assessment disputes Veltmann's figures: \"Only 14 of 120 units showed out-of-tolerance wear; root cause looks partially operational.\"",
+        "status": "done"
+      },
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Standstill_Agreement_Verjaehrungshemmung_v1.pdf",
+        "date": "2026-09-18",
+        "from": "You",
+        "to": "Dr. Thomas Voss; Tobias Krenn",
+        "signal": "Hard limitation cutoff documented: \"Limitation standstill runs through 4 December 2026 at 24:00 CET unless extended in writing prior to expiry.\"",
+        "status": "term"
+      },
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "Call with Claudia Richter — settlement framework",
+        "date": "2026-09-21",
+        "from": "You",
+        "to": "Claudia Richter",
+        "signal": "Opposing GC signals commercial pragmatism: \"We want the machines running and a clean commercial compromise, not a two-year Landgericht expert fight.\"",
+        "status": "done"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "File note — initial exposure & Fristeneintrag",
+        "date": "2026-09-22",
+        "from": "You",
+        "to": "Private file note",
+        "signal": "Docket note logged: \"Entered 4 Dec 2026 standstill expiry with Jonas Meier; must secure written extension by 20 Nov if settlement not yet signed.\"",
+        "status": "done"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Nordwerk_QA_Inspection_Report_Batch14.pdf",
+        "date": "2026-10-12",
+        "from": "Jörg Wagner",
+        "to": "Tobias Krenn; Ingrid Hartmann; You",
+        "signal": "Technical audit caps direct rework cost: \"Verified component replacement and technician hours total EUR 38,000 net; no evidence of systemic batch failure.\"",
+        "status": "term"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "Re: Settlement mandate & accounting provision",
+        "date": "2026-10-14",
+        "from": "Tobias Krenn",
+        "to": "You; Ingrid Hartmann",
+        "signal": "CFO proposes commercial credit structure: \"We can offer a EUR 100,000 cash payment plus up to EUR 80,000 in rework credit notes to keep cash outflow low.\"",
+        "status": "term"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "Client strategy review — Nordwerk leadership",
+        "date": "2026-10-19",
+        "from": "You",
+        "to": "Ingrid Hartmann; Tobias Krenn; Jörg Wagner; Sabine Bergmann",
+        "signal": "Hard mandate ceiling set by MD: \"Ingrid authorised EUR 180,000 all-in maximum strictly on condition of full and final release of consequential claims.\"",
+        "status": "done"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "Joint counsel settlement call — Veltmann / Nordwerk",
+        "date": "2026-10-20",
+        "from": "You",
+        "to": "Dr. Thomas Voss; Claudia Richter; Sabine Bergmann",
+        "signal": "Commercial framework agreed in principle: \"Claudia Richter confirmed Veltmann can live with EUR 180,000 all-in subject to written settlement wording.\"",
+        "status": "done"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "First settlement draft — Batch NW-2025-14",
+        "date": "2026-10-21",
+        "from": "Sabine Bergmann",
+        "to": "Dr. Thomas Voss; Claudia Richter; You",
+        "signal": "Transmitted initial draft with full cap: \"Attached is Settlement Draft v1 reflecting yesterday's EUR 180,000 all-in settlement framework.\"",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "Nordwerk_Settlement_Draft_v2.pdf",
+        "date": "2026-10-23",
+        "from": "You",
+        "to": "Dr. Thomas Voss; Tobias Krenn; Ingrid Hartmann",
+        "signal": "Agreed Clause 6.3 cap baseline: \"Aggregate liability for all claims including defects, rework, and production interruption shall be strictly capped at EUR 180,000.\"",
+        "status": "term"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "Re: Draft v2 review — Veltmann board timing",
+        "date": "2026-10-29",
+        "from": "Dr. Thomas Voss",
+        "to": "You; Sabine Bergmann",
+        "signal": "Opposing counsel flags minor review delay: \"Our client's board meets mid-November; we expect only minor tax and invoice-credit clarifications.\"",
+        "status": "done"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "Draft v3 comments — payment schedule wording",
+        "date": "2026-11-16",
+        "from": "Dr. Thomas Voss",
+        "to": "You; Sabine Bergmann",
+        "signal": "Draft v3 introduces payment split without touching cap: \"Attached v3 adjusts invoice-credit mechanics in Clause 4; Clause 6 remains unchanged pending final board sign-off.\"",
+        "status": "done"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "Standstill extension draft — ready for signature",
+        "date": "2026-11-17",
+        "from": "Dr. Thomas Voss",
+        "to": "You; Sabine Bergmann",
+        "signal": "Opposing counsel offers 60-day extension: \"Given remaining signing logistics, we are prepared to extend the 4 December standstill to 2 February 2027 if signed by both clients.\"",
+        "status": "open"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "URGENT: Sign standstill extension before 4 December",
+        "date": "2026-11-18",
+        "from": "You",
+        "to": "Tobias Krenn; cc Sabine Bergmann",
+        "signal": "Deadline email sent without confirmation: \"Please sign and return the attached standstill extension by 22 November so we avoid filing a protective writ before 4 December.\" No reply or read receipt recorded.",
+        "status": "risk"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Quick check-in with Jörg Wagner on QA annex",
+        "date": "2026-11-19",
+        "from": "Sabine Bergmann",
+        "to": "Jörg Wagner",
+        "signal": "QA head flags credit mismatch early: \"Why does the settlement schedule say EUR 80,000 rework credit when my signed report documented EUR 38,000?\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "Re: Settlement signing timeline",
+        "date": "2026-11-20",
+        "from": "Claudia Richter",
+        "to": "You; Dr. Thomas Voss",
+        "signal": "Veltmann GC hands final drafting to outside counsel: \"I am travelling next week; Thomas will send the final clean version for signatures after our CFO review.\"",
+        "status": "done"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Fristenkontrolle warning — Nordwerk standstill missing",
+        "date": "2026-11-25",
+        "from": "Jonas Meier",
+        "to": "Sabine Bergmann; You",
+        "signal": "Internal docket alert unresolved: \"Nine days to 4 December standstill expiry — countersigned extension from Tobias Krenn is still missing from the e-Akte.\"",
+        "status": "open"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Pre-call check-in — Ingrid Hartmann",
+        "date": "2026-11-25",
+        "from": "You",
+        "to": "Ingrid Hartmann",
+        "signal": "MD reiterates zero tolerance for open tail risk: \"I will not sign anything that leaves Veltmann able to come back for factory downtime later.\"",
+        "status": "term"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "Clean execution copy — Settlement Draft v4",
+        "date": "2026-11-26",
+        "from": "Dr. Thomas Voss",
+        "to": "You; Tobias Krenn; Sabine Bergmann",
+        "signal": "Silent redline omission in cover email: \"Attached is Draft v4 with minor wording clean-ups from Veltmann's CFO — ready for Monday review and signature.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Nordwerk_Settlement_Draft_v4.pdf",
+        "date": "2026-11-26",
+        "from": "Dr. Thomas Voss",
+        "to": "You; Tobias Krenn; Sabine Bergmann",
+        "signal": "Clause 6.3 silently gutted: \"Claims for production downtime, third-party line penalties, and consequential commercial losses remain expressly excluded from this cap and survive execution.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "n3",
+        "type": "note",
+        "source": "Internal desk note — Sabine before weekend",
+        "date": "2026-11-27",
+        "from": "Sabine Bergmann",
+        "to": "You",
+        "signal": "Unverified assumption on deadline & redline: \"Assumed Tobias signed the standstill directly with Voss; skimmed v4 cover email and looks clean for Monday.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e12",
+        "type": "email",
+        "source": "Audit query: EUR 42,000 variance on Veltmann rework credit",
+        "date": "2026-11-27",
+        "from": "Martin Seidel",
+        "to": "Tobias Krenn; You",
+        "signal": "Auditor challenges settlement accounting: \"Your QA report supports EUR 38,000, not EUR 80,000 — I am joining Monday's call to verify why EUR 42,000 is unsubstantiated.\"",
+        "status": "risk"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Mandantengespräch — Nordwerk settlement review",
+        "date": "2026-11-30T09:30",
+        "from": "Tobias Krenn",
+        "to": "You; Ingrid Hartmann; Sabine Bergmann; Martin Seidel",
+        "signal": "Final pre-signing client review: \"Martin Seidel added to invite on 27 Nov; standstill deadline falls in 4 days.\"",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Clause 6.3 — Liability Cap & Warranty Release",
+      "before": {
+        "file": "Nordwerk_Settlement_Draft_v2.pdf",
+        "text": "Nordwerk Präzision GmbH's aggregate liability for all claims arising out of or in connection with Delivery Batch NW-2025-14, including defects, rework, and production interruption, shall be strictly capped at EUR 180,000 and shall constitute full and final settlement upon payment."
+      },
+      "after": {
+        "file": "Nordwerk_Settlement_Draft_v4.pdf",
+        "text": "Nordwerk Präzision GmbH's liability for direct rectification costs under Delivery Batch NW-2025-14 shall be capped at EUR 180,000; claims for production downtime, third-party line penalties, and consequential commercial losses remain expressly excluded from this cap and survive execution."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "14–22 Sep 2026",
+        "label": "Defect claim & standstill kickoff",
+        "itemCount": 6,
+        "summary": "Veltmann serves EUR 620k warranty claim; Nordwerk instructs Brenner & Falk and signs initial standstill expiring 4 December."
+      },
+      {
+        "window": "12–29 Oct 2026",
+        "label": "QA audit & EUR 180k settlement draft",
+        "itemCount": 7,
+        "summary": "QA report quantifies EUR 38k rework, MD caps authority at EUR 180k all-in, and Draft v2 locks in the full liability cap."
+      },
+      {
+        "window": "16–30 Nov 2026",
+        "label": "Deadline crunch, Draft v4 drift & audit escalation",
+        "itemCount": 12,
+        "summary": "Unconfirmed standstill email, silent Clause 6.3 cap removal in Draft v4, internal handoff gap, and external auditor joining Monday's call."
+      }
+    ],
+    "pattern": "Combines the top three documented legal-malpractice failure modes: (1) German Fristversäumnis & unverified deadline emails (25–40% of German Berufshaftpflicht claims; BGH I ZR 125/21 holding that sending an urgent deadline email without read-receipt confirmation constitutes Kanzleiorganisationsverschulden); (2) Document preparation & silent clause drift (ABA 2020–2023 #1 claim-generating activity at >35%); and (3) Lawyer-client communication/instruction gaps (LawPRO #1 cause at >33%), all under strict German criminal secrecy (§ 203 StGB, § 43a/§ 43e BRAO, BRAK Dec 2024 AI guidance) that blocks generic cloud AI.",
+    "sources": [
+      {
+        "title": "BGH, Beschluss vom 18.11.2021 – I ZR 125/21 (Wiedereinsetzung & E-Mail-Lesebestätigung)",
+        "publisher": "Burhoff Online / Bundesgerichtshof",
+        "url": "https://burhoff.de/blog/wiedereinsetzung-i-wenn-fristablauf-droht-oder-rechtsanwalt-musste-email-lesebestatigung-anfordern/"
+      },
+      {
+        "title": "Profile of Legal Malpractice Claims (2016–2019 & 2020–2023)",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org"
+      },
+      {
+        "title": "Clio Legal Trends Report (Utilization & Non-Billable Overhead)",
+        "publisher": "Clio",
+        "url": "https://www.clio.com/resources/legal-trends"
+      },
+      {
+        "title": "6 Most Common Legal Malpractice Claims",
+        "publisher": "ALPS Insurance",
+        "url": "https://www.alpsinsurance.com/blog/6-most-common-legal-malpractice-claims"
+      },
+      {
+        "title": "§ 203 StGB — Verletzung von Privatgeheimnissen",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/stgb/__203.html"
+      },
+      {
+        "title": "§ 43a & § 43e BRAO — Verschwiegenheitspflicht & Inanspruchnahme von Dienstleistern",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/brao/__43e.html"
+      },
+      {
+        "title": "ABA Formal Opinion 512 — Generative Artificial Intelligence Tools",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf"
+      }
+    ]
+  },
+  {
+    "id": "boutique-ma-advisory",
+    "audience": "Boutique M&A advisors",
+    "setting": "Henrik Solberg runs a four-person sell-side M&A boutique advising the founders of Kestrel Telemetry AG on a EUR 28 million acquisition by mid-market private equity firm AlpenPeak Capital. Five months into diligence, with SPA Draft v6 circulating and founder deal fatigue mounting, he prepares for Monday's final pre-signing call ahead of the 3 December target signing.",
+    "question": "What is still unresolved before tomorrow's pre-signing call on Project Kestrel?",
+    "meeting": {
+      "title": "Pre-signing SPA & closing review — Project Kestrel",
+      "when": "Tomorrow, 14:00",
+      "date": "2026-11-30T14:00"
+    },
+    "findings": [
+      {
+        "title": "SPA Draft v6 shifts EUR 640,000 of deferred revenue into Net Debt.",
+        "detail": "The signed LOI and SPA v4 treated annual SaaS prepayments as Working Capital, but buyer counsel added them to Indebtedness in Clause 1.1 without an issues-list flag.",
+        "sources": [
+          "d1",
+          "d2",
+          "d5",
+          "e11"
+        ]
+      },
+      {
+        "title": "Disclosure Schedule 4.14 contradicts Schedule 4.12 on the RheinGrid dispute.",
+        "detail": "CTO Nadia Al-Mansoor flagged the EUR 95,000 SLA penalty claim in October and Schedule 4.12 lists it, yet Schedule 4.14 still reads \"None\", blocking RWI clearance.",
+        "sources": [
+          "e4",
+          "d4",
+          "e9"
+        ]
+      },
+      {
+        "title": "Borealis Energy's consent is unsigned while CEO Lukas Brandt nears deal fatigue.",
+        "detail": "Key customer CP 7.2(d) has stalled for ten days, and Lukas emailed privately on 24 November warning he will pause the sale if signing slips past 3 December.",
+        "sources": [
+          "e7",
+          "e8",
+          "k3",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Reject the Clause 1.1 Indebtedness reclassification in writing tonight citing the LOI and QoE memo, reconcile Schedule 4.14 with Schedule 4.12 before Rachel Park's RWI binder call, and escalate Borealis Energy's consent through Lukas's executive sponsor.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "You",
+        "fullName": "Henrik Solberg",
+        "role": "Managing Director",
+        "organisation": "Solberg Partners M&A",
+        "emails": 64,
+        "meetings": 12,
+        "strength": "high",
+        "lastContact": "2026-11-29",
+        "note": "Sell-side M&A advisor leading Project Kestrel under strict bilateral NDA and MNPI controls."
+      },
+      {
+        "id": "p1",
+        "name": "Lukas Brandt",
+        "role": "Co-Founder & CEO",
+        "organisation": "Kestrel Telemetry AG",
+        "emails": 28,
+        "meetings": 7,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Running operations while fielding five months of diligence; showing acute deal fatigue and threatening to walk if 3 December slips."
+      },
+      {
+        "id": "p2",
+        "name": "Nadia Al-Mansoor",
+        "role": "Co-Founder & CTO",
+        "organisation": "Kestrel Telemetry AG",
+        "emails": 15,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-25",
+        "note": "Disclosed the RheinGrid SLA claim on 14 October; assumes seller counsel cross-referenced it into every schedule."
+      },
+      {
+        "id": "p3",
+        "name": "Marcus Vance",
+        "role": "Deal Partner",
+        "organisation": "AlpenPeak Capital",
+        "emails": 21,
+        "meetings": 6,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "PE buyer lead; signed the September LOI confirming cash-free debt-free terms with SaaS prepayments inside Working Capital."
+      },
+      {
+        "id": "p4",
+        "name": "Dr. Eva Hofstetter",
+        "role": "Seller M&A Counsel",
+        "organisation": "Hofstetter Corporate Law",
+        "emails": 24,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Assembled Disclosure Schedules v3; listed RheinGrid under Schedule 4.12 (Litigation) but left Schedule 4.14 (Material Contracts) blank."
+      },
+      {
+        "id": "p5",
+        "name": "Oliver Grant",
+        "role": "Buyer M&A Counsel",
+        "organisation": "Grant & Sterling LLP",
+        "emails": 19,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Circulated SPA Draft v6 late Thursday night, sweeping >90-day deferred revenue into Clause 1.1 Indebtedness."
+      },
+      {
+        "id": "p6",
+        "name": "Matthias Krüger",
+        "role": "Financial & QoE Advisor",
+        "organisation": "Krüger Transaction Services",
+        "emails": 12,
+        "meetings": 3,
+        "strength": "medium",
+        "lastContact": "2026-11-27",
+        "note": "Sell-side QoE lead; confirmed Clause 1.1 double-counts EUR 640,000 of annual prepayments against the Working Capital peg."
+      },
+      {
+        "id": "p7",
+        "name": "Rachel Park",
+        "role": "RWI Underwriting Lead",
+        "organisation": "Meridian Specialty Insurance",
+        "emails": 6,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-27",
+        "note": "Underwriting the EUR 4.2M Representations & Warranties Insurance policy; flagged the Schedule 4.12 vs. 4.14 mismatch."
+      },
+      {
+        "id": "p8",
+        "name": "Tomasz Kowalski",
+        "role": "VP Procurement",
+        "organisation": "Borealis Energy SE",
+        "emails": 4,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-20",
+        "note": "Key enterprise customer (14% of ARR); has not yet signed Change-of-Control consent waiver required by CP 7.2(d)."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Project_Kestrel_LOI_Executed.pdf",
+        "date": "2026-09-07",
+        "from": "Marcus Vance",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; You",
+        "signal": "Executed headline pricing & peg: \"EUR 28.0M Enterprise Value, cash-free debt-free, Target Net Working Capital of EUR 1.15M inclusive of normal-course SaaS deferred revenue.\"",
+        "status": "term"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Confirmatory diligence & VDR kickoff — Project Kestrel",
+        "date": "2026-09-09",
+        "from": "You",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; Marcus Vance; Dr. Eva Hofstetter; Oliver Grant",
+        "signal": "Exclusivity timeline locked: \"Target definitive SPA signing 3 December 2026; weekly all-hands every Monday.\"",
+        "status": "done"
+      },
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Confidentiality protocol — VDR & AI restriction",
+        "date": "2026-09-11",
+        "from": "Oliver Grant",
+        "to": "You; Dr. Eva Hofstetter",
+        "signal": "Strict NDA data-handling rule: \"No Project Kestrel financials, customer lists, or SPA drafts may be uploaded to third-party cloud AI services.\"",
+        "status": "term"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "Key customer CoC review — Borealis Energy contract",
+        "date": "2026-09-14",
+        "from": "Dr. Eva Hofstetter",
+        "to": "You; Lukas Brandt",
+        "signal": "Closing condition flagged early: \"Borealis Energy MSA Section 14.3 requires written Change-of-Control consent prior to closing; buyer will make this CP 7.2(d).\"",
+        "status": "open"
+      },
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "QoE alignment call — deferred revenue treatment",
+        "date": "2026-09-16",
+        "from": "Matthias Krüger",
+        "to": "Marcus Vance; You",
+        "signal": "Buyer verbally confirms NWC treatment: \"Marcus agreed annual upfront SaaS billings stay inside Working Capital rather than debt-like items.\"",
+        "status": "done"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "Supplemental diligence batch #7 (84 new items)",
+        "date": "2026-10-12",
+        "from": "Oliver Grant",
+        "to": "You; Dr. Eva Hofstetter; Lukas Brandt",
+        "signal": "Heavy mid-process diligence surge: \"Attached 84 follow-up legal and commercial Q&A items needed before initial SPA markup.\"",
+        "status": "done"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "FYI: RheinGrid SLA outage penalty notice",
+        "date": "2026-10-14",
+        "from": "Nadia Al-Mansoor",
+        "to": "You; Dr. Eva Hofstetter; Lukas Brandt",
+        "signal": "Material customer claim surfaced: \"RheinGrid sent a formal EUR 95,000 SLA credit demand over the September telemetry outage; we dispute liability under Section 9.\"",
+        "status": "risk"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "QoE draft review — Working Capital peg verification",
+        "date": "2026-10-16",
+        "from": "Matthias Krüger",
+        "to": "You; Lukas Brandt; Marcus Vance",
+        "signal": "Working Capital peg finalized: \"Agreed EUR 1.15M peg incorporates EUR 640,000 of 12-month prepaid subscriptions.\"",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "Project_Kestrel_SPA_v4.pdf",
+        "date": "2026-10-20",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Oliver Grant; You; Marcus Vance",
+        "signal": "Clean Clause 1.1 baseline: \"Indebtedness expressly excludes trade payables and customer deferred revenue accounted for within Net Working Capital.\"",
+        "status": "term"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Meridian_RWI_NBIL_Kestrel.pdf",
+        "date": "2026-10-22",
+        "from": "Rachel Park",
+        "to": "You; Marcus Vance; Dr. Eva Hofstetter",
+        "signal": "RWI underwriting condition set: \"Policy limit EUR 4.2M subject to clean, internally consistent final Disclosure Schedules and bring-down call.\"",
+        "status": "term"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "Advisor note — founder energy check",
+        "date": "2026-10-23",
+        "from": "You",
+        "to": "Private file note",
+        "signal": "Early fatigue signal recorded: \"Lukas spent 14 hours on Q&A this week and missed two enterprise sales calls; need to shield founders from counsel noise.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "Borealis Energy — draft CoC consent letter sent",
+        "date": "2026-11-18",
+        "from": "Lukas Brandt",
+        "to": "Tomasz Kowalski; cc You",
+        "signal": "Formal consent request sent: \"Attached is the short-form Change-of-Control consent letter for AlpenPeak's investment; hoping to close by early December.\"",
+        "status": "open"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "Re: Disclosure schedules turnaround",
+        "date": "2026-11-19",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Nadia Al-Mansoor; You",
+        "signal": "Rushed schedule drafting window: \"We added RheinGrid to Schedule 4.12 Litigation; please confirm the rest of the schedules by Friday so we hit the RWI deadline.\"",
+        "status": "done"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "Re: Borealis Energy — CoC consent request",
+        "date": "2026-11-20",
+        "from": "Tomasz Kowalski",
+        "to": "Lukas Brandt; cc You",
+        "signal": "Consent stalled on procurement review: \"Our legal team wants a short parent comfort letter confirming pricing stability before I can route this for VP sign-off.\"",
+        "status": "open"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Project_Kestrel_Disclosure_Schedules_v3.pdf",
+        "date": "2026-11-23",
+        "from": "Dr. Eva Hofstetter",
+        "to": "Oliver Grant; Rachel Park; You",
+        "signal": "Internal contradiction across schedules: \"Schedule 4.12 lists the EUR 95,000 RheinGrid SLA dispute, while Schedule 4.14 (Material Contract Breaches & Claims) states 'None'.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "Private — honestly running out of steam on this",
+        "date": "2026-11-24",
+        "from": "Lukas Brandt",
+        "to": "You",
+        "signal": "Acute founder deal fatigue: \"If AlpenPeak keeps moving goalposts and we miss 3 December, I am pulling the plug until Q2 — we have a company to run.\"",
+        "status": "risk"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Check-in with Nadia Al-Mansoor on schedule sign-off",
+        "date": "2026-11-25",
+        "from": "You",
+        "to": "Nadia Al-Mansoor",
+        "signal": "CTO unaware of Schedule 4.14 omission: \"I thought Eva cross-referenced RheinGrid across every relevant schedule when I sent the October email.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "RWI underwriting follow-up — Schedule 4.14 discrepancy",
+        "date": "2026-11-26",
+        "from": "Rachel Park",
+        "to": "Dr. Eva Hofstetter; Oliver Grant; You",
+        "signal": "Insurer holds binder over schedule gap: \"Please reconcile Schedule 4.12 and Schedule 4.14 regarding RheinGrid; otherwise we must insert a specific exclusion for Material Contracts.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Project Kestrel — SPA Draft v6 (turned for Monday)",
+        "date": "2026-11-26",
+        "from": "Oliver Grant",
+        "to": "Dr. Eva Hofstetter; You; Marcus Vance",
+        "signal": "Silent pricing change omitted from issues list: \"Attached SPA v6 incorporates closing mechanics and technical definitions; remaining issues list unchanged.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "d5",
+        "type": "pdf",
+        "source": "Project_Kestrel_SPA_v6.pdf",
+        "date": "2026-11-26",
+        "from": "Oliver Grant",
+        "to": "Dr. Eva Hofstetter; You; Marcus Vance",
+        "signal": "Clause 1.1 adds deferred revenue to Indebtedness: \"...and all customer prepayments or deferred revenue obligations with a remaining performance period exceeding ninety (90) days.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Founder alignment call — Borealis escalation plan",
+        "date": "2026-11-26",
+        "from": "You",
+        "to": "Lukas Brandt",
+        "signal": "Founder agrees to one final push: \"I can call Borealis's COO Monday morning if Marcus confirms no more purchase price re-trading.\"",
+        "status": "open"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "ALERT: SPA v6 Clause 1.1 cuts seller proceeds by EUR 640k",
+        "date": "2026-11-27",
+        "from": "Matthias Krüger",
+        "to": "You; Dr. Eva Hofstetter",
+        "signal": "QoE advisor quantifies double-count: \"Moving >90-day deferred revenue into Indebtedness strips EUR 640,000 euro-for-euro from closing cash despite already sitting in the EUR 1.15M peg.\"",
+        "status": "risk"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "RWI bring-down & underwriting call — Meridian",
+        "date": "2026-11-27",
+        "from": "Marcus Vance",
+        "to": "You; Dr. Eva Hofstetter; Oliver Grant; Rachel Park",
+        "signal": "Underwriter sets Monday noon cutoff: \"Rachel confirmed RWI binder can still issue Tuesday if reconciled Schedule 4.14 lands by Monday 12:00.\"",
+        "status": "open"
+      },
+      {
+        "id": "n2",
+        "type": "note",
+        "source": "Sunday prep note — closing checklist status",
+        "date": "2026-11-29",
+        "from": "You",
+        "to": "Private file note",
+        "signal": "Three blockers left for signing: \"Must kill Clause 1.1 debt re-trade tonight, ship clean Schedule 4.14 by Monday noon, and close Borealis CP 7.2(d) before Lukas walks.\"",
+        "status": "open"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Pre-signing SPA & closing review — Project Kestrel",
+        "date": "2026-11-30T14:00",
+        "from": "You",
+        "to": "Lukas Brandt; Nadia Al-Mansoor; Marcus Vance; Dr. Eva Hofstetter; Oliver Grant; Matthias Krüger",
+        "signal": "Final pre-signing all-hands: \"Decision meeting to lock SPA v7, RWI schedules, and CP 7.2(d) path for 3 December signing.\"",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Clause 1.1 — Definition of Indebtedness",
+      "before": {
+        "file": "Project_Kestrel_SPA_v4.pdf",
+        "text": "\"Indebtedness\" means, without duplication, all principal, accrued interest, and prepayment fees in respect of borrowed money, capitalized leases, and shareholder loans, and for the avoidance of doubt excludes trade payables and customer deferred revenue accounted for within Net Working Capital."
+      },
+      "after": {
+        "file": "Project_Kestrel_SPA_v6.pdf",
+        "text": "\"Indebtedness\" means, without duplication, all principal, accrued interest, and prepayment fees in respect of borrowed money, capitalized leases, shareholder loans, and all customer prepayments or deferred revenue obligations with a remaining performance period exceeding ninety (90) days."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "07–16 Sep 2026",
+        "label": "LOI execution & diligence launch",
+        "itemCount": 5,
+        "summary": "EUR 28M LOI signed with deferred revenue in Working Capital, strict no-cloud-AI NDA set, and Borealis Energy CoC consent identified."
+      },
+      {
+        "window": "12–23 Oct 2026",
+        "label": "Diligence surge, RheinGrid claim & SPA v4",
+        "itemCount": 6,
+        "summary": "84 supplemental Q&A requests hit founders, CTO flags EUR 95k RheinGrid SLA claim, SPA v4 locks clean Clause 1.1, and RWI indication arrives."
+      },
+      {
+        "window": "18–30 Nov 2026",
+        "label": "Pre-signing crunch, schedule mismatch & SPA v6 drift",
+        "itemCount": 14,
+        "summary": "Borealis consent stalls, Disclosure Schedule 4.14 contradicts 4.12, founder threatens pause, and SPA v6 quietly shifts EUR 640k into Net Debt."
+      }
+    ],
+    "pattern": "Embodies four documented boutique M&A breakdown patterns: (1) Contradictory disclosure schedules across sections creating fraud/RWI risk (modeled directly on Delaware Chancery's Aldrich Capital Partners Fund, LP v. Bray, Mayer Brown Jan 2025); (2) Working capital / Net Debt purchase-price re-trading via silent document version drift (SRS Acquiom 2024–2025 Deal Terms Study; r/biglaw vFinal / closing-checklist fatigue); (3) Late-stage seller deal fatigue and stalled third-party conditions precedent (Axial/Firmex advisor interviews with Alan Crossley and Ashley Edwards); and (4) Existential MNPI/NDA bans on cloud AI (Intralinks Deal Leaks showing 50.2% vs. 28.6% leaked premiums).",
+    "sources": [
+      {
+        "title": "Delaware Law Alert: Avoiding Ambiguities in M&A Disclosure Schedules (Aldrich Capital Partners Fund, LP v. Bray)",
+        "publisher": "Mayer Brown",
+        "url": "https://www.mayerbrown.com/en/insights/publications/2025/01/delaware-law-alert-avoiding-ambiguities-in-ma-disclosure-schedules"
+      },
+      {
+        "title": "Deal Fatigue — Reasons Mergers & Acquisitions Fall Apart",
+        "publisher": "Wall Street Oasis",
+        "url": "https://www.wallstreetoasis.com/resources/skills/finance/deal-fatigue"
+      },
+      {
+        "title": "Interview with Ashley Edwards of Husch Blackwell (Preventing Deal Fatigue)",
+        "publisher": "Firmex",
+        "url": "https://www.firmex.com/resources/insight/interview-with-ashley-edwards-of-husch-blackwell/"
+      },
+      {
+        "title": "The Purchase Agreement — A Primer for Business Owners (Disclosure Schedules)",
+        "publisher": "Axial",
+        "url": "https://www.axial.net/blog/purchase-agreement-primer-business-owners/"
+      },
+      {
+        "title": "The Messy Marketplace: Q&A with Brent Beshore",
+        "publisher": "Firmex",
+        "url": "https://www.firmex.com/resources/blog/the-messy-marketplace-qa-with-brent-beshore/"
+      },
+      {
+        "title": "Global M&A Insights & Virtual Data Room Resources",
+        "publisher": "Datasite",
+        "url": "https://www.datasite.com/en/resources"
+      }
+    ]
+  },
+  {
+    "id": "commercial-mediation",
+    "audience": "Mediators (commercial, family, workplace)",
+    "setting": "Claire Delacroix is an independent commercial mediator facilitating a shareholder buyout dispute between departing CTO Hannah Lindholm (45%) and continuing CEO Stefan Baumann (55%) of Veridian MedTech GmbH. After Session 2 produced a signed non-binding Heads of Terms on 10 November, counsel took over drafting the final Settlement Agreement, and tomorrow's closing session must resolve the remaining gaps before the court stay expires on 7 December.",
+    "question": "What changed since Session 2 before tomorrow's Veridian closing session?",
+    "meeting": {
+      "title": "Closing mediation session — Veridian shareholders",
+      "when": "Tomorrow, 11:00",
+      "date": "2026-11-30T11:00"
+    },
+    "findings": [
+      {
+        "title": "Settlement Agreement v3 replaces the 12-month non-solicit with a 24-month non-compete.",
+        "detail": "The 10 November Heads of Terms limited Clause 8.2 to 18 named hospital accounts for 12 months, but Stefan's counsel inserted a DACH-wide sector ban in v3.",
+        "sources": [
+          "d3",
+          "d4",
+          "e10"
+        ]
+      },
+      {
+        "title": "Caucus boundary: Hannah's EUR 40,000 Tranche 1 flexibility is strictly private.",
+        "detail": "In her 12 November private caucus, Hannah said she could accept lower upfront cash only for a pre-31 December close and barred relaying it until Clause 8.2 is clean.",
+        "sources": [
+          "d1",
+          "n2",
+          "k2"
+        ]
+      },
+      {
+        "title": "Neutral tax advisor Dr. Petra Vogel's escrow opinion is overdue since 23 November.",
+        "detail": "Both sides made tranche release dates conditional on her Monday tax note, and the promised PDF never arrived ahead of tomorrow's session.",
+        "sources": [
+          "e6",
+          "e11",
+          "c4"
+        ]
+      }
+    ],
+    "bestMove": "Hold a 15-minute private caucus with Dr. Philipp Weber first to roll Clause 8.2 back to the 10 November Heads of Terms, chase Dr. Petra Vogel's escrow tax note by 09:30, and keep Hannah's Tranche 1 concession strictly confidential until the non-compete is removed.",
+    "people": [
+      {
+        "id": "p0",
+        "name": "You",
+        "fullName": "Claire Delacroix",
+        "role": "Accredited Commercial Mediator",
+        "organisation": "Delacroix Dispute Resolution",
+        "emails": 41,
+        "meetings": 10,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Neutral mediator bound by statutory confidentiality (§ 4 MediationsG & Agreement to Mediate) and strict caucus non-disclosure."
+      },
+      {
+        "id": "p1",
+        "name": "Hannah Lindholm",
+        "role": "Departing Co-Founder & CTO (45%)",
+        "organisation": "Veridian MedTech GmbH",
+        "emails": 13,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Non-compete is her absolute red line; privately disclosed a EUR 40,000 Tranche 1 tax-year flexibility in Caucus 2 (DO NOT RELAY)."
+      },
+      {
+        "id": "p2",
+        "name": "Stefan Baumann",
+        "role": "Continuing Co-Founder & CEO (55%)",
+        "organisation": "Veridian MedTech GmbH",
+        "emails": 12,
+        "meetings": 5,
+        "strength": "high",
+        "lastContact": "2026-11-26",
+        "note": "Needs signed founder settlement before 15 December to unlock Series B bridge funding; verbally accepted the 12-month non-solicit in Session 2."
+      },
+      {
+        "id": "p3",
+        "name": "Dr. Philipp Weber",
+        "role": "Counsel for Stefan Baumann",
+        "organisation": "Weber & Söhne Rechtsanwälte",
+        "emails": 14,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Drafted Settlement Agreement v3, unilaterally expanding Clause 8.2 into a 24-month DACH diagnostics non-compete."
+      },
+      {
+        "id": "p4",
+        "name": "Anja Roth",
+        "role": "Counsel for Hannah Lindholm",
+        "organisation": "Roth Corporate Disputes",
+        "emails": 13,
+        "meetings": 4,
+        "strength": "high",
+        "lastContact": "2026-11-27",
+        "note": "Rejected Draft v3 on 27 November and warned Hannah will lift the court stay on 7 December unless Clause 8.2 reverts to Heads of Terms."
+      },
+      {
+        "id": "p5",
+        "name": "Dr. Petra Vogel",
+        "role": "Joint Neutral Tax & Escrow Advisor",
+        "organisation": "Vogel Steuerberatung",
+        "emails": 6,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-11-27",
+        "note": "Jointly instructed after Session 2 to deliver a tax-neutral escrow opinion by 23 November; last replied 20 November and has not answered the 27 November chase."
+      },
+      {
+        "id": "p6",
+        "name": "Julian Hart",
+        "role": "Board Observer (Lead Investor)",
+        "organisation": "Helvetia BioVentures",
+        "emails": 5,
+        "meetings": 1,
+        "strength": "low",
+        "lastContact": "2026-11-24",
+        "note": "Holding Veridian's EUR 3.5M bridge tranche contingent on a fully executed shareholder exit agreement by 15 December."
+      },
+      {
+        "id": "p7",
+        "name": "Nora Sjöberg",
+        "role": "Independent Share Valuator",
+        "organisation": "Nordic Valuation Partners",
+        "emails": 4,
+        "meetings": 2,
+        "strength": "medium",
+        "lastContact": "2026-10-28",
+        "note": "Delivered the neutral valuation band (EUR 1.35M–1.55M) that unlocked Session 2's EUR 1.44M settlement price."
+      },
+      {
+        "id": "p8",
+        "name": "Daniela Frei",
+        "role": "Litigation Clerk (Stay Administration)",
+        "organisation": "Commercial Court Registry",
+        "emails": 3,
+        "meetings": 0,
+        "strength": "low",
+        "lastContact": "2026-11-16",
+        "note": "Confirmed the court stay expires 7 December 2026 at 17:00 unless a joint withdrawal is filed."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "k1",
+        "type": "call",
+        "source": "Pre-mediation intake call — Hannah Lindholm",
+        "date": "2026-09-15",
+        "from": "You",
+        "to": "Hannah Lindholm; Anja Roth",
+        "signal": "Core non-negotiable stated upfront: \"I can negotiate price and tranches, but I will never sign a broad industry non-compete that locks me out of MedTech.\"",
+        "status": "term"
+      },
+      {
+        "id": "e1",
+        "type": "email",
+        "source": "Pre-mediation position summary — Stefan Baumann",
+        "date": "2026-09-17",
+        "from": "Dr. Philipp Weber",
+        "to": "You; Stefan Baumann",
+        "signal": "CEO priorities framed: \"Stefan's primary concern is protecting our 18 active hospital contracts and closing before Helvetia BioVentures' December bridge milestone.\"",
+        "status": "term"
+      },
+      {
+        "id": "d1",
+        "type": "pdf",
+        "source": "Agreement_to_Mediate_Veridian_Signed.pdf",
+        "date": "2026-09-21",
+        "from": "You",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Strict caucus & local-storage clause: \"Information disclosed in private caucus shall not be shared without express authorization; no mediation notes may be processed on third-party cloud AI servers.\"",
+        "status": "term"
+      },
+      {
+        "id": "e2",
+        "type": "email",
+        "source": "Joint instruction — neutral share valuation",
+        "date": "2026-09-24",
+        "from": "You",
+        "to": "Nora Sjöberg; Anja Roth; Dr. Philipp Weber",
+        "signal": "Parties agree neutral valuation anchor: \"Both shareholders jointly instruct Nordic Valuation Partners to deliver a non-binding fair-value range by end of October.\"",
+        "status": "done"
+      },
+      {
+        "id": "e3",
+        "type": "email",
+        "source": "Court stay confirmation — Case HG-2026-419",
+        "date": "2026-09-25",
+        "from": "Daniela Frei",
+        "to": "Anja Roth; Dr. Philipp Weber; You",
+        "signal": "Litigation pause granted for mediation: \"Proceedings stayed pending mediation until 7 December 2026.\"",
+        "status": "done"
+      },
+      {
+        "id": "d2",
+        "type": "pdf",
+        "source": "NordicValuation_Veridian_45pct_Range.pdf",
+        "date": "2026-10-28",
+        "from": "Nora Sjöberg",
+        "to": "You; Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Valuation range anchors buyout talks: \"Assessed fair market value for Ms. Lindholm's 45% stake falls between EUR 1,350,000 and EUR 1,550,000.\"",
+        "status": "term"
+      },
+      {
+        "id": "c1",
+        "type": "calendar",
+        "source": "Mediation Session 1 — joint opening & initial caucuses",
+        "date": "2026-11-03",
+        "from": "You",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Gap narrowed from EUR 650k to EUR 180k: \"Parties moved off litigation postures and agreed to test a two-tranche buyout structure in Session 2.\"",
+        "status": "done"
+      },
+      {
+        "id": "n1",
+        "type": "note",
+        "source": "Caucus 1 note — Stefan Baumann (CONFIDENTIAL)",
+        "date": "2026-11-03",
+        "from": "You",
+        "to": "Private caucus file — Side B",
+        "signal": "Confidential cash constraint logged: \"Stefan admitted Veridian cannot wire more than EUR 900,000 upfront before Helvetia's bridge lands; DO NOT DISCLOSE investor pressure.\"",
+        "status": "term"
+      },
+      {
+        "id": "c2",
+        "type": "calendar",
+        "source": "Mediation Session 2 — breakthrough & Heads of Terms",
+        "date": "2026-11-10",
+        "from": "You",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Agreement in principle reached: \"Agreed EUR 1,440,000 total buyout (EUR 880,000 at closing + EUR 560,000 in 12 months via escrow) and 12-month Annex B hospital non-solicit.\"",
+        "status": "done"
+      },
+      {
+        "id": "d3",
+        "type": "pdf",
+        "source": "Veridian_Heads_of_Terms_10Nov.pdf",
+        "date": "2026-11-10",
+        "from": "You",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Signed non-binding Clause 8.2 baseline: \"For twelve (12) months following Closing, Ms. Lindholm shall not directly solicit the eighteen (18) hospital accounts listed in Annex B; she remains free to work, advise, or invest in medical technology.\"",
+        "status": "term"
+      },
+      {
+        "id": "e4",
+        "type": "email",
+        "source": "Joint escrow tax question — Tranche 2 structuring",
+        "date": "2026-11-11",
+        "from": "You",
+        "to": "Dr. Petra Vogel; Anja Roth; Dr. Philipp Weber",
+        "signal": "Post-session verification commissioned: \"Please confirm by Monday, 23 November whether releasing Tranche 2 from notary escrow in Dec 2027 preserves capital-gains treatment for Ms. Lindholm.\"",
+        "status": "open"
+      },
+      {
+        "id": "k2",
+        "type": "call",
+        "source": "Private caucus call — Hannah Lindholm (STRICTLY PRIVATE)",
+        "date": "2026-11-12",
+        "from": "Hannah Lindholm",
+        "to": "You",
+        "signal": "Conditional concession under caucus seal: \"If Stefan is tight on cash, I could drop Tranche 1 by EUR 40,000 to EUR 840,000 ONLY if we close before 31 December — do NOT tell his side unless the restrictive covenant stays clean.\"",
+        "status": "risk"
+      },
+      {
+        "id": "n2",
+        "type": "note",
+        "source": "Caucus 2 confidentiality lock — Hannah Lindholm",
+        "date": "2026-11-12",
+        "from": "You",
+        "to": "Private caucus file — Side A",
+        "signal": "Hard § 4 MediationsG boundary flagged: \"DO NOT RELAY Hannah's EUR 40k Tranche 1 flexibility to Stefan or Dr. Weber without fresh express consent.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e5",
+        "type": "email",
+        "source": "Reminder: Court stay expires 7 December 2026",
+        "date": "2026-11-16",
+        "from": "Daniela Frei",
+        "to": "Anja Roth; Dr. Philipp Weber; You",
+        "signal": "Procedural deadline warning: \"Unless a joint withdrawal or extension request reaches the Registry by 7 December at 17:00, the evidentiary hearing automatically resumes.\"",
+        "status": "open"
+      },
+      {
+        "id": "e6",
+        "type": "email",
+        "source": "Re: Joint escrow tax question — delivery timing",
+        "date": "2026-11-20",
+        "from": "Dr. Petra Vogel",
+        "to": "You; Anja Roth; Dr. Philipp Weber",
+        "signal": "Unfulfilled delivery promise: \"Finalizing the cantonal tax cross-check now — I will email the signed escrow opinion PDF by Monday evening, 23 November.\" No follow-up PDF found.",
+        "status": "open"
+      },
+      {
+        "id": "e7",
+        "type": "email",
+        "source": "Settlement Agreement v1 — initial long-form draft",
+        "date": "2026-11-23",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; You",
+        "signal": "First long-form draft matches Heads of Terms on price: \"Circulating long-form Share Transfer & Settlement Agreement v1; Annex B hospital list still to be attached.\"",
+        "status": "done"
+      },
+      {
+        "id": "e8",
+        "type": "email",
+        "source": "Bridge financing milestone — 15 December cutoff",
+        "date": "2026-11-24",
+        "from": "Julian Hart",
+        "to": "Stefan Baumann; cc You",
+        "signal": "Investor pressure intensifies: \"Helvetia BioVentures investment committee requires an executed, unconditional founder settlement by 15 December to release the EUR 3.5M bridge.\"",
+        "status": "risk"
+      },
+      {
+        "id": "c3",
+        "type": "calendar",
+        "source": "Shuttle call — Stefan Baumann & Dr. Philipp Weber",
+        "date": "2026-11-25",
+        "from": "You",
+        "to": "Stefan Baumann; Dr. Philipp Weber",
+        "signal": "Side B voices last-minute commercial anxiety: \"Stefan worried investors will ask for stronger competitive protection; Dr. Weber promised to 'tighten boilerplate' in v3.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e9",
+        "type": "email",
+        "source": "Settlement Agreement v3 — ready for closing session",
+        "date": "2026-11-26",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; You; Stefan Baumann",
+        "signal": "Cover note masks substantive shift: \"Attached Settlement Agreement v3 reflecting investor-standard boilerplate refinements ahead of Monday's closing session.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "d4",
+        "type": "pdf",
+        "source": "Veridian_Settlement_Agreement_v3.pdf",
+        "date": "2026-11-26",
+        "from": "Dr. Philipp Weber",
+        "to": "Anja Roth; You; Stefan Baumann",
+        "signal": "Clause 8.2 expanded into 24-month sector ban: \"For twenty-four (24) months following Closing, Ms. Lindholm shall not work for, advise, found, or hold more than 2% equity in any medical diagnostics business in DACH.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "k3",
+        "type": "call",
+        "source": "Urgent call from Hannah Lindholm after reading v3",
+        "date": "2026-11-26",
+        "from": "Hannah Lindholm",
+        "to": "You",
+        "signal": "Agreement in principle on verge of collapse: \"This 24-month non-compete is a complete betrayal of what we signed on 10 November — I am not signing anything unless it disappears.\"",
+        "status": "risk"
+      },
+      {
+        "id": "e10",
+        "type": "email",
+        "source": "Objection to Settlement Agreement v3 — Clause 8.2 breach of HoT",
+        "date": "2026-11-27",
+        "from": "Anja Roth",
+        "to": "You; Dr. Philipp Weber",
+        "signal": "Counsel threatens litigation resumption: \"Clause 8.2 in v3 directly contradicts the 10 November Heads of Terms; if not reverted Monday, we will let the court stay expire on 7 December.\"",
+        "status": "mismatch"
+      },
+      {
+        "id": "e11",
+        "type": "email",
+        "source": "Follow-up: Overdue escrow tax opinion PDF",
+        "date": "2026-11-27",
+        "from": "You",
+        "to": "Dr. Petra Vogel; cc Anja Roth; Dr. Philipp Weber",
+        "signal": "Missing prerequisite chased: \"Checking in — we still have not received the escrow tax opinion promised for 23 November and need it before Monday's 11:00 closing session.\"",
+        "status": "open"
+      },
+      {
+        "id": "n3",
+        "type": "note",
+        "source": "Mediator prep checklist — Monday closing session",
+        "date": "2026-11-27",
+        "from": "You",
+        "to": "Private file note",
+        "signal": "Sequencing plan locked: \"Caucus with Weber first on Clause 8.2 rollback using investor 15 Dec deadline; keep Hannah's EUR 40k Tranche 1 card locked in reserve.\"",
+        "status": "open"
+      },
+      {
+        "id": "c4",
+        "type": "calendar",
+        "source": "Closing mediation session — Veridian shareholders",
+        "date": "2026-11-30T11:00",
+        "from": "You",
+        "to": "Hannah Lindholm; Stefan Baumann; Anja Roth; Dr. Philipp Weber",
+        "signal": "Make-or-break closing session: \"90-minute closing session to lock binding settlement terms 7 days before court stay expires.\"",
+        "status": "upcoming"
+      }
+    ],
+    "diff": {
+      "document": "Clause 8.2 — Post-Exit Restrictive Covenant",
+      "before": {
+        "file": "Veridian_Heads_of_Terms_10Nov.pdf",
+        "text": "For twelve (12) months following Closing, Ms. Lindholm shall not directly solicit the eighteen (18) hospital accounts listed in Annex B; she remains free to work, advise, or invest in medical technology and diagnostics."
+      },
+      "after": {
+        "file": "Veridian_Settlement_Agreement_v3.pdf",
+        "text": "For twenty-four (24) months following Closing, Ms. Lindholm shall not directly or indirectly work for, advise, found, or hold more than 2% equity in any medical diagnostics or clinical software business operating within Germany, Austria, or Switzerland."
+      }
+    },
+    "timelinePeaks": [
+      {
+        "window": "15–25 Sep 2026",
+        "label": "Intake, confidentiality protocol & court stay",
+        "itemCount": 5,
+        "summary": "Intake calls establish Hannah's non-compete red line, parties sign Agreement to Mediate with no-cloud-AI confidentiality rules, and court stay begins."
+      },
+      {
+        "window": "28 Oct–12 Nov 2026",
+        "label": "Valuation, Sessions 1–2 & Heads of Terms",
+        "itemCount": 8,
+        "summary": "Neutral valuation anchors EUR 1.44M buyout, Session 2 produces Heads of Terms, and Hannah shares strictly private EUR 40k tranche flexibility in Caucus 2."
+      },
+      {
+        "window": "16–30 Nov 2026",
+        "label": "Post-session drafting drift & overdue tax note",
+        "itemCount": 12,
+        "summary": "Dr. Vogel's escrow tax note slips past 23 Nov, Dr. Weber quietly converts Clause 8.2 into a 24-month non-compete in v3, and settlement risks collapse before 7 Dec."
+      }
+    ],
+    "pattern": "Embodies the core post-session mediation failure pattern documented by CEDR (17–20% of mediated cases settle *shortly after* mediation day during fragile shuttle follow-up), California case law on fragile Memorandums of Understanding / agreements in principle (Fair v. Bakhtiari; Olam v. Congress Mortgage Co.), John Ford's post-session follow-up literature, and absolute statutory/caucus confidentiality (§ 4 & § 2 Abs. 3 MediationsG, ABA Model Standards Standard V, Cassel v. Superior Court, Rojas v. Superior Court, and Jim Melamed's Mediate.com warnings on cloud AI destroying mediation privilege).",
+    "sources": [
+      {
+        "title": "The Tenth & Eleventh Mediation Audits (2023 & 2025)",
+        "publisher": "Centre for Effective Dispute Resolution (CEDR)",
+        "url": "https://www.cedr.com"
+      },
+      {
+        "title": "The Importance Of Follow Up",
+        "publisher": "Mediate.com (John Ford)",
+        "url": "https://mediate.com/the-importance-of-follow-up/"
+      },
+      {
+        "title": "Agreement to Mediate – Confidential AI Use in Mediation",
+        "publisher": "Mediate.com (Jim Melamed)",
+        "url": "https://mediate.com/agreement-to-mediate-confidential-ai-use-in-mediation/"
+      },
+      {
+        "title": "Mediation Confidentiality: Misconceptions, Pitfalls, and Best Practices",
+        "publisher": "Mediate.com",
+        "url": "https://www.mediate.com/mediation-confidentiality-misconceptions-pitfalls-and-best-practices/"
+      },
+      {
+        "title": "§ 4 MediationsG — Verschwiegenheitspflicht",
+        "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/mediationsg/__4.html"
+      },
+      {
+        "title": "ABA Model Standards of Conduct for Mediators (Standard V: Confidentiality)",
+        "publisher": "American Bar Association",
+        "url": "https://www.americanbar.org/content/dam/aba/administrative/dispute_resolution/dispute_resolution/model_standards_conduct_april2007.pdf"
+      },
+      {
+        "title": "Fair v. Bakhtiari — Settlement Agreements Executed During Mediation",
+        "publisher": "Legal 500",
+        "url": "https://www.legal500.com/developments/thought-leadership/settlement-agreements-executed-during-mediation-s-only-admissible-if-they-include-clear-language-demonstrating-the-parties-intent-to-be-bound/"
+      },
+      {
+        "title": "Cassel v. Superior Court, 51 Cal. 4th 113 (2011)",
+        "publisher": "FindLaw / Supreme Court of California",
+        "url": "https://caselaw.findlaw.com/court/ca-supreme-court/1531631.html"
+      }
+    ]
+  }
+]
