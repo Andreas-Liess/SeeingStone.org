@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react"
-import { CalendarDays, FileText, Lock, Mail, NotebookPen, Phone, Search } from "lucide-react"
+import { CalendarDays, FileText, Lock, Mail, NotebookPen, Phone, Search, Users } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 import { AnimatedList } from "@/components/ui/animated-list"
 import { BorderBeam } from "@/components/ui/border-beam"
@@ -23,20 +24,19 @@ const LABELS: Record<string, string> = {
   "commercial-mediation": "Mediator",
 }
 
-const SOURCE_TYPES = [
-  { type: "email", label: "Email", Icon: Mail },
-  { type: "pdf", label: "Documents", Icon: FileText },
-  { type: "calendar", label: "Calendar", Icon: CalendarDays },
-  { type: "call", label: "Calls", Icon: Phone },
-  { type: "note", label: "Notes", Icon: NotebookPen },
-] as const
-
-const TOOL_FOR: Record<string, string> = { email: "read_email", pdf: "read_document", calendar: "read_calendar", call: "read_call_note", note: "read_note" }
+const TYPES: Record<string, { label: string; Icon: LucideIcon; verb: string }> = {
+  email: { label: "Emails", Icon: Mail, verb: "Reading email" },
+  pdf: { label: "Documents", Icon: FileText, verb: "Reading document" },
+  calendar: { label: "Calendar", Icon: CalendarDays, verb: "Checking calendar" },
+  call: { label: "Call notes", Icon: Phone, verb: "Reading call note" },
+  note: { label: "Notes", Icon: NotebookPen, verb: "Reading note" },
+}
+const ORDER = ["email", "pdf", "calendar", "call", "note"]
 
 const initials = (name: string) =>
   name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()
-
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s)
+const orgShort = (o?: string) => (o ? o.split(/\s+(GmbH|AG|PartG|mbB|LLP|Ltd|S\.A\.|SE|Rechtsanw)/)[0].replace(/,$/, "") : "")
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false)
@@ -51,60 +51,51 @@ function usePrefersReducedMotion() {
 }
 
 const Node = forwardRef<HTMLDivElement, { className?: string; children: React.ReactNode }>(({ className, children }, ref) => (
-  <div ref={ref} className={cn("z-10 flex items-center justify-center rounded-full border bg-white shadow-[0_1px_2px_rgba(15,29,23,0.06),0_6px_16px_-8px_rgba(15,29,23,0.25)]", className)}>
+  <div ref={ref} className={cn("z-10 flex shrink-0 items-center justify-center rounded-full border bg-white shadow-[0_1px_2px_rgba(15,29,23,0.06),0_6px_16px_-8px_rgba(15,29,23,0.25)]", className)}>
     {children}
   </div>
 ))
 Node.displayName = "Node"
 
-type Call = { tool: string; arg: string; result: string; tone?: "risk" }
+type Step = { Icon: LucideIcon; verb: string; target: string; result: string; tone?: "risk" }
 
-function buildCalls(s: Scenario): Call[] {
+function buildSteps(s: Scenario): Step[] {
   const byId = new Map(s.evidence.map((e) => [e.id, e]))
-  const counts = SOURCE_TYPES.map((t) => `${s.evidence.filter((e) => e.type === t.type).length} ${t.label.toLowerCase()}`).filter((x) => !x.startsWith("0 "))
+  const counts = ORDER.map((t) => [t, s.evidence.filter((e) => e.type === t).length] as const).filter(([, n]) => n > 0)
   const people = s.people.filter((p) => p.name !== "You")
-  const calls: Call[] = [{ tool: "search", arg: clip(s.question, 64), result: `${s.evidence.length} sources: ${counts.join(", ")}` }]
+  const steps: Step[] = [{ Icon: Search, verb: "Searching your sources", target: "", result: `${s.evidence.length} matches: ${counts.map(([t, n]) => `${n} ${TYPES[t].label.toLowerCase()}`).join(", ")}` }]
   s.findings.forEach((f, i) => {
     const ev = f.sources.map((id) => byId.get(id)).find(Boolean)
-    if (ev) calls.push({ tool: TOOL_FOR[ev.type] ?? "read", arg: clip(ev.source, 58), result: clip(ev.signal.replace(/\s+/g, " "), 150), tone: i === 0 ? "risk" : undefined })
+    if (ev) steps.push({ Icon: TYPES[ev.type]?.Icon ?? FileText, verb: TYPES[ev.type]?.verb ?? "Reading", target: ev.source, result: clip(ev.signal.replace(/\s+/g, " "), 170), tone: i === 0 ? "risk" : undefined })
   })
-  calls.push({ tool: "resolve_people", arg: `${people.length} contacts`, result: people.slice(0, 3).map((p) => `${p.name} (${clip(p.role, 26)})`).join(", ") })
-  calls.push({ tool: "read_calendar", arg: "next 48 h", result: `${s.meeting.title}, ${s.meeting.when}` })
-  return calls
+  steps.push({ Icon: Users, verb: "Identifying the people involved", target: "", result: people.slice(0, 3).map((p) => `${p.name}, ${p.role}`).join("; ") })
+  return steps
 }
 
 function DemoRun({ scenario, active, reduced }: { scenario: Scenario; active: boolean; reduced: boolean }) {
-  const calls = useMemo(() => buildCalls(scenario), [scenario])
+  const steps = useMemo(() => buildSteps(scenario), [scenario])
   const people = useMemo(
     () => scenario.people.filter((p) => p.name !== "You").sort((a, b) => (b.emails ?? 0) - (a.emails ?? 0)).slice(0, 4),
     [scenario],
   )
-  const sources = SOURCE_TYPES.map((t) => ({ ...t, count: scenario.evidence.filter((e) => e.type === t.type).length })).filter((t) => t.count > 0)
+  const sources = ORDER.map((t) => ({ type: t, ...TYPES[t], count: scenario.evidence.filter((e) => e.type === t).length })).filter((t) => t.count > 0)
 
   const [typed, setTyped] = useState(reduced ? scenario.question.length : 0)
   const [phase, setPhase] = useState<"idle" | "typing" | "working" | "done">(reduced ? "done" : "idle")
-  const STEP = 650
+  const STEP = 900
 
-  useEffect(() => {
-    if (!active || reduced || phase !== "idle") return
-    setPhase("typing")
-  }, [active, reduced, phase])
-
+  useEffect(() => { if (active && !reduced && phase === "idle") setPhase("typing") }, [active, reduced, phase])
   useEffect(() => {
     if (phase !== "typing") return
-    if (typed >= scenario.question.length) {
-      const t = window.setTimeout(() => setPhase("working"), 350)
-      return () => window.clearTimeout(t)
-    }
+    if (typed >= scenario.question.length) { const t = window.setTimeout(() => setPhase("working"), 350); return () => window.clearTimeout(t) }
     const t = window.setTimeout(() => setTyped((n) => n + 1), 22)
     return () => window.clearTimeout(t)
   }, [phase, typed, scenario.question.length])
-
   useEffect(() => {
     if (phase !== "working") return
-    const t = window.setTimeout(() => setPhase("done"), calls.length * STEP + 500)
+    const t = window.setTimeout(() => setPhase("done"), steps.length * STEP + 700)
     return () => window.clearTimeout(t)
-  }, [phase, calls.length])
+  }, [phase, steps.length])
 
   const containerRef = useRef<HTMLDivElement>(null)
   const centerRef = useRef<HTMLDivElement>(null)
@@ -114,77 +105,69 @@ function DemoRun({ scenario, active, reduced }: { scenario: Scenario; active: bo
 
   return (
     <div className="flex flex-col">
-      {/* Question */}
       <div className="flex items-center gap-3 border-b px-5 py-4 sm:px-6">
         <Search className="size-5 shrink-0 text-[var(--sage-600)]" aria-hidden />
-        <p className="min-h-[1.5em] text-[17px] font-medium tracking-[-0.01em] text-foreground sm:text-lg" aria-label={scenario.question}>
+        <p className="min-h-[1.5em] text-[16px] font-medium tracking-[-0.01em] text-foreground sm:text-lg" aria-label={scenario.question}>
           <span aria-hidden>{scenario.question.slice(0, typed)}</span>
           {phase === "typing" && <span aria-hidden className="ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-[var(--sage-600)]" />}
         </p>
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        {/* People graph: sources -> Schwerkraft -> people */}
-        <div ref={containerRef} className="relative flex min-h-[360px] items-center justify-between gap-4 overflow-hidden bg-[var(--sage-50)] px-5 py-8 sm:px-10 lg:min-h-[540px] lg:border-r">
-          <p className="absolute top-4 left-5 z-10 flex items-center gap-1.5 text-[12.5px] text-[var(--sage-600)] sm:left-8"><Lock className="size-3.5" aria-hidden />Read on this device</p>
-          <ul className="z-10 flex flex-col gap-4" aria-label="Sources read on your device">
+        {/* People graph: sources -> Schwerkraft -> people. Labels sit on the outer sides so beams never cross text. */}
+        <div ref={containerRef} className="relative flex flex-col items-center justify-between gap-8 overflow-hidden bg-[var(--sage-50)] px-4 pt-12 pb-8 sm:flex-row sm:gap-4 sm:px-6 lg:min-h-[560px] lg:border-r">
+          <p className="absolute top-4 left-5 z-10 flex items-center gap-1.5 text-[12.5px] text-[var(--sage-600)]"><Lock className="size-3.5" aria-hidden />Read on this device</p>
+          <ul className="z-10 grid w-full grid-cols-5 gap-1 sm:flex sm:w-auto sm:flex-col sm:gap-4" aria-label="Sources">
             {sources.map((s, i) => (
-              <li key={s.type} className="flex items-center gap-2.5">
-                <Node ref={sourceRefs[i]} className="size-12">
-                  <s.Icon className="size-5 text-[var(--sage-800)]" aria-hidden />
-                </Node>
-                <span className="hidden text-[13.5px] leading-tight text-muted-foreground sm:block">
-                  <span className="block font-medium text-foreground tabular-nums">{s.count}</span>
-                  {s.label}
+              <li key={s.type} className="flex flex-col items-center gap-1.5 text-center sm:flex-row-reverse sm:gap-2.5 sm:text-right">
+                <Node ref={sourceRefs[i]} className="size-11 sm:size-12"><s.Icon className="size-5 text-[var(--sage-800)]" aria-hidden /></Node>
+                <span className="text-[11.5px] leading-tight text-muted-foreground sm:w-[4.6rem] sm:text-[13px]">
+                  <span className="block font-semibold text-foreground tabular-nums">{s.count}</span>{s.label}
                 </span>
               </li>
             ))}
           </ul>
 
           <Node ref={centerRef} className="size-16 border-4 border-[var(--sage-100)] bg-[var(--sage-800)] text-white sm:size-20">
-            <RookMark className="size-8" />
-            <span className="sr-only">Schwerkraft, running on your device</span>
+            <RookMark className="size-8" /><span className="sr-only">Schwerkraft</span>
           </Node>
 
-          <ul className="z-10 flex flex-col gap-5" aria-label="People involved">
+          <ul className="z-10 grid w-full grid-cols-2 gap-x-3 gap-y-5 sm:flex sm:w-auto sm:flex-col sm:gap-5" aria-label="People involved">
             {people.map((p, i) => (
-              <li key={p.id} className="flex flex-row-reverse items-center gap-2.5 text-right">
-                <Node ref={personRefs[i]} className={cn("size-12 text-[14px] font-semibold text-[var(--sage-800)]", i === 0 && "border-[var(--brass)]")}>
-                  {initials(p.name)}
-                </Node>
-                <span className="hidden max-w-[12rem] text-[13.5px] leading-tight sm:block">
-                  <span className="block font-medium text-foreground">{p.name}</span>
-                  <span className="text-muted-foreground">{clip(p.role, 30)}</span>
+              <li key={p.id} className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:items-center sm:gap-2.5 sm:text-left">
+                <Node ref={personRefs[i]} className={cn("size-11 text-[13.5px] font-semibold text-[var(--sage-800)] sm:size-12", i === 0 && "border-2 border-[var(--brass)]")}>{initials(p.name)}</Node>
+                <span className="text-[12px] leading-tight sm:w-[10.5rem] sm:text-[13px]">
+                  <span className="block font-semibold text-foreground">{p.name}</span>
+                  <span className="block text-muted-foreground">{p.role}</span>
+                  {p.organisation && <span className="block text-muted-foreground/80">{orgShort(p.organisation)}</span>}
                 </span>
               </li>
             ))}
           </ul>
 
-          {beamsOn &&
-            sources.map((s, i) => (
-              <AnimatedBeam key={`s-${s.type}`} containerRef={containerRef} fromRef={sourceRefs[i]} toRef={centerRef} curvature={(i - (sources.length - 1) / 2) * -18}
-                delay={i * 0.25} duration={reduced ? 0 : 3.2} pathColor="#c9d8c1" pathOpacity={0.9} gradientStartColor="#8fa886" gradientStopColor="#2f4229" />
-            ))}
-          {beamsOn &&
-            people.map((p, i) => (
-              <AnimatedBeam key={`p-${p.id}`} containerRef={containerRef} fromRef={centerRef} toRef={personRefs[i]} curvature={(i - (people.length - 1) / 2) * 18}
-                delay={1 + i * 0.3} duration={reduced ? 0 : 3.2} pathColor="#c9d8c1" pathOpacity={0.9}
-                gradientStartColor={i === 0 ? "#c79a4a" : "#8fa886"} gradientStopColor={i === 0 ? "#9a7535" : "#2f4229"} />
-            ))}
+          {beamsOn && sources.map((s, i) => (
+            <AnimatedBeam key={`s-${s.type}`} containerRef={containerRef} fromRef={sourceRefs[i]} toRef={centerRef} curvature={(i - (sources.length - 1) / 2) * -16}
+              delay={i * 0.25} duration={reduced ? 0 : 3.4} pathColor="#c9d8c1" pathOpacity={0.9} gradientStartColor="#8fa886" gradientStopColor="#2f4229" />
+          ))}
+          {beamsOn && people.map((p, i) => (
+            <AnimatedBeam key={`p-${p.id}`} containerRef={containerRef} fromRef={centerRef} toRef={personRefs[i]} curvature={(i - (people.length - 1) / 2) * 16}
+              delay={1 + i * 0.3} duration={reduced ? 0 : 3.4} pathColor="#c9d8c1" pathOpacity={0.9}
+              gradientStartColor={i === 0 ? "#c79a4a" : "#8fa886"} gradientStopColor={i === 0 ? "#9a7535" : "#2f4229"} />
+          ))}
         </div>
 
-        {/* Agent work, then the brief */}
-        <div className="relative flex min-h-[420px] flex-col lg:min-h-[520px]">
+        <div className="relative flex min-h-[460px] flex-col lg:min-h-[560px]">
           {phase !== "done" ? (
             <div className="flex-1 overflow-hidden px-5 py-5 sm:px-6" aria-live="polite">
               {phase === "working" && (
                 <AnimatedList delay={STEP} className="gap-2.5">
-                  {calls.map((c, i) => (
-                    <div key={i} className="w-full rounded-xl border bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(15,29,23,0.05)]">
-                      <p className="font-mono text-[12.5px] text-[var(--sage-800)]">
-                        {c.tool}(<span className="text-muted-foreground">"{c.arg}"</span>)
+                  {steps.map((st, i) => (
+                    <div key={i} className="w-full rounded-xl border bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,29,23,0.05)]">
+                      <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--sage-800)]">
+                        <st.Icon className="size-4 shrink-0" aria-hidden />{st.verb}
                       </p>
-                      <p className={cn("mt-1 text-[13.5px] leading-snug", c.tone === "risk" ? "text-[var(--brass)]" : "text-foreground/80")}>{c.result}</p>
+                      {st.target && <p className="mt-1 truncate font-mono text-[12px] text-muted-foreground" title={st.target}>{st.target}</p>}
+                      <p className={cn("mt-1.5 text-[13.5px] leading-snug", st.tone === "risk" ? "text-[var(--brass)]" : "text-foreground/85")}>{st.result}</p>
                     </div>
                   ))}
                 </AnimatedList>
@@ -200,14 +183,25 @@ function DemoRun({ scenario, active, reduced }: { scenario: Scenario; active: bo
 }
 
 function Brief({ scenario, animate }: { scenario: Scenario; animate: boolean }) {
+  const byId = new Map(scenario.evidence.map((e) => [e.id, e]))
   return (
     <div className={cn("flex flex-1 flex-col px-5 py-5 sm:px-6", animate && "animate-in fade-in duration-500")}>
-      <p className="text-[13px] text-muted-foreground">Before {scenario.meeting.title.split("—")[0].trim()}, {scenario.meeting.when.toLowerCase()}</p>
-      <ol className="mt-3 flex flex-col divide-y">
+      <p className="text-[13px] text-muted-foreground">For your meeting {scenario.meeting.when.toLowerCase()}</p>
+      <ol className="mt-2 flex flex-col divide-y">
         {scenario.findings.map((f, i) => (
-          <li key={i} className="py-3.5 first:pt-1">
+          <li key={i} className="py-3.5">
             <p className={cn("text-[15.5px] font-semibold leading-snug tracking-[-0.01em]", i === 0 ? "text-[var(--brass)]" : "text-foreground")}>{f.title}</p>
             <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{f.detail}</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Sources">
+              {f.sources.map((id) => byId.get(id)).filter(Boolean).slice(0, 3).map((e) => {
+                const T = TYPES[e!.type]
+                return (
+                  <li key={e!.id} title={e!.source} className="inline-flex max-w-[15rem] items-center gap-1.5 rounded-md border bg-[var(--sage-50)] px-2 py-1 text-[11.5px] text-[var(--sage-800)]">
+                    {T && <T.Icon className="size-3.5 shrink-0" aria-hidden />}<span className="truncate font-mono">{e!.source}</span>
+                  </li>
+                )
+              })}
+            </ul>
           </li>
         ))}
       </ol>
@@ -239,9 +233,7 @@ export function Demo() {
       <div className="mb-4 flex justify-center">
         <Tabs value={id} onValueChange={setId}>
           <TabsList aria-label="Choose a profession">
-            {scenarios.map((s) => (
-              <TabsTrigger key={s.id} value={s.id}>{LABELS[s.id] ?? s.id}</TabsTrigger>
-            ))}
+            {scenarios.map((s) => <TabsTrigger key={s.id} value={s.id}>{LABELS[s.id] ?? s.id}</TabsTrigger>)}
           </TabsList>
         </Tabs>
       </div>

@@ -59,6 +59,7 @@ export function Home() {
               <div className="rounded-2xl border bg-white p-6 shadow-[0_1px_2px_rgba(15,29,23,0.04),0_12px_32px_-20px_rgba(15,29,23,0.25)]">
                 <p className="text-[15px] font-semibold text-[var(--sage-800)]">Your data stays yours</p>
                 <p className="mt-2 text-[17px] leading-relaxed text-foreground">Your database lives on your device. We do not access it. GDPR compliant.</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">You choose where Schwerkraft’s AI runs: GDPR-compliant EU hosting, your private cloud, or fully on-premise.</p>
               </div>
             </div>
           </div>
