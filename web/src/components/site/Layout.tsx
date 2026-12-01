@@ -13,7 +13,7 @@ const LINKS = [
 export function Nav({ current }: { current: "home" | "why" | "access" | "legal" | "founder" }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-50 border-b border-transparent bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white">
       <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 sm:px-8">
         <a href="/" className="flex items-center gap-2.5 text-foreground" aria-label="Schwerkraft, home">
           <RookMark className="size-[22px] text-[var(--sage-800)]" />
