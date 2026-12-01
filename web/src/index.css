@@ -170,4 +170,6 @@ p { text-wrap: pretty; }
 .legal p + p { margin-top: 10px; }
 .legal ul { margin: 10px 0 0 20px; list-style: disc; display: grid; gap: 6px; }
 .legal strong { color: var(--foreground); }
-.legal .placeholder { background: var(--sage-50); outline: 1px dashed var(--sage-400); outline-offset: 1px; border-radius: 4px; padding: 0 3px; }
+.legal .legal-lead { margin-top: 28px; padding: 20px 22px; border-radius: var(--radius); background: var(--sage-50); font-size: 19px; line-height: 1.55; color: var(--foreground); }
+.legal ul + p { margin-top: 12px; }
+.legal a { color: var(--sage-800); text-decoration: underline; text-underline-offset: 3px; }
