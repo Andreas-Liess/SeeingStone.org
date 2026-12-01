@@ -27,8 +27,9 @@ export const initials = (n: string) => n.replace(/^(Dr\.|Prof\.)\s+/, "").split(
 export const orgShort = (o?: string) => (o ? o.split(/\s+(GmbH|AG|PartG|mbB|LLP|Ltd|S\.A\.|SE|Rechtsanw)/)[0].replace(/,$/, "") : "")
 export const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`
 
+/* Read synchronously: reading it after the first render left the demo waiting forever on phones with Reduce Motion on */
 export function useReducedMotion() {
-  const [r, setR] = useState(false)
+  const [r, setR] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)"); setR(m.matches)
     const on = () => setR(m.matches); m.addEventListener("change", on); return () => m.removeEventListener("change", on)

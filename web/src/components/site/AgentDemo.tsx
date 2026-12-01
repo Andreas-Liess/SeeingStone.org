@@ -90,12 +90,13 @@ function Run({ s, active, reduced, wide }: { s: Scenario; active: boolean; reduc
 
   const K = pullIds.length
   const DONE = 9 + K
-  const [typed, setTyped] = useState(reduced ? s.question.length : 0)
-  const [phase, setPhase] = useState(reduced ? DONE : 0)
+  // the story always plays; with Reduce Motion on it uses fades instead of movement
+  const [typed, setTyped] = useState(0)
+  const [phase, setPhase] = useState(0)
   const [hover, setHover] = useState<number | null>(null)
   const [cycle, setCycle] = useState(0)
 
-  useEffect(() => { if (active && !reduced && phase === 0) setPhase(1) }, [active, reduced, phase])
+  useEffect(() => { if (active && phase === 0) setPhase(1) }, [active, phase])
   useEffect(() => {
     if (phase !== 1) return
     if (typed >= s.question.length) { const t = window.setTimeout(() => setPhase(2), 350); return () => window.clearTimeout(t) }
@@ -159,7 +160,7 @@ function Run({ s, active, reduced, wide }: { s: Scenario; active: boolean; reduc
           <span aria-hidden>{s.question.slice(0, typed)}</span>
           {phase === 1 && <span aria-hidden className="ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-[var(--sage-600)]" />}
         </p>
-        {done && !reduced ? (
+        {done ? (
           <button type="button" onClick={replay} className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[12.5px] text-[var(--sage-600)] hover:bg-[var(--sage-50)]">
             <RotateCcw className="size-3.5" aria-hidden />Replay
           </button>
@@ -233,8 +234,8 @@ function Run({ s, active, reduced, wide }: { s: Scenario; active: boolean; reduc
             {/* evidence dots */}
             {phase >= 4 && phase <= 7 && dots.map(({ e, i, from, to }) => (
               <motion.circle key={e.id} r={wide ? 3.6 : 3} fill={TYPE_COLOR[e.type] ?? LIT}
-                initial={{ cx: you.x, cy: you.y, opacity: 0 }}
-                animate={phase >= 6 ? { cx: to.x, cy: to.y, opacity: 0 } : { cx: from.x, cy: from.y, opacity: 0.9 }}
+                initial={reduced ? { cx: from.x, cy: from.y, opacity: 0 } : { cx: you.x, cy: you.y, opacity: 0 }}
+                animate={phase >= 6 ? (reduced ? { opacity: 0 } : { cx: to.x, cy: to.y, opacity: 0 }) : { cx: from.x, cy: from.y, opacity: 0.9 }}
                 transition={phase >= 6 ? { duration: 0.9, delay: 0.1 + i * 0.025, ease: "easeInOut" } : { duration: 0.6, delay: i * 0.05, ease: "easeOut" }} />
             ))}
 
@@ -249,10 +250,10 @@ function Run({ s, active, reduced, wide }: { s: Scenario; active: boolean; reduc
               const dim = done && !inF && !isYou
               const delay = isYou || phase !== 6 ? 0 : 0.2 + (dist(n.id) / maxD) * 1.2
               return (
-                <motion.g key={n.id} initial={{ opacity: 0, y: 6 }} animate={on ? { opacity: dim ? 0.32 : 1, y: 0 } : { opacity: 0, y: 6 }}
+                <motion.g key={n.id} initial={{ opacity: 0, y: reduced ? 0 : 6 }} animate={on ? { opacity: dim ? 0.32 : 1, y: 0 } : { opacity: 0, y: reduced ? 0 : 6 }}
                   transition={{ type: "spring", stiffness: 220, damping: 22, delay }}>
                   <g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
-                    {pulling === n.id && (
+                    {pulling === n.id && !reduced && (
                       <motion.circle r={R} fill="none" stroke={BRASS} strokeWidth={1.5} initial={{ r: R, opacity: 0.9 }} animate={{ r: R + 22, opacity: 0 }} transition={{ duration: 0.8, repeat: 1 }} />
                     )}
                     {isYou ? (<>
@@ -274,7 +275,7 @@ function Run({ s, active, reduced, wide }: { s: Scenario; active: boolean; reduc
 
             {/* a person read into context: a pulse travels from them to the agent */}
             <AnimatePresence>
-              {pulling && (
+              {pulling && !reduced && (
                 <motion.circle key={`ghost-${pulling}`} fill={BRASS}
                   initial={{ cx: g.pos[pulling].x, cy: g.pos[pulling].y, r: R * 0.8, opacity: 0.85 }}
                   animate={wide ? { cx: -10, cy: g.pos[pulling].y * 0.6, r: 4, opacity: 0 } : { cx: g.pos[pulling].x * 0.7 + W * 0.15, cy: -10, r: 4, opacity: 0 }}
