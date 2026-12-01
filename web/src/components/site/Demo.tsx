@@ -7,27 +7,27 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import scenariosRaw from "@/data/scenarios.json"
 
-type Evidence = { id: string; type: string; source: string; date: string; from?: string; to?: string; signal: string; status: string }
-type Person = { id: string; name: string; role: string; organisation?: string; emails?: number; meetings?: number }
-type Finding = { title: string; detail: string; sources: string[] }
-type Scenario = { id: string; question: string; meeting: { title: string; when: string }; findings: Finding[]; people: Person[]; evidence: Evidence[] }
-const scenarios = scenariosRaw as unknown as Scenario[]
+export type Evidence = { id: string; type: string; source: string; date: string; from?: string; to?: string; signal: string; status: string }
+export type Person = { id: string; name: string; role: string; organisation?: string; emails?: number; meetings?: number }
+export type Finding = { title: string; detail: string; sources: string[] }
+export type Scenario = { id: string; question: string; meeting: { title: string; when: string }; findings: Finding[]; people: Person[]; evidence: Evidence[] }
+export const scenarios = scenariosRaw as unknown as Scenario[]
 
-const LABELS: Record<string, string> = { "law-firm-germany": "Law firm", "boutique-ma-advisory": "M&A advisor", "commercial-mediation": "Mediator" }
-const TYPES: Record<string, { label: string; one: string; Icon: LucideIcon }> = {
+export const LABELS: Record<string, string> = { "law-firm-germany": "Law firm", "boutique-ma-advisory": "M&A advisor", "commercial-mediation": "Mediator" }
+export const TYPES: Record<string, { label: string; one: string; Icon: LucideIcon }> = {
   email: { label: "Emails", one: "email", Icon: Mail },
   pdf: { label: "Documents", one: "document", Icon: FileText },
   calendar: { label: "Calendar", one: "meeting", Icon: CalendarDays },
   call: { label: "Call notes", one: "call note", Icon: Phone },
   note: { label: "Notes", one: "note", Icon: NotebookPen },
 }
-const ORDER = ["email", "pdf", "calendar", "call", "note"]
+export const ORDER = ["email", "pdf", "calendar", "call", "note"]
 
-const initials = (n: string) => n.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()
-const orgShort = (o?: string) => (o ? o.split(/\s+(GmbH|AG|PartG|mbB|LLP|Ltd|S\.A\.|SE|Rechtsanw)/)[0].replace(/,$/, "") : "")
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`
+export const initials = (n: string) => n.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()
+export const orgShort = (o?: string) => (o ? o.split(/\s+(GmbH|AG|PartG|mbB|LLP|Ltd|S\.A\.|SE|Rechtsanw)/)[0].replace(/,$/, "") : "")
+export const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`
 
-function useReducedMotion() {
+export function useReducedMotion() {
   const [r, setR] = useState(false)
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)"); setR(m.matches)
@@ -37,7 +37,7 @@ function useReducedMotion() {
 }
 
 /* Phones get a vertical chain without beams; beams only where there is room for them */
-function useWide() {
+export function useWide() {
   const q = "(min-width: 640px)"
   const [w, setW] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches)
   useEffect(() => {

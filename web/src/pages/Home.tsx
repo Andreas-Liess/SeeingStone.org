@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import { Demo } from "@/components/site/Demo"
+import { AgentDemo } from "@/components/site/AgentDemo"
 import { Footer, Nav } from "@/components/site/Layout"
 
-export function Home() {
+export function Home({ agent = false }: { agent?: boolean }) {
   return (
     <>
       <Nav current="home" />
@@ -24,7 +25,7 @@ export function Home() {
               </div>
             </div>
             <div className="mt-10 sm:mt-12">
-              <Demo />
+              {agent ? <AgentDemo /> : <Demo />}
             </div>
           </div>
         </section>

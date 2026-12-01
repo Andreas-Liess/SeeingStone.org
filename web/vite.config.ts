@@ -17,6 +17,7 @@ export default defineConfig({
         privacy: path.resolve(__dirname, "privacy/index.html"),
         impressum: path.resolve(__dirname, "de/impressum/index.html"),
         datenschutz: path.resolve(__dirname, "de/datenschutz/index.html"),
+        lab: path.resolve(__dirname, "lab/index.html"),
       },
     },
   },

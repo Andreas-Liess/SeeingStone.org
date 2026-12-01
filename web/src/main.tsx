@@ -11,7 +11,7 @@ import { Legal } from "./pages/Legal"
 import { Founder } from "./pages/Founder"
 
 const pages = {
-  home: Home, why: Why, access: Access, founder: Founder,
+  home: Home, lab: () => <Home agent />, why: Why, access: Access, founder: Founder,
   "legal-en": () => <Legal doc="legal-en" />, "privacy-en": () => <Legal doc="privacy-en" />,
   "impressum-de": () => <Legal doc="impressum-de" />, "datenschutz-de": () => <Legal doc="datenschutz-de" />,
 }
