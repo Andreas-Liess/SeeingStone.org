@@ -31,8 +31,8 @@ export function Home() {
 
         <section className="border-t bg-[var(--sage-50)]" aria-labelledby="founder-teaser">
           <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-6 px-5 py-14 sm:flex-row sm:items-center sm:px-8">
-            <img src="/img/andreas-portrait.webp" width={800} height={1000} alt="Andreas Liess"
-              className="h-24 w-20 rounded-xl object-cover object-top shadow-[0_10px_28px_-16px_rgba(15,29,23,0.5)]" />
+            <img src="/img/founder-400.webp" width={400} height={500} alt="Andreas Liess"
+              className="h-24 w-20 rounded-xl bg-gradient-to-b from-[var(--sage-100)] to-[var(--sage-200)] object-cover object-top shadow-[0_10px_28px_-16px_rgba(15,29,23,0.5)]" />
             <div className="flex-1">
               <p id="founder-teaser" className="text-lg font-semibold tracking-[-0.015em]">Andreas Liess</p>
               <p className="text-muted-foreground">Founder, Schwerkraft</p>
