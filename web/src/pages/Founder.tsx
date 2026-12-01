@@ -10,8 +10,8 @@ export function Founder() {
       <main id="main">
         <section aria-labelledby="founder-title">
           <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 pt-12 pb-24 sm:px-8 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-16 lg:pt-20 lg:pb-28">
-            <div className="mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl bg-gradient-to-b from-[var(--sage-100)] to-[var(--sage-200)] shadow-[0_24px_64px_-32px_rgba(15,29,23,0.55)]">
-              <img src="/img/founder-800.webp" srcSet="/img/founder-400.webp 400w, /img/founder-800.webp 800w" sizes="(min-width: 1024px) 400px, 90vw"
+            <div className="mx-auto w-full max-w-[400px] overflow-hidden rounded-3xl shadow-[0_24px_64px_-32px_rgba(15,29,23,0.55)] ring-1 ring-black/5">
+              <img src="/img/andreas-icc-800.webp" srcSet="/img/andreas-icc-400.webp 400w, /img/andreas-icc-800.webp 800w" sizes="(min-width: 1024px) 400px, 90vw"
                 width={800} height={1000} alt="Andreas Liess" className="block h-auto w-full" />
             </div>
             <div>
