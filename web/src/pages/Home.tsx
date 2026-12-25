@@ -1,43 +1,40 @@
-import { Button } from "@/components/ui/button"
-import { DotPattern } from "@/components/ui/dot-pattern"
-import { AgentDemo } from "@/components/site/AgentDemo"
-import { Footer, Nav } from "@/components/site/Layout"
+import { Story } from "@/components/site/Story"
+import { Action, Footer, Nav, wide } from "@/components/site/Layout"
+import { cn } from "@/lib/utils"
 
 export function Home() {
   return (
     <>
       <Nav current="home" />
       <main id="main">
-        <section className="relative overflow-hidden" aria-labelledby="hero-title">
-          <DotPattern width={22} height={22} cr={1.1} className="text-[var(--sage-200)] [mask-image:radial-gradient(ellipse_at_top,white_25%,transparent_72%)]" />
-          <div className="relative mx-auto max-w-[1180px] px-5 pt-12 pb-20 sm:px-8 sm:pt-16 lg:pb-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <h1 id="hero-title" className="text-[44px] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-[64px]">
+        <Story>
+          <section className={cn(wide, "relative z-10 flex min-h-svh flex-col justify-end pt-28 pb-6 sm:pb-9")} aria-labelledby="hero-title">
+            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)]">
+              <h1 id="hero-title" className="text-[clamp(44px,7.5vw,136px)] leading-[0.92] tracking-[-0.055em]">
                 Intelligence without surrendering your data.
               </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Button asChild size="lg"><a href="#demo">Explore Features</a></Button>
-                <Button asChild size="lg" variant="outline"><a href="/why/#security">Security Architecture</a></Button>
+              <div>
+                <p className="text-[17px] leading-[1.5] lg:text-[19px]">
+                  When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.
+                </p>
+                <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                  <Action href="#demo">Explore Features</Action>
+                  <Action href="/why/#security" tone="line">Security Architecture</Action>
+                </div>
               </div>
             </div>
-            <div className="mt-10 sm:mt-12">
-              <AgentDemo />
-            </div>
-          </div>
-        </section>
+          </section>
+        </Story>
 
-        <section className="border-t bg-[var(--sage-50)]" aria-labelledby="founder-teaser">
-          <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-6 px-5 py-14 sm:flex-row sm:items-center sm:px-8">
-            <img src="/img/andreas-icc-thumb.webp" width={240} height={300} alt="Andreas Liess"
-              className="h-24 w-20 rounded-xl object-cover shadow-[0_10px_28px_-16px_rgba(15,29,23,0.5)] ring-1 ring-black/5" />
-            <div className="flex-1">
-              <p id="founder-teaser" className="text-lg font-semibold tracking-[-0.015em]">Andreas Liess</p>
-              <p className="text-muted-foreground">Founder, Schwerkraft</p>
+        <section className="relative z-10 bg-[var(--sage-100)] lg:grid lg:grid-cols-2" aria-labelledby="founder-teaser">
+          <img src="/img/andreas-icc-800.webp" srcSet="/img/andreas-icc-400.webp 400w, /img/andreas-icc-800.webp 800w" sizes="(min-width: 1024px) 50vw, 100vw" width={800} height={1000} alt="Andreas Liess"
+            className="aspect-[4/5] h-full w-full object-cover object-top sm:aspect-square lg:aspect-auto lg:max-h-[960px]" />
+          <div className="flex flex-col justify-between gap-16 p-4 pt-8 sm:p-8 lg:p-12">
+            <p className="text-[19px]">Founder, Schwerkraft</p>
+            <div>
+              <h2 id="founder-teaser" className="text-[clamp(56px,8.4vw,150px)] leading-[0.86] tracking-[-0.055em]">Andreas Liess</h2>
+              <Action href="/founder/" className="mt-10">About Andreas</Action>
             </div>
-            <Button asChild variant="outline"><a href="/founder/">About Andreas</a></Button>
           </div>
         </section>
       </main>

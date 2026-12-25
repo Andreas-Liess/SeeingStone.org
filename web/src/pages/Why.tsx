@@ -1,7 +1,8 @@
 import { Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { DotPattern } from "@/components/ui/dot-pattern"
-import { Footer, Nav } from "@/components/site/Layout"
+import { GravityField } from "@/components/site/GravityField"
+import { Action, Footer, Nav, wide } from "@/components/site/Layout"
+import { StepPicture } from "@/components/site/StepPicture"
+import { cn } from "@/lib/utils"
 
 /* Wording is verbatim from the original site (main: pages/enterprise/index.html). */
 
@@ -33,105 +34,88 @@ const STEPS = [
   { name: "The Outcome Is Now Live", text: "Your private intelligence layer is active — accessible only to you, under your rules." },
 ]
 
-const card = "rounded-2xl border bg-white shadow-[0_1px_2px_rgba(15,29,23,0.04),0_16px_40px_-24px_rgba(15,29,23,0.3)]"
+const title = "text-[clamp(38px,6vw,104px)] leading-[0.95] tracking-[-0.05em]"
 
 export function Why() {
   return (
     <>
       <Nav current="why" />
       <main id="main">
-        {/* 1 — the quote */}
-        <section className="relative overflow-hidden" aria-labelledby="why-title">
-          <DotPattern width={22} height={22} cr={1.1} className="text-[var(--sage-200)] [mask-image:radial-gradient(ellipse_at_top,white_25%,transparent_70%)]" />
-          <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
-            <div className="max-w-[820px] space-y-8 text-[28px] leading-[1.3] tracking-[-0.02em] sm:text-[38px]">
-              <h1 id="why-title" className="font-medium">
-                In today's world, as automation increases, the future points toward a renaissance of the value of human capital—relationships, connections, friends, trust.
-              </h1>
-              <p className="text-muted-foreground">
-                Schwerkraft lets you remember every detail, making your business partners feel valued, and value you as competent.
+        {/* 1: the quote */}
+        <section className={cn(wide, "pt-36 pb-24 lg:pt-52 lg:pb-44")} aria-labelledby="why-title">
+          <h1 id="why-title" className="max-w-[24ch] text-[clamp(34px,5.4vw,96px)] leading-[1] tracking-[-0.048em]">
+            In today's world, as automation increases, the future points toward a renaissance of the value of human capital—relationships, connections, friends, trust.
+          </h1>
+          <p className="mt-14 text-[clamp(21px,2vw,34px)] leading-[1.3] tracking-[-0.02em] text-[var(--sage-600)] lg:mt-24 lg:ml-[50%] lg:pl-4">
+            Schwerkraft lets you remember every detail, making your business partners feel valued, and value you as competent.
+          </p>
+        </section>
+
+        {/* 2: your PC, for you and for small teams */}
+        <section id="security" className="relative overflow-hidden bg-[var(--deep)] text-white" aria-labelledby="pc-title">
+          <div className="relative flex min-h-[92svh] flex-col justify-end">
+            <GravityField ink="#dfe9d8" brass="#e0b365" zoom={3.9} offset={[0.35, 0.3]} tilt={-0.62} yaw={0.9} />
+            <div className={cn(wide, "relative w-full pt-40 pb-14 lg:pb-20")}>
+              <h2 id="pc-title" className={cn(title, "max-w-[15ch]")}>Your PC becomes the place where business memory lives.</h2>
+              <p className="mt-8 text-[19px] leading-[1.5] text-white/80 lg:text-[23px]">
+                You install the analysis layer on top!<br />
+                Build intelligence around the data you already control.
               </p>
             </div>
           </div>
-        </section>
-
-        {/* 2 — your PC, for you / for small teams */}
-        <section id="security" className="scroll-mt-16 border-t bg-[var(--sage-50)]" aria-labelledby="pc-title">
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
-            <h2 id="pc-title" className="max-w-4xl text-[32px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-[44px]">
-              Your PC becomes the place where business memory lives.
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              You install the analysis layer on top!<br />
-              Build intelligence around the data you already control.
-            </p>
-            <div className="mt-14 grid gap-6 lg:grid-cols-2">
-              {PLANS.map((p) => (
-                <article key={p.name} className={`${card} flex flex-col p-7 sm:p-9`}>
-                  <h3 className="text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]">{p.name}</h3>
-                  <div className="mt-4 space-y-1 text-[17px] leading-relaxed text-muted-foreground">{p.intro.map((t) => <p key={t}>{t}</p>)}</div>
-                  <div className="mt-auto pt-8">
-                    <p className="border-t pt-6 text-[12px] font-semibold tracking-[0.12em] text-[var(--sage-600)] uppercase">What you get</p>
-                    <ul className="mt-4 space-y-3">
-                      {p.get.map((g) => (
-                        <li key={g} className="flex gap-3 text-[16px] leading-relaxed font-medium">
-                          <Check className="mt-1 size-4 shrink-0 text-[var(--sage-600)]" aria-hidden />{g}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="grid gap-2 p-2 sm:p-4 sm:pt-0 lg:grid-cols-2 lg:gap-4">
+            {PLANS.map((p, i) => (
+              <article key={p.name} className={cn("flex flex-col rounded-md p-5 text-foreground sm:p-9", i === 0 ? "bg-white" : "bg-[var(--sage-200)]")}>
+                <h3 className="text-[clamp(38px,4.4vw,76px)] leading-[0.95] tracking-[-0.05em]">{p.name}</h3>
+                <div className="mt-7 max-w-[46ch] space-y-1 text-[18px] leading-[1.5]">{p.intro.map((t) => <p key={t}>{t}</p>)}</div>
+                <div className="mt-auto pt-16 lg:pt-28">
+                  <p className="pb-4 text-[16px] text-[var(--sage-600)]">What you get</p>
+                  <ul>
+                    {p.get.map((g) => (
+                      <li key={g} className="flex gap-4 border-t border-[var(--deep)]/15 py-4 text-[18px] leading-[1.45]">
+                        <Check className="mt-1 size-[18px] shrink-0 text-[var(--brass)]" aria-hidden />{g}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* 3 — outcome as a service */}
-        <section className="border-t" aria-labelledby="oaas-title">
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 id="oaas-title" className="text-[32px] font-semibold tracking-[-0.03em] sm:text-[44px]">Outcome as a Service</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">You stay in control. You choose where intelligence runs. We bring the outcome to your infrastructure.</p>
-            </div>
-            <div className="relative mt-16">
-            <div aria-hidden className="absolute top-6 right-[16.67%] left-[16.67%] hidden h-px bg-[var(--sage-200)] lg:block" />
-            <ol className="relative grid gap-12 lg:grid-cols-3 lg:gap-10">
-              {STEPS.map((s, i) => (
-                <li key={s.name} className="relative text-center">
-                  <span className="mx-auto flex size-12 items-center justify-center rounded-xl border bg-white font-mono text-[16px] text-[var(--sage-800)] tabular-nums shadow-[0_6px_16px_-10px_rgba(15,29,23,0.4)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em]">{s.name}</h3>
-                  <p className="mx-auto mt-2 max-w-[320px] text-[16px] leading-relaxed text-muted-foreground">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            </div>
-          </div>
+        {/* 3: outcome as a service */}
+        <section className={cn(wide, "py-24 lg:py-40")} aria-labelledby="oaas-title">
+          <h2 id="oaas-title" className={title}>Outcome as a Service</h2>
+          <p className="mt-8 max-w-[52ch] text-[19px] leading-[1.5] text-muted-foreground lg:text-[23px]">You stay in control. You choose where intelligence runs. We bring the outcome to your infrastructure.</p>
+          <ol className="mt-16 lg:mt-28">
+            {STEPS.map((s, i) => (
+              <li key={s.name} className="grid items-center gap-x-10 gap-y-5 border-t border-[var(--deep)]/20 py-8 last:border-b sm:grid-cols-[minmax(0,1fr)_200px] lg:grid-cols-[72px_minmax(0,1.25fr)_minmax(0,1fr)_240px] lg:py-10">
+                <span className="text-[17px] text-muted-foreground tabular-nums max-lg:hidden">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-[clamp(32px,3.7vw,64px)] leading-[1] tracking-[-0.045em]">{s.name}</h3>
+                <p className="max-w-[40ch] text-[18px] leading-[1.5] text-muted-foreground max-lg:row-start-2">{s.text}</p>
+                <div className="size-40 text-[var(--sage-800)] sm:row-span-2 sm:size-50 lg:row-span-1 lg:size-60"><StepPicture step={i} /></div>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* 4 — why */}
-        <section className="border-t bg-[var(--sage-50)]" aria-labelledby="why2-title">
-          <div className="mx-auto grid max-w-[1180px] gap-4 px-5 py-20 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:py-28">
-            <h2 id="why2-title" className="pt-2 text-[13px] font-semibold tracking-[0.14em] text-[var(--sage-600)] uppercase">Why</h2>
-            <p className="max-w-[760px] text-[22px] leading-[1.5] tracking-[-0.01em] sm:text-[26px]">
+        {/* 4: why */}
+        <section className="bg-[var(--sage-100)]" aria-labelledby="why2-title">
+          <div className={cn(wide, "grid gap-6 py-24 lg:grid-cols-[1fr_3fr] lg:py-40")}>
+            <h2 id="why2-title" className="text-[19px] lg:pt-3">Why</h2>
+            <p className="text-[clamp(25px,3.1vw,54px)] leading-[1.14] tracking-[-0.035em]">
               Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in inboxes, folders, attachments, PDFs, calendar entries, and old threads. Schwerkraft makes that memory usable again.
             </p>
           </div>
         </section>
 
-        {/* 5 — get early access */}
-        <section className="border-t" aria-labelledby="cta-title">
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
-            <div className={`${card} mx-auto max-w-2xl overflow-hidden text-center`}>
-              <div aria-hidden className="h-1.5 bg-[var(--sage-800)]" />
-              <div className="px-7 py-12 sm:px-12">
-                <h2 id="cta-title" className="text-[28px] font-semibold tracking-[-0.02em]">Get early access</h2>
-                <p className="mt-3 text-lg text-muted-foreground">Tell us what you want Schwerkraft to remember.</p>
-                <Button asChild size="lg" className="mt-8"><a href="/access/">Get Access</a></Button>
-              </div>
-            </div>
+        {/* 5: get early access */}
+        <section className={cn(wide, "flex flex-col gap-12 py-24 lg:flex-row lg:items-end lg:justify-between lg:py-40")} aria-labelledby="cta-title">
+          <div>
+            <h2 id="cta-title" className={title}>Get early access</h2>
+            <p className="mt-6 text-[19px] text-muted-foreground lg:text-[23px]">Tell us what you want Schwerkraft to remember.</p>
           </div>
+          <Action href="/access/" className="h-18 gap-16 px-8 text-[20px]">Get Access</Action>
         </section>
       </main>
       <Footer line="© 2025 Schwerkraft. Database on your device. GDPR compliant." />
