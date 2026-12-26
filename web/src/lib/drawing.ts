@@ -1,16 +1,16 @@
 /* A small drafting table: it turns shapes in space into flat line drawings.
    x runs along the long side of a plate, y towards the viewer, z up. */
 
-export type Mark = { d: string; fill?: string; stroke?: string; w?: number; dash?: string; o?: number; blur?: boolean; text?: string; m?: string }
-type P3 = [number, number, number]
-type P2 = [number, number]
+export type Mark = { d: string; fill?: string; stroke?: string; w?: number; dash?: string; o?: number; text?: string; m?: string; anchor?: "start" | "middle" | "end"; bold?: boolean; halo?: boolean }
+export type P3 = [number, number, number]
+export type P2 = [number, number]
 
 const YAW = (30 * Math.PI) / 180, TILT = (25 * Math.PI) / 180
 export const COS = Math.cos(TILT), SIN = Math.sin(TILT)
 const cy = Math.cos(YAW), sy = Math.sin(YAW)
 
 export const INK = "#0f1217", MID = "#7d8692", HAIR = "#c3c9d1", FAINT = "#dfe3e8", BLUE = "#1a56db"
-export const TOP = "#ffffff", SIDE = "#e9ecf0", SHADE = "#f3f5f7", DARK = "#dde1e7"
+export const TOP = "#ffffff", SIDE = "#e9ecf0", DARK = "#dde1e7"
 
 export const flat = ([x, y, z]: P3): P2 => [x * cy - y * sy, (x * sy + y * cy) * SIN - z * COS]
 const n = (v: number) => (Math.round(v * 100) / 100).toString()
@@ -53,15 +53,30 @@ export function ring(x: number, y: number, z: number, r: number, m: Omit<Mark, "
   const [a, b] = flat([x, y, z])
   return { d: `M${n(a - r)} ${n(b)}a${n(r)} ${n(r * SIN)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r * SIN)} 0 1 0 ${n(-2 * r)} 0Z`, ...m }
 }
-export function ball(x: number, y: number, z: number, r: number, m: Omit<Mark, "d">): Mark {
-  const [a, b] = flat([x, y, z])
-  return { d: `M${n(a - r)} ${n(b)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0Z`, ...m }
+
+/* words standing upright, facing the reader */
+export function say(text: string, at: P2, size: number, o: Partial<Mark> = {}): Mark {
+  return { d: "", text, w: size, fill: INK, m: `translate(${n(at[0])} ${n(at[1])})`, anchor: "middle", halo: true, ...o }
+}
+const measure = (text: string, size: number) => [...text].reduce((w, c) => w + ("ijlI.,'’:| ".includes(c) ? 0.27 : "ftr-1".includes(c) ? 0.38 : "mwMW@…".includes(c) ? 0.86 : /[A-Z0-9]/.test(c) ? 0.63 : 0.53), 0) * size
+/* a small upright label with a stem down to the thing it names */
+export function tag(text: string, foot: P3, height: number, o: { blue?: boolean; dash?: boolean; strike?: boolean; size?: number; shift?: number } = {}): Mark[] {
+  const size = o.size ?? 18, [x, y] = flat(foot), w = measure(text, size) + 24, h = size + 14, cx = x + (o.shift ?? 0), top = y - height - h, stroke = o.blue ? BLUE : INK
+  return [
+    ...(height > 2 ? [{ d: `M${n(x)} ${n(y)}V${n(top + h)}`, stroke, w: 1 }] : []),
+    { d: `M${n(cx - w / 2 + h / 2)} ${n(top)}H${n(cx + w / 2 - h / 2)}a${h / 2} ${h / 2} 0 0 1 0 ${h}H${n(cx - w / 2 + h / 2)}a${h / 2} ${h / 2} 0 0 1 0 ${-h}Z`, fill: o.blue ? BLUE : TOP, stroke, w: 1.1, dash: o.dash ? "3 3" : undefined },
+    { d: "", text, w: size, fill: o.blue ? TOP : o.strike ? MID : INK, m: `translate(${n(cx)} ${n(top + h / 2 + size * 0.35)})`, anchor: "middle" },
+    ...(o.strike ? [{ d: `M${n(cx - w / 2 + 11)} ${n(top + h / 2 + 0.5)}H${n(cx + w / 2 - 11)}`, stroke: MID, w: 1.3 }] : []),
+  ]
 }
 
-/* words lying flat on a plate */
-export function word(text: string, x: number, y: number, size: number, fill: string): Mark {
-  const [a, b] = flat([x, y, 0])
-  return { d: "", text, w: size, fill, m: `matrix(${[cy, sy * SIN, -sy, cy * SIN, a, b].map(n).join(" ")})` }
+/* a line through space with rounded corners */
+export function route(points: P3[], r = 16): string {
+  const p = points.map(flat), toward = (a: P2, b: P2): P2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.min(r, l / 2) / (l || 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] }
+  let d = `M${n(p[0][0])} ${n(p[0][1])}`
+  for (let i = 1; i < p.length - 1; i++) { const a = toward(p[i], p[i - 1]), b = toward(p[i], p[i + 1]); d += `L${n(a[0])} ${n(a[1])}Q${n(p[i][0])} ${n(p[i][1])} ${n(b[0])} ${n(b[1])}` }
+  const e = p[p.length - 1]
+  return d + `L${n(e[0])} ${n(e[1])}`
 }
 
 /* a person: shoulders turned on a lathe, and a head */
@@ -73,7 +88,7 @@ const BODY: [number, number][] = KNOTS.slice(0, -1).flatMap((b, i) => {
   return [0, 0.34, 0.67].map((t) => [at(0, t), at(1, t)] as [number, number])
 }).concat([KNOTS[KNOTS.length - 1]])
 export type Look = { fill?: string; dim?: string; shade?: string; stroke?: string }
-export const PLAIN: Look = {}, YOU: Look = { fill: INK, dim: "#4a525e", shade: "#262c35" }, CHOSEN: Look = { fill: BLUE, dim: "#6d97ee", shade: "#1748b8", stroke: BLUE }
+export const PLAIN: Look = {}, YOU: Look = { fill: INK, dim: "#4a525e", shade: "#262c35" }
 export function person(x: number, y: number, z: number, k = 1, look: Look = PLAIN): Mark[] {
   const head = 10.2 * k, [ox, oy] = flat([x, y, z])
   const profile = BODY.map(([r, h]) => [r * k, h * k])
