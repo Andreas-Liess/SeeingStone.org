@@ -107,3 +107,35 @@ def ribbon(name, pts, width, m, thick=.03, across=None):
         for q in (p[i] - a[i], p[i] + a[i], p[i] + a[i] + nrm[i] * thick, p[i] - a[i] + nrm[i] * thick): vs.append(B(*q))
     fs = [(i*4+j, i*4+(j+1) % 4, i*4+4+(j+1) % 4, i*4+4+j) for i in range(len(p) - 1) for j in range(4)] + [(0, 1, 2, 3), tuple(len(vs) - 4 + j for j in (3, 2, 1, 0))]
     o = mesh(name, vs, fs, m); fix(o); bevel(o, thick * .3, 2); return smooth(o)
+
+class Hair:
+    """fine engraved lines, all collected into one mesh"""
+    def __init__(s): s.v, s.f = [], []
+    def quad(s, pts): n = len(s.v); s.v += [tuple(p) for p in pts]; s.f.append((n, n + 1, n + 2, n + 3))
+    def line(s, p, q, normal, w=.008):
+        p, q = Vector(p), Vector(q); d = (q - p).normalized(); a = d.cross(Vector(normal)).normalized() * w / 2; s.quad((p - a, q - a, q + a, p + a))
+    def path(s, pts, normal, w=.008):
+        for p, q in zip(pts, pts[1:]): s.line(p, q, normal, w)
+    def top(s, pts, z, w=.008): s.path([B(x, y, z) for x, y in pts], (0, 0, 1), w)
+    def flat(s, pts, fr, w=.008, up=.002): n = fr.to_3x3() @ Vector((0, 0, 1)); s.path([fr @ Vector((u, v, up)) for u, v in pts], n, w)
+    def box(s, u, v, w, h, fr, t=.008): s.flat([(u, v), (u + w, v), (u + w, v + h), (u, v + h), (u, v)], fr, t)
+    def ring(s, x, y, z, r, w=.01, a0=0, a1=360, n=72): s.top([(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)], z, w)
+    def dot(s, u, v, r, fr, up=.002, n=20):
+        k = len(s.v); s.v += [tuple(fr @ Vector((u + r * math.cos(2 * math.pi * i / n), v + r * math.sin(2 * math.pi * i / n), up))) for i in range(n)]; s.f.append(tuple(range(k, k + n)))
+    def build(s, name, m):
+        o = mesh(name, s.v, s.f, m); o['hair'] = 1; o.visible_shadow = False; return o
+
+def figure(x, y, z, size, m, turn=0.):
+    """a slim standing person, like the figures in an architect's model"""
+    from skimage.measure import marching_cubes
+    s = .006; ax = [np.arange(a, b, s, dtype=np.float32) for a, b in ((-.24, .24), (-.14, .14), (-.02, 1.04))]; P = np.stack(np.meshgrid(*ax, indexing='ij'), -1)
+    def cap(a, b, ra, rb, sq=(1, 1, 1)):
+        a, b, q = np.array(a) * sq, np.array(b) * sq, P * np.array(sq, np.float32); d = b - a; t = np.clip(((q - a) @ d) / (d @ d), 0, 1); return np.sqrt(((q - a - t[..., None] * d) ** 2).sum(-1)) - (ra + (rb - ra) * t)
+    def join(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
+    body = cap((0, 0, .5), (0, 0, .6), .082, .076, (1, 1.45, 1)); body = join(body, cap((0, 0, .62), (0, 0, .76), .078, .098, (1, 1.6, 1)), .04); body = join(body, cap((-.085, 0, .79), (.085, 0, .79), .036, .036, (1, 1.1, 1)), .05); body = join(body, cap((0, 0, .8), (0, .004, .9), .033, .028), .025)
+    for k in (-1, 1):
+        body = join(body, cap((k * .042, 0, .48), (k * .046, 0, .05), .052, .03), .014); body = join(body, cap((k * .047, .0, .02), (k * .055, .062, .016), .026, .022), .012)
+        body = join(body, cap((k * .118, 0, .785), (k * .138, -.006, .62), .031, .026), .012); body = join(body, cap((k * .138, -.006, .62), (k * .132, .03, .46), .025, .018), .01)
+    head = cap((0, .008, .93), (0, .004, .958), .045, .053, (1.08, .94, 1)); body = join(body, head, .012)
+    v, f, _, _ = marching_cubes(body.astype(np.float32), 0, spacing=(s,) * 3); v = v + np.array([a[0] for a in ax]); c, q = math.cos(turn), math.sin(turn)
+    o = mesh('figure', [B(x + (a * c - b * q) * size, y + (a * q + b * c) * size, z + h * size) for a, b, h in v], f.tolist(), m); fix(o); return smooth(o)

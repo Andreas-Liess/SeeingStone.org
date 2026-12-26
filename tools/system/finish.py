@@ -12,6 +12,7 @@ b = load('b'); x, y, bw, bh = put(b, .33, .2); sl = np.s_[y:y + bh, x:x + bw]
 def shade(q, ox=0, oy=0):                                           # the shadow on the floor: lighter, a little blue, gone before the edge
     rgb, al = q[..., :3], q[..., 3]; lum = rgb.max(-1); near = maximum_filter(np.where(al > .995, lum, 0), 5)
     c = np.where(al > .995, 1, np.where(near > .15, np.clip(lum * al / np.maximum(near, .15), 0, al), al * step(.85, .99, al)))          # how much of the point is island, the rest is floor
+    rows = (np.arange(q.shape[0]) + oy)[:, None] / h; low = step(.36, .44, rows); c = c * low + al * step(.03, .12, al) * (1 - low)                          # no floor up there: thin lines of the graph stay whole
     floor = np.clip((al - c) / np.maximum(1 - c, 1e-3), 0, 1) * (c < .999); yy, xx = np.mgrid[0:q.shape[0], 0:q.shape[1]]; u, v = (xx + ox) / w, (yy + oy) / h
     s = floor * .34 * step(0, .09, u) * step(0, .09, 1 - u) * step(0, .07, 1 - v) * (1 - c); part = rgb * np.where(al > .995, 1, al)[..., None] * (c > 0)[..., None]
     return np.concatenate([part + np.array([.10, .18, .36], np.float32) * s[..., None], (c + s)[..., None]], -1).astype(np.float32)

@@ -6,10 +6,10 @@ from skimage.measure import marching_cubes
 work = sys.argv[1]; os.makedirs(work, exist_ok=True)
 
 # 1. folds: a pattern that settles into bands of equal width in every direction (Swift-Hohenberg)
-N, L, M = 112, 2.7, 256
+N, L, M, FOLD = 128, 2.7, 256, .185      # FOLD: how wide one fold is
 k = 2 * np.pi * np.fft.fftfreq(N, L / N); kz = 2 * np.pi * np.fft.rfftfreq(N, L / N)
 K2 = k[:, None, None] ** 2 + k[None, :, None] ** 2 + kz[None, None, :] ** 2
-lin = .55 - (1 - K2 / (2 * np.pi / .235) ** 2) ** 2 * 3; den = (1 / (1 - .6 * lin)).astype(np.float32)
+lin = .55 - (1 - K2 / (2 * np.pi / (FOLD)) ** 2) ** 2 * 3; den = (1 / (1 - .6 * lin)).astype(np.float32)
 u = np.random.default_rng(7).normal(0, .3, (N, N, N)).astype(np.float32)
 for _ in range(140): u = F.irfftn((F.rfftn(u, workers=4) + .6 * F.rfftn(-u ** 3, workers=4)) * den, s=u.shape, workers=4)
 U = np.fft.fftshift(F.fftn(u, workers=4)); big = np.zeros((M,) * 3, np.complex64); a = (M - N) // 2; big[a:a + N, a:a + N, a:a + N] = U
@@ -29,7 +29,7 @@ def parts(p):
 def height(p):                                                      # 0 in a groove, 1 on top of a fold
     v = map_coordinates(u, [(p[..., i] / L + .5) * M for i in range(3)], order=1, mode='wrap'); x = np.clip(np.abs(v) / .8, 0, 1); return np.sqrt(1 - (1 - x) ** 2)
 def solid(p):
-    half, small, stem = parts(p); near = half < .12; h = np.zeros_like(half); h[near] = height(p[near]); half = half + .07 * (1 - h)
+    half, small, stem = parts(p); near = half < .12; h = np.zeros_like(half); h[near] = height(p[near]); half = half + .055 * (1 - h)
     small = small + .022 * (.5 - .5 * np.cos(p[..., 2] * 62 + p[..., 0] * 14)) ** 2
     return np.minimum(np.minimum(half, small), join(stem, small + .05, .05))
 

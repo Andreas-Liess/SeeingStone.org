@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 export function Picture() {
   return (
     <main className={cn(page, "py-6 lg:py-10")}>
-      <div className="rounded-[28px] bg-[radial-gradient(ellipse_at_50%_52%,#dfe9fb_0%,#ebf1fc_50%,#f5f8fd_100%)] p-3 sm:p-6 lg:px-10 lg:pt-8 lg:pb-3">
+      <div className="rounded-2xl bg-[radial-gradient(ellipse_at_50%_52%,#e9edf4_0%,#f1f4f8_55%,#f7f8fa_100%)] p-3 sm:p-6 lg:px-10 lg:pt-8 lg:pb-3">
         <System
           titles={{ inputs: "Data inputs", database: "Database", learning: "Continuous learning", graph: "Knowledge graph", decision: "Decision" }}
           sections={["As it came", "In order"]}
