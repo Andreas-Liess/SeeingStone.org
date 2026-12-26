@@ -14,7 +14,8 @@ const pages = {
 }
 const key = (document.body.dataset.page ?? "home") as keyof typeof pages
 // only in our own review build (vite build --mode review)
-const review = import.meta.env.MODE === "review" && document.body.dataset.page === "components" ? (await import("./pages/Components")).Components : undefined
+const page = document.body.dataset.page
+const review = import.meta.env.MODE !== "review" ? undefined : page === "components" ? (await import("./pages/Components")).Components : page === "picture" ? (await import("./pages/Picture")).Picture : undefined
 const Page = review ?? pages[key] ?? Home
 createRoot(document.getElementById("root")!).render(<StrictMode><Page /></StrictMode>)
 

@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => ({
         impressum: path.resolve(__dirname, "de/impressum/index.html"),
         datenschutz: path.resolve(__dirname, "de/datenschutz/index.html"),
         // the page that shows every small part on its own: for our own review, never part of the live site
-        ...(mode === "review" ? { components: path.resolve(__dirname, "components/index.html") } : {}),
+        ...(mode === "review" ? { components: path.resolve(__dirname, "components/index.html"), picture: path.resolve(__dirname, "picture/index.html") } : {}),
       },
     },
   },
