@@ -1,14 +1,16 @@
-import { Check } from "lucide-react"
-import { GravityField } from "@/components/site/GravityField"
-import { Action, Footer, Nav, wide } from "@/components/site/Layout"
-import { StepPicture } from "@/components/site/StepPicture"
+import { CalendarDays, Check, FileText, Folder, Inbox, Laptop, MessagesSquare, Paperclip, Users, type LucideIcon } from "lucide-react"
+import { AppWindow } from "@/components/site/AppWindow"
+import { broad, Footer, Nav, page } from "@/components/site/Layout"
+import { BoundaryPicture, LivePicture, VisitPicture } from "@/components/site/StepPictures"
+import { ButtonLink } from "@/components/site/ui"
+import { Universe } from "@/components/site/Universe"
 import { cn } from "@/lib/utils"
 
 /* Wording is verbatim from the original site (main: pages/enterprise/index.html). */
 
 const PLANS = [
   {
-    name: "For You",
+    name: "For You", icon: Laptop,
     intro: ["Run Schwerkraft on your Laptop, your contacts, emails, files, notes, and client history."],
     get: [
       "A private database on your device.",
@@ -17,7 +19,7 @@ const PLANS = [
     ],
   },
   {
-    name: "For Small Teams",
+    name: "For Small Teams", icon: Users,
     intro: ["Turn scattered company memory into shared context.", "Clients. Suppliers. Deals. Old threads. Important PDFs.", "Every contact, thread, and agreement feeds one company network."],
     get: [
       "One controlled memory layer for the team.",
@@ -29,12 +31,15 @@ const PLANS = [
 ]
 
 const STEPS = [
-  { name: "Choose the Boundary", text: "Your data stays local — always. You choose where Schwerkraft’s AI runs: GDPR-compliant EU hosting, your private cloud, or fully on-premise." },
-  { name: "We Come to You", text: "Our engineers set it up where your privacy requires it — remotely or on-site." },
-  { name: "The Outcome Is Now Live", text: "Your private intelligence layer is active — accessible only to you, under your rules." },
+  { name: "Choose the Boundary", picture: BoundaryPicture, text: "Your data stays local — always. You choose where Schwerkraft’s AI runs: GDPR-compliant EU hosting, your private cloud, or fully on-premise." },
+  { name: "We Come to You", picture: VisitPicture, text: "Our engineers set it up where your privacy requires it — remotely or on-site." },
+  { name: "The Outcome Is Now Live", picture: LivePicture, text: "Your private intelligence layer is active — accessible only to you, under your rules." },
 ]
 
-const title = "text-[clamp(38px,6vw,104px)] leading-[0.95] tracking-[-0.05em]"
+/* a word with its small sign in front, kept together on one line */
+const Sign = ({ icon: Icon, children }: { icon: LucideIcon; children: string }) => (
+  <span className="whitespace-nowrap"><Icon className="mr-[0.22em] inline size-[0.86em] -translate-y-[0.06em] text-blue" strokeWidth={1.9} aria-hidden />{children}</span>
+)
 
 export function Why() {
   return (
@@ -42,39 +47,42 @@ export function Why() {
       <Nav current="why" />
       <main id="main">
         {/* 1: the quote */}
-        <section className={cn(wide, "pt-36 pb-24 lg:pt-52 lg:pb-44")} aria-labelledby="why-title">
-          <h1 id="why-title" className="max-w-[24ch] text-[clamp(34px,5.4vw,96px)] leading-[1] tracking-[-0.048em]">
+        <section className={cn(page, "pt-32 pb-20 lg:pt-44 lg:pb-28")} aria-labelledby="why-title">
+          <h1 id="why-title" className="max-w-[23em] text-[clamp(32px,3.9vw,56px)] leading-[1.14] font-medium tracking-[-0.03em] text-pretty">
             In today's world, as automation increases, the future points toward a renaissance of the value of human capital—relationships, connections, friends, trust.
           </h1>
-          <p className="mt-14 text-[clamp(21px,2vw,34px)] leading-[1.3] tracking-[-0.02em] text-[var(--sage-600)] lg:mt-24 lg:ml-[50%] lg:pl-4">
-            Schwerkraft lets you remember every detail, making your business partners feel valued, and value you as competent.
-          </p>
+          <p className="t-lead mt-8 max-w-[34em]">Schwerkraft lets you remember every detail, making your business partners feel valued, and value you as competent.</p>
         </section>
 
         {/* 2: your PC, for you and for small teams */}
-        <section id="security" className="relative overflow-hidden bg-[var(--deep)] text-white" aria-labelledby="pc-title">
-          <div className="relative flex min-h-[92svh] flex-col justify-end">
-            <GravityField dark ink="#dfe9d8" brass="#e0b365" zoom={3.5} offset={[0.36, 0.34]} tilt={-0.78} yaw={0.3} />
-            <div className={cn(wide, "relative w-full pt-40 pb-14 lg:pb-20")}>
-              <h2 id="pc-title" className={cn(title, "max-w-[15ch]")}>Your PC becomes the place where business memory lives.</h2>
-              <p className="mt-8 text-[19px] leading-[1.5] text-white/80 lg:text-[23px]">
-                You install the analysis layer on top!<br />
-                Build intelligence around the data you already control.
-              </p>
+        <section id="security" className="bg-surface py-20 lg:py-28" aria-labelledby="pc-title">
+          <div className={cn(page, "text-center")}>
+            <h2 id="pc-title" className="t-h2 mx-auto max-w-[16em]">Your PC becomes the place where business memory lives.</h2>
+            <p className="t-lead mt-5">
+              You install the analysis layer on top!<br />
+              Build intelligence around the data you already control.
+            </p>
+          </div>
+          <div className={cn(broad, "mt-12 lg:mt-16")}>
+            {/* a screen, with the program open on it */}
+            <div className="mx-auto max-w-[1200px] rounded-[22px] bg-[#0b0d11] p-1.5 shadow-[0_0_0_1px_#23272e,0_48px_96px_-40px_rgb(15_18_23/0.45)] sm:rounded-[30px] sm:p-3">
+              <div className="relative overflow-hidden rounded-[17px] px-2.5 py-6 sm:rounded-[20px] sm:px-10 sm:py-14 lg:px-20 lg:py-[72px]">
+                <Universe camera={{ zoom: 6.4, offset: [0.3, 0.12], tilt: -0.8 }} />
+                <AppWindow className="relative" />
+              </div>
             </div>
           </div>
-          <div className="grid gap-2 p-2 sm:p-4 sm:pt-0 lg:grid-cols-2 lg:gap-4">
-            {PLANS.map((p, i) => (
-              <article key={p.name} className={cn("flex flex-col rounded-md p-5 text-foreground sm:p-9", i === 0 ? "bg-white" : "bg-[var(--sage-200)]")}>
-                <h3 className="text-[clamp(38px,4.4vw,76px)] leading-[0.95] tracking-[-0.05em]">{p.name}</h3>
-                <div className="mt-7 max-w-[46ch] space-y-1 text-[18px] leading-[1.5]">{p.intro.map((t) => <p key={t}>{t}</p>)}</div>
-                <div className="mt-auto pt-16 lg:pt-28">
-                  <p className="pb-4 text-[16px] text-[var(--sage-600)]">What you get</p>
-                  <ul>
+          <div className={cn(page, "mt-16 grid gap-5 lg:mt-24 lg:grid-cols-2 lg:gap-6")}>
+            {PLANS.map((p) => (
+              <article key={p.name} className="row-span-4 grid grid-rows-subgrid gap-0 rounded-[24px] bg-white p-7 sm:p-10">
+                <span className="inline-flex size-12 items-center justify-center rounded-[14px] bg-blue-soft text-blue"><p.icon className="size-6" strokeWidth={1.6} aria-hidden /></span>
+                <h3 className="mt-6 text-[clamp(26px,2.4vw,34px)] leading-[1.15] font-medium tracking-[-0.022em]">{p.name}</h3>
+                <div className="mt-4 max-w-[30em] text-ink-2">{p.intro.map((t) => <p key={t}>{t}</p>)}</div>
+                <div className="pt-9">
+                  <p className="border-t border-line pt-6 text-[15px] font-medium">What you get</p>
+                  <ul className="mt-4 space-y-3.5">
                     {p.get.map((g) => (
-                      <li key={g} className="flex gap-4 border-t border-[var(--deep)]/15 py-4 text-[18px] leading-[1.45]">
-                        <Check className="mt-1 size-[18px] shrink-0 text-[var(--brass)]" aria-hidden />{g}
-                      </li>
+                      <li key={g} className="flex gap-3 text-[16px] leading-[1.5] text-ink-2"><Check className="mt-[3px] size-[18px] shrink-0 text-blue" strokeWidth={2.25} aria-hidden />{g}</li>
                     ))}
                   </ul>
                 </div>
@@ -84,38 +92,43 @@ export function Why() {
         </section>
 
         {/* 3: outcome as a service */}
-        <section className={cn(wide, "py-24 lg:py-40")} aria-labelledby="oaas-title">
-          <h2 id="oaas-title" className={title}>Outcome as a Service</h2>
-          <p className="mt-8 max-w-[52ch] text-[19px] leading-[1.5] text-muted-foreground lg:text-[23px]">You stay in control. You choose where intelligence runs. We bring the outcome to your infrastructure.</p>
-          <ol className="mt-16 lg:mt-28">
-            {STEPS.map((s, i) => (
-              <li key={s.name} className="grid items-center gap-x-10 gap-y-5 border-t border-[var(--deep)]/20 py-8 last:border-b sm:grid-cols-[minmax(0,1fr)_200px] lg:grid-cols-[72px_minmax(0,1.25fr)_minmax(0,1fr)_240px] lg:py-10">
-                <span className="text-[17px] text-muted-foreground tabular-nums max-lg:hidden">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-[clamp(32px,3.7vw,64px)] leading-[1] tracking-[-0.045em]">{s.name}</h3>
-                <p className="max-w-[40ch] text-[18px] leading-[1.5] text-muted-foreground max-lg:row-start-2">{s.text}</p>
-                <div className="size-40 text-[var(--sage-800)] sm:row-span-2 sm:size-50 lg:row-span-1 lg:size-60"><StepPicture step={i} /></div>
+        <section className={cn(page, "py-20 lg:py-32")} aria-labelledby="oaas-title">
+          <div className="mx-auto max-w-[44em] text-center">
+            <h2 id="oaas-title" className="t-h2">Outcome as a Service</h2>
+            <p className="t-lead mt-5 text-balance">You stay in control. You choose where intelligence runs. We bring the outcome to your infrastructure.</p>
+          </div>
+          <ol className="mt-12 grid gap-x-6 gap-y-14 lg:mt-16 lg:grid-cols-3">
+            {STEPS.map((s) => (
+              <li key={s.name}>
+                <s.picture />
+                <h3 className="t-h3 mt-7">{s.name}</h3>
+                <p className="mt-2.5 text-ink-2">{s.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
         {/* 4: why */}
-        <section className="bg-[var(--sage-100)]" aria-labelledby="why2-title">
-          <div className={cn(wide, "grid gap-6 py-24 lg:grid-cols-[1fr_3fr] lg:py-40")}>
-            <h2 id="why2-title" className="text-[19px] lg:pt-3">Why</h2>
-            <p className="text-[clamp(25px,3.1vw,54px)] leading-[1.14] tracking-[-0.035em]">
-              Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in inboxes, folders, attachments, PDFs, calendar entries, and old threads. Schwerkraft makes that memory usable again.
+        <section className={cn(page, "pb-20 lg:pb-32")} aria-labelledby="why2-title">
+          <div className="grid gap-5 border-t border-line pt-14 lg:grid-cols-[1fr_3fr] lg:pt-20">
+            <h2 id="why2-title" className="t-h3">Why</h2>
+            <p className="text-[clamp(23px,2.5vw,36px)] leading-[1.36] tracking-[-0.02em]">
+              Most businesses and individuals already have mountains of wisdom and information lying around. It is buried in <Sign icon={Inbox}>inboxes,</Sign> <Sign icon={Folder}>folders,</Sign> <Sign icon={Paperclip}>attachments,</Sign> <Sign icon={FileText}>PDFs,</Sign> <Sign icon={CalendarDays}>calendar entries,</Sign> and <Sign icon={MessagesSquare}>old threads.</Sign> Schwerkraft makes that memory usable again.
             </p>
           </div>
         </section>
 
         {/* 5: get early access */}
-        <section className={cn(wide, "flex flex-col gap-12 py-24 lg:flex-row lg:items-end lg:justify-between lg:py-40")} aria-labelledby="cta-title">
-          <div>
-            <h2 id="cta-title" className={title}>Get early access</h2>
-            <p className="mt-6 text-[19px] text-muted-foreground lg:text-[23px]">Tell us what you want Schwerkraft to remember.</p>
+        <section className={cn(broad, "pb-6")} aria-labelledby="cta-title">
+          <div className="relative overflow-hidden rounded-[24px] bg-night text-white">
+            <Universe camera={{ zoom: 3.6, offset: [0.5, -0.05], tilt: -0.7 }} className="opacity-90" />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-night/90 via-night/40 to-transparent" />
+            <div className="relative px-7 py-24 sm:px-14 lg:px-24 lg:py-36">
+              <h2 id="cta-title" className="t-h2">Get early access</h2>
+              <p className="t-lead mt-4 text-white/75">Tell us what you want Schwerkraft to remember.</p>
+              <ButtonLink href="/access/" look="light" className="mt-9">Get Access</ButtonLink>
+            </div>
           </div>
-          <Action href="/access/" className="h-18 gap-16 px-8 text-[20px]">Get Access</Action>
         </section>
       </main>
       <Footer line="© 2025 Schwerkraft. Database on your device. GDPR compliant." />

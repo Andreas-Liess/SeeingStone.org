@@ -1,6 +1,5 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import "@fontsource-variable/host-grotesk"
 import "./index.css"
 import { Home } from "./pages/Home"
 import { Why } from "./pages/Why"
@@ -14,7 +13,9 @@ const pages = {
   "impressum-de": () => <Legal doc="impressum-de" />, "datenschutz-de": () => <Legal doc="datenschutz-de" />,
 }
 const key = (document.body.dataset.page ?? "home") as keyof typeof pages
-const Page = pages[key] ?? Home
+// only in our own review build (vite build --mode review)
+const review = import.meta.env.MODE === "review" && document.body.dataset.page === "components" ? (await import("./pages/Components")).Components : undefined
+const Page = review ?? pages[key] ?? Home
 createRoot(document.getElementById("root")!).render(<StrictMode><Page /></StrictMode>)
 
 // the page is drawn after the browser has looked for the link's target, so go there once it exists

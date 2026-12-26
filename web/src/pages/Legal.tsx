@@ -10,7 +10,7 @@ export function Legal({ doc }: { doc: "legal-en" | "privacy-en" | "impressum-de"
       <Nav current="legal" />
       <main id="main" lang={de ? "de" : "en"}>
         <article
-          className="legal mx-auto max-w-[1680px] px-4 pt-32 pb-24 sm:px-8 lg:pt-44 lg:pb-40"
+          className="legal mx-auto max-w-[768px] px-5 pt-32 pb-24 sm:px-6 lg:pt-40 lg:pb-32"
           dangerouslySetInnerHTML={{ __html: DOCS[doc] }}
         />
       </main>
