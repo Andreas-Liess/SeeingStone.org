@@ -32,14 +32,14 @@ const outline = ([x0, y0, x1, y1, z, down, up]: (typeof PARTS)[number]["block"])
 const front = ([x0, y0, x1, y1, z]: (typeof PARTS)[number]["block"]) => ([[x0, y1, z], [x1, y1, z], [x1, y0, z]] as P3[]).map((p) => place(...p))
 const points = (list: P2[]) => list.map(([u, v]) => `${(u * WIDE).toFixed(3)},${(v * TALL).toFixed(3)}`).join(" ")
 
-/* what happens on every connection: the word, where it stands (its middle), and the line its arrow follows: which one, at
+/* what happens on every connection: the word, where it stands (its middle, or with `end` its right edge), and the line its arrow follows: which one, at
    which point, and whether against it. `of` names the two parts it connects: from close by only the words of that part stay. `when` says at which moment of the round it lights up */
-const FLOWS: { word: string; of: [number, number]; name: P2; line: [name: string, t: number, back?: boolean]; when?: Now }[] = [
+const FLOWS: { word: string; of: [number, number]; name: P2; end?: boolean; line: [name: string, t: number, back?: boolean]; when?: Now }[] = [
   { word: "writes", of: [0, 1], name: [0.36, 0.655], line: ["in0", 0.6] },
   { word: "reads", of: [1, 2], name: [0.646, 0.855], line: ["ai5", 0.6] },
   { word: "writes", of: [1, 2], name: [0.688, 0.745], line: ["back0", 0.55] },
-  { word: "writes", of: [2, 3], name: [0.742, 0.645], line: ["learn0", 0.3], when: "writes" },
-  { word: "reads", of: [2, 3], name: [0.7455, 0.677], line: ["learn0", 0.3, true], when: "reads" },
+  { word: "writes", of: [2, 3], name: [0.769, 0.645], end: true, line: ["learn0", 0.3], when: "writes" },
+  { word: "reads", of: [2, 3], name: [0.769, 0.677], end: true, line: ["learn0", 0.3, true], when: "reads" },
   { word: "reads", of: [3, 4], name: [0.403, 0.207], line: ["top0", 0.95] },
   { word: "asks", of: [4, 2], name: [0.664, 0.169], line: ["ask0", 0.8, true], when: "asks" },
   { word: "answers", of: [4, 2], name: [0.675, 0.201], line: ["ask0", 0.65], when: "answers" },
@@ -104,8 +104,8 @@ export function System({ names, className }: { names: Names; className?: string 
           </div>
           {/* what happens on every connection; on a phone the words come with the close view */}
           <div className={cn("pointer-events-none", near === null && "max-sm:hidden")}>
-            {FLOWS.map(({ word, of, name, line: [line, t, back], when }, i) => (
-              <p key={i} className={cn("absolute flex items-center gap-[0.45em] text-[clamp(12px,1.24cqw,15px)] leading-none font-medium whitespace-nowrap transition-[transform,color,opacity] duration-700 ease-out-soft [text-shadow:0_0_4px_#eef1f7,0_0_2px_#eef1f7]", near !== null && !of.includes(near) && "opacity-0", when && when === now ? "text-blue" : "text-ink-2")} style={{ ...at(...name), transform: `translate(-50%, -50%) scale(${1 / z})` }}>
+            {FLOWS.map(({ word, of, name, end, line: [line, t, back], when }, i) => (
+              <p key={i} className={cn("absolute flex items-center gap-[0.45em] text-[clamp(12px,1.24cqw,15px)] leading-none font-medium whitespace-nowrap transition-[transform,color,opacity] duration-700 ease-out-soft [text-shadow:0_0_4px_#eef1f7,0_0_2px_#eef1f7]", near !== null && !of.includes(near) && "opacity-0", when && when === now ? "text-blue" : "text-ink-2")} style={{ ...at(...name), transformOrigin: end ? "100% 50%" : undefined, transform: `translate(${end ? -100 : -50}%, -50%) scale(${1 / z})` }}>
                 <Flow word={word} angle={heading(line, t, !!back)} />
               </p>
             ))}
