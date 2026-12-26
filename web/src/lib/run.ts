@@ -62,6 +62,10 @@ export function run(root: HTMLElement, still: boolean) {
     // 4. the answer changes
     draw("up", step(7.8, 8.3), out); draw("top", step(8.3, 8.8), out); show("changed", step(8.3, 8.5) * out)
     each("card", (el) => { el.style.boxShadow = `0 0 0 ${(2 * step(8.7, 8.9) * (1 - step(9.6, 10.4))).toFixed(2)}px #1a56db` })
+    // the words beside each layer light up once the email has got that far
+    const known = (name: string, a: number, b: number) => show(name, 0.2 + 0.8 * step(a, b) * out)
+    known("known-kept", 2.3, 2.8); known("known-read", 4.4, 5.3); known("known-linked", 7.2, 7.9)
+    show("answer", step(8.45, 8.85) * out); show("waiting", 1 - step(8.2, 8.45) * out)
   }
 
   if (still) { parcels(0); climb(0.6); scene(8.85, mix(...LINK, DRAWN), DRAWN, 1); each("card", (el) => { el.style.boxShadow = "none" }); return () => {} }
