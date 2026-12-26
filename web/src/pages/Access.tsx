@@ -46,11 +46,11 @@ export function Access() {
                 <p>Sending opens your email app. Nothing you enter is stored on this website. <a className="link" href="/privacy/">Privacy policy</a></p>
               </div>
             </form>
-            <p className="mt-6 px-1 text-[14px] text-ink-3">Database on your device. We do not access it. GDPR compliant.</p>
+            <p className="mt-6 px-1 text-[14px] text-ink-3">Database on your device. We do not access it. Built for GDPR compliance.</p>
           </div>
         </div>
       </main>
-      <Footer line="© 2025 Schwerkraft. Database on your device. GDPR compliant." />
+      <Footer line="© 2026 Schwerkraft. Database on your device. Built for GDPR compliance." />
     </>
   )
 }

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react"
-import { Building2, Cloud, Globe, Laptop, Lock, SlidersHorizontal } from "lucide-react"
+import { Building2, Globe, Laptop, Lock, SlidersHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RookMark } from "./RookMark"
 
 /* Three small working parts, one for each step. Every word in them is taken from the sentence below the picture. */
 
-/* moves on by itself while it can be seen */
-function useTurn(count: number, every: number) {
+/* moves on by itself while it can be seen; where less motion is wanted it stands at `rest` */
+function useTurn(count: number, every: number, rest = 0) {
   const box = useRef<HTMLDivElement>(null)
-  const [turn, setTurn] = useState(0)
+  const [turn, setTurn] = useState(() => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? rest : 0))
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let timer = 0
@@ -21,8 +21,8 @@ function useTurn(count: number, every: number) {
 const frame = "relative flex h-[296px] items-center justify-center overflow-hidden rounded-[20px] bg-surface"
 
 export function BoundaryPicture() {
-  const { box, turn } = useTurn(3, 2400)
-  const places = [[Globe, "EU hosting"], [Cloud, "Private cloud"], [Building2, "On-premise"]] as const
+  const { box, turn } = useTurn(2, 2800)
+  const places = [[Building2, "On-premises"], [Globe, "GDPR EU provider"]] as const
   return (
     <div ref={box} aria-hidden className={frame}>
       <div className="plate-card relative w-[min(276px,90%)] p-2">
@@ -40,22 +40,16 @@ export function BoundaryPicture() {
 }
 
 export function VisitPicture() {
-  const { box, turn } = useTurn(2, 3000)
+  const { box, turn } = useTurn(2, 3000, 1)
   const here = turn === 1
   return (
-    <div ref={box} aria-hidden className={cn(frame, "flex-col gap-7")}>
+    <div ref={box} aria-hidden className={frame}>
       <div className="relative h-[124px] w-[276px]">
         {/* your side of the boundary */}
         <span className="absolute inset-y-0 right-0 w-[156px] rounded-[20px] border-[1.5px] border-dashed border-[#9aa5b3] bg-white/70" />
-        <span className="absolute top-1/2 left-[56px] h-[1.5px] w-[140px] -translate-y-1/2 bg-[#c3cad3] transition-[left,width] duration-700 ease-out-soft" style={here ? { left: 186, width: 24 } : undefined}>
-          <i className={cn("absolute top-1/2 size-[7px] -translate-1/2 rounded-full bg-blue", here ? "opacity-0" : "animate-[travel_1.7s_linear_infinite]")} />
-        </span>
+        <span className={cn("absolute top-1/2 left-[190px] h-[1.5px] w-[14px] -translate-y-1/2 bg-blue transition-opacity", here ? "opacity-100 delay-500 duration-300" : "opacity-0 duration-100")} />
         <span className="absolute top-1/2 left-0 inline-flex size-14 items-center justify-center rounded-2xl bg-ink text-white shadow-[0_8px_20px_-8px_rgb(15_18_23/0.5)] transition-transform duration-700 ease-out-soft" style={{ transform: `translate(${here ? 134 : 0}px, -50%)` }}><RookMark className="h-[22px] w-auto" /></span>
         <span className="plate-card absolute top-1/2 right-[16px] inline-flex size-14 -translate-y-1/2 items-center justify-center"><Laptop className="size-6" strokeWidth={1.6} /></span>
-      </div>
-      <div className="segments w-[230px]">
-        <span className="plate" style={{ width: "calc((100% - 8px) / 2)", transform: `translateX(${turn * 100}%)` }} />
-        {["Remotely", "On-site"].map((t, i) => <span key={t} className={cn("segment h-9 cursor-default text-[14px]", i === turn && "text-ink")}>{t}</span>)}
       </div>
     </div>
   )

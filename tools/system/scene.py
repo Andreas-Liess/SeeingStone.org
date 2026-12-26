@@ -41,12 +41,11 @@ def cables(p, side, gap, n, m, r=.0125, rest=None):
 def level(p): d = np.gradient(np.asarray(p), axis=0); s_ = np.stack([-d[:, 1], d[:, 0], 0 * d[:, 0]], 1); return s_ / np.linalg.norm(s_, axis=1, keepdims=True)
 Z = -.75; C = 4.4
 
-# ---- everything that stands on the customer's own hardware: one thin plate under database and chip -------------------
-def poly(name, pts, z, t, m, bev=.01): return prism(name, [(x, -y) for x, y in pts][::-1], t, frame('T', 0, 0, z - t), m, bev, 2)
-X0, Y0, X1, Y1, X2, Y2 = 1.9, -.1, 13.1, 4.5, 6.9, 6.9
-own = [(X0, Y0), (X1, Y0), (X1, Y1), (X2, Y1), (X2, Y2), (X0, Y2)]
-poly('own', own, Z - .5, .07, mat('own', '#dfe6f1', .16, .8)); i_ = .12
-tl.top([(X0 + i_, Y0 + i_), (X1 - i_, Y0 + i_), (X1 - i_, Y1 - i_), (X2 - i_, Y1 - i_), (X2 - i_, Y2 - i_), (X0 + i_, Y2 - i_), (X0 + i_, Y0 + i_)], Z - .497, .034)
+# ---- two thin plates: the database always stands with the customer, the chip there too or at a provider in the EU --------
+def plate(name, x0, y0, x1, y1, i_=.12):
+    prism(name, [(x0, -y1), (x1, -y1), (x1, -y0), (x0, -y0)], .07, frame('T', 0, 0, Z - .57), own, .01, 2)
+    tl.top([(x0 + i_, y0 + i_), (x1 - i_, y0 + i_), (x1 - i_, y1 - i_), (x0 + i_, y1 - i_), (x0 + i_, y0 + i_)], Z - .497, .034)
+own = mat('own', '#dfe6f1', .16, .8); plate('own', 1.9, 1.9, 6.9, 6.9); plate('own', 8.5, -.1, 13.1, 4.5)
 
 # ---- the database: the cylinder everybody knows, in three calm parts -----------------------------------------------------
 DB = 2.12; island('base', C - DB, C - DB, C + DB, C + DB, Z, .4); grid(gr, C - DB + .12, C - DB + .12, C + DB - .12, C + DB - .12, Z + .002, .2, .007)
@@ -168,8 +167,11 @@ for side in (0, 1):                                                  # fine trac
         tube('trace', [B(AX + u, AY + v_, Z + .006) for u, v_ in q], .008, steelc); disc('via', AX + q[-1][0], AY + q[-1][1], Z, .026, .014, ink, 0, 24)
 # job one, always running: from the database through the chip into the graph
 for i in range(6):
-    a = math.radians(30 - 13 * i); c_, s_ = math.cos(a), math.sin(a); e = (C + RD * c_, C + RD * s_); y1 = AY + .82 - .2 * i; h = Z + .03
+    a = math.radians(34 - 11 * i); c_, s_ = math.cos(a), math.sin(a); e = (C + RD * c_, C + RD * s_); y1 = AY + .92 - .165 * i; h = Z + .03
     p = bezier((e[0], e[1], h), (e[0] + 1.3 * c_, e[1] + 1.3 * s_ * .4, h), (AX - AR - 1., y1, h), (AX - CH - .1, y1, h)); PATHS[f'ai{i}'] = p; cables(p, level(p), np.linspace(.07, .045, len(p)), 3, col[i], .011)
+
+for i, r in enumerate((.05, -.05)):                                  # and back: what the AI has found is written into the database
+    a = math.radians(-36); c_, s_ = math.cos(a), math.sin(a); e = (C + RD * c_, C + RD * s_); y1 = AY - .27; h = Z + .03; p = bezier((AX - CH - .1, y1, h), (AX - AR - 1., y1, h), (e[0] + 1.3 * c_, e[1] + 1.3 * s_ * .4, h), (e[0], e[1], h)); p = p - level(p) * r; PATHS[f'back{i}'] = p; tube('back', [B(*q) for q in p], .019, blue)
 
 # ---- the knowledge graph: people, firms, agreements, and how they are connected over time -----------------------------
 GZ, GH = 5.35, 3.7

@@ -14,7 +14,7 @@ export function Legal({ doc }: { doc: "legal-en" | "privacy-en" | "impressum-de"
           dangerouslySetInnerHTML={{ __html: DOCS[doc] }}
         />
       </main>
-      <Footer line={de ? "© 2025 Schwerkraft." : "© 2025 Schwerkraft. Database on your device. GDPR compliant."} />
+      <Footer line={de ? "© 2026 Schwerkraft." : "© 2026 Schwerkraft. Database on your device. Built for GDPR compliance."} />
     </>
   )
 }

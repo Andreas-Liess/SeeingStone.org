@@ -1,4 +1,5 @@
-/* Everything that moves in the system picture. The picture itself is never drawn again: papers and light run along
+/* Everything that moves in the system picture. It always plays, also where a phone asks for less motion: the movement is the
+   content here, and the page has a button that stops it. The picture itself is never drawn again: papers and light run along
    its lines, and two more pictures of the same scene (one after learning, one with an answer) are uncovered bit by bit. */
 import data from "@/assets/system/lines.json"
 
@@ -29,7 +30,12 @@ const at = ({ p, seen }: Line, t: number) => {
   return { c: p[i].map((q, n) => mix(q, p[i + 1][n])), d: p[i + 1].map((q, n) => q - p[i][n]), o: mix(seen[i], seen[i + 1]) }
 }
 const row = (name: string, n: number) => Array.from({ length: n }, (_, i) => line(`${name}${i}`))
-const IN = row("in", 6), AI = row("ai", 6), LEARN = row("learn", 4), ASK = row("ask", 2), TOP = Object.keys(lines).filter((k) => k.startsWith("top")).map(line), ENTER = line("enter"), ANSWER = line("answer"), SOURCE = line("source")
+const IN = row("in", 6), AI = row("ai", 6), BACK = row("back", 2), LEARN = row("learn", 4), ASK = row("ask", 2), TOP = Object.keys(lines).filter((k) => k.startsWith("top")).map(line), ENTER = line("enter"), ANSWER = line("answer"), SOURCE = line("source")
+/* the direction a line has in the picture at one of its points, in degrees, for the arrows */
+export const heading = (name: string, t: number, back: boolean) => {
+  const { p } = lines[name], i = Math.min(p.length - 2, Math.floor(t * (p.length - 1))), [a, b] = place(...(p[i] as [number, number, number])), [c, d] = place(...(p[i + 1] as [number, number, number]))
+  return (Math.atan2((d - b) * box.h, (c - a) * box.w) * 180) / Math.PI + (back ? 180 : 0)
+}
 /* as it came: papers arrive when they arrive */
 const ARRIVE = [[0.02, 0.31, 0.44, 0.78], [0.17, 0.66], [0.08, 0.52, 0.87], [0.36, 0.71], [0.24, 0.93], [0.12, 0.48, 0.6]]
 /* the small points on the outer cables: source, which cable, where it starts, how fast */
@@ -39,9 +45,12 @@ const BEADS = [0, 1, 2, 3, 4, 5].flatMap((i) => [-2, -1, 1, 2].flatMap((k, j) =>
 const ROUND = 21, END = 19.8
 const NEW = [{ node: 20, at: 1.6, ties: [0, 1] }, { node: 21, at: 4, ties: [2, 3, 4] }, { node: 22, at: 6.6, ties: [5, 6] }], OLD = [3.1, 5.7, 8.2]
 const Q = 9.6 // the question leaves the person
-const T = { chip: Q + 1.1, into: Q + 1.3, enter: Q + 2, route: Q + 2.35, up: Q + 4.6, screen: Q + 5.5, source: Q + 6.1, proof: Q + 6.7 }
+const T = { chip: Q + 1.1, into: Q + 1.3, enter: Q + 2, route: Q + 2.35, back: Q + 4.4, up: Q + 5.1, screen: Q + 6, source: Q + 6.6, proof: Q + 7.2 }
+/* what is going on, so that the words next to the lines can light up at the right moment */
+export type Now = "writes" | "asks" | "reads" | "answers" | ""
+const now = (t: number): Now => (t < Q - 0.4 ? "writes" : t < Q ? "" : t < T.into ? "asks" : t < T.up ? "reads" : t < T.source ? "answers" : "")
 
-export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: string }, still: boolean) {
+export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: string }, tell: (now: Now) => void) {
   const g = canvas.getContext("2d")!
   let m: CanvasRenderingContext2D // where the shapes are painted
   let W = 0, D = 0, scale = 1, near = 1
@@ -61,7 +70,8 @@ export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: strin
   const fitted = async (sheet: Sheet) => {
     const { image, crop: [x0, y0, x1, y1] } = sheet, w = Math.round((x1 - x0) * W), h = Math.round((y1 - y0) * D), asked = W
     if (!image.naturalWidth || !w || !h || sheet.whole?.width === w) return
-    const whole = await createImageBitmap(image, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" })
+    const whole = await createImageBitmap(image, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" }).catch(() => null) // a busy phone may refuse; the next change of size asks again
+    if (!whole) return
     if (asked !== W || stopped) return whole.close()
     sheet.whole?.close(); sheet.whole = whole; if (!frame) draw(clock)
   }
@@ -146,6 +156,7 @@ export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: strin
     BEADS.forEach(([i, k, s, v]) => { const u = (s + clock * v) % 1; bead(IN[i], u, k * (0.105 - 0.035 * u), INK) })
     IN.forEach((l, i) => ARRIVE[i].forEach((s) => paper(l, (s + clock * 0.085) % 1, 0.15, 0.12, COLOURS[i])))
     AI.forEach((l, i) => { [0.25, 0.75].forEach((s) => bead(l, (s + i * 0.137 + clock * 0.13) % 1, 0, INK)); [0, 0.5].forEach((s) => paper(l, (s + i * 0.137 + clock * 0.13) % 1, 0.08, 0.1, COLOURS[i])) })
+    BACK.forEach((l, i) => [0, 0.5].forEach((s) => paper(l, (s + i * 0.25 + clock * 0.13) % 1, 0.07, 0.09, "#1a56db")))
     LEARN.forEach((l, i) => light(l, (clock * 0.5 + i * 0.41) % 1.65, 0.3))
     TOP.forEach((l, i) => light(l, (clock * 0.32 + i * 0.53) % 2.6, 0.3, 0.03, "63 120 238"))
 
@@ -161,22 +172,25 @@ export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: strin
       trace(SOURCE, 0, since(t, T.source, 0.6), 0.1, fade); block(proof, 1.05, 1.15, since(t, T.proof, 0.5) * fade)
     })
     NEW.forEach((n) => ripple(n.node, (t - n.at - 0.2) / 1.1)); route.forEach((n, i) => ripple(n, (t - T.route - i * 0.55) / 0.9))
-    if (t > Q) { light(ASK[0], (t - Q) / 1.1, 0.3, 0.06, "160 200 255", true); light(LEARN[0], (t - T.into) / 0.75, 0.4, 0.07, "205 226 255"); light(ANSWER, (t - T.up) / 0.8, 0.4, 0.06); light(ASK[1], (t - T.up) / 1, 0.3, 0.06) }
+    if (t > Q) { light(ASK[0], (t - Q) / 1.1, 0.3, 0.06, "160 200 255", true); light(LEARN[0], (t - T.into) / 0.75, 0.4, 0.07, "205 226 255"); light(LEARN[0], (t - T.back) / 0.7, 0.4, 0.07, "205 226 255", true); light(ANSWER, (t - T.up) / 0.8, 0.4, 0.06); light(ASK[1], (t - T.up) / 1, 0.3, 0.06) }
     pulse(0.35 + 0.35 * Math.sin(clock * 2.1) + 1.3 * since(t, T.chip - 0.1, 0.2) * (1 - since(t, T.chip + 0.3, 1.2)) + 1.1 * since(t, T.up - 0.2, 0.2) * (1 - since(t, T.up + 0.2, 1.2)))
     today(0.72 + 0.26 * (t / ROUND))
+    const word = now(t); if (word !== told) tell((told = word))
   }
 
-  let frame = 0, last = 0, clock = still ? END - 0.2 : 4.6, seen = false, stopped = false
+  let frame = 0, last = 0, clock = 4.6, seen = false, playing = true, stopped = false, told: Now = ""
   const learn = picture(art.learn, crops.learn), ask = picture(art.ask, crops.ask)
-  const tick = (now: number) => { clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); frame = seen ? requestAnimationFrame(tick) : 0 }
+  const tick = (now: number) => { clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); frame = seen && playing ? requestAnimationFrame(tick) : 0 }
+  const run = () => { cancelAnimationFrame(frame); frame = 0; if (seen && playing) { last = performance.now(); frame = requestAnimationFrame(tick) } }
   const fit = new ResizeObserver(() => { size(); draw(clock) }); fit.observe(canvas)
-  const watch = new IntersectionObserver(([e]) => { if (still || e.isIntersecting === seen) return; seen = e.isIntersecting; cancelAnimationFrame(frame); frame = 0; if (seen) { last = performance.now(); frame = requestAnimationFrame(tick) } })
+  const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting !== seen) { seen = e.isIntersecting; run() } })
   watch.observe(canvas)
   // for checking single moments
   ;(canvas as HTMLCanvasElement & { at?: (t: number) => void }).at = (t) => { cancelAnimationFrame(frame); frame = 0; seen = false; watch.disconnect(); size(); draw((clock = t)) }
   return {
     /* sharper lines while someone looks at one part from close by */
     closer: (z: number) => { near = z; size(); draw(clock) },
+    play: (on: boolean) => { playing = on; run() },
     stop: () => { stopped = true; watch.disconnect(); fit.disconnect(); cancelAnimationFrame(frame); seen = false },
   }
 }

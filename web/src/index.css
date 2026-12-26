@@ -14,6 +14,7 @@
   --color-surface: #f5f6f8;
   --color-blue: #1a56db;
   --color-blue-soft: #edf3fe;
+  --color-night: #04060a;
   --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -55,11 +56,11 @@
   .btn:hover .go, .btn[data-show="hover"] .go { transform: translateX(3px); }
 
   /* Choice between a few things: the white plate slides to the chosen one */
-  .segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; background: #eceef1; isolation: isolate; }
+  .segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 999px; background: #eceef1; isolation: isolate; }
   .segments > .plate { position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(15 18 23 / 0.12), 0 2px 6px rgb(15 18 23 / 0.06); transition: transform 320ms var(--ease-out-soft); }
   .segment { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -0.003em; color: var(--color-ink-2); white-space: nowrap; cursor: pointer; transition: color 180ms; }
   .segment:hover { color: var(--color-ink); }
-  .segment[aria-selected="true"], .segment:has(:checked) { color: var(--color-ink); }
+  .segment[aria-pressed="true"], .segment:has(:checked) { color: var(--color-ink); }
   .segment:has(:focus-visible) { outline: 2px solid var(--color-blue); outline-offset: 2px; }
 
   /* Fields */
@@ -75,7 +76,6 @@
   .link:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
-@keyframes travel { from { left: 0%; opacity: 0; } 15%, 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
 @keyframes breathe { 0% { opacity: 0.5; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .rise { animation: rise 420ms var(--ease-out-soft) both; }

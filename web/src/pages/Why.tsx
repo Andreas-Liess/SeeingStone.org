@@ -1,13 +1,21 @@
+import { useState } from "react"
 import { CalendarDays, Check, FileText, Folder, Inbox, Laptop, MessagesSquare, Paperclip, Users, type LucideIcon } from "lucide-react"
-import { AppWindow } from "@/components/site/AppWindow"
+import { Galaxy } from "@/components/site/Galaxy"
 import { broad, Footer, Nav, page } from "@/components/site/Layout"
 import { BoundaryPicture, LivePicture, VisitPicture } from "@/components/site/StepPictures"
 import { Stage } from "@/components/site/Stage"
-import { ButtonLink } from "@/components/site/ui"
+import { ButtonLink, Segments } from "@/components/site/ui"
 import world from "@/assets/system/world.webp"
 import { cn } from "@/lib/utils"
 
-/* Wording is verbatim from the original site (main: pages/enterprise/index.html). */
+/* Wording: the original site (pages/enterprise/index.html) with the changes Andreas decided on 26 December 2026. */
+
+/* where the AI runs. The database always stays with the client; on-premises comes first and is chosen at the start */
+const RUNS = [{ id: "own", label: "On-premises" }, { id: "eu", label: "GDPR EU provider" }]
+const RELIES: Record<string, string> = {
+  own: "Intelligence relies on your Self Hosted LLM with zero central databases.",
+  eu: "Intelligence relies on a European, GDPR-compliant LLM with zero central databases.",
+}
 
 const PLANS = [
   {
@@ -16,7 +24,6 @@ const PLANS = [
     get: [
       "A private database on your device.",
       "Your memory stays with you. Never touches our server.",
-      "Intelligence relies on a European, GDPR-compliant LLM with zero central databases.",
     ],
   },
   {
@@ -26,14 +33,13 @@ const PLANS = [
       "One controlled memory layer for the team.",
       "When employees leave, their relationships and agreements stay with the company.",
       "Your company keeps the database.",
-      "Intelligence relies on your Self Hosted OR European, GDPR-compliant LLM with zero central databases.",
     ],
   },
 ]
 
 const STEPS = [
-  { name: "Choose the Boundary", picture: BoundaryPicture, text: "Your data stays local — always. You choose where Schwerkraft’s AI runs: GDPR-compliant EU hosting, your private cloud, or fully on-premise." },
-  { name: "We Come to You", picture: VisitPicture, text: "Our engineers set it up where your privacy requires it — remotely or on-site." },
+  { name: "Choose the Boundary", picture: BoundaryPicture, text: <>Your database stays with you. With or without us. You choose where Schwerkraft’s AI runs: <span className="whitespace-nowrap">on-premises</span> or with a GDPR-compliant EU provider.</> },
+  { name: "We Come to You", picture: VisitPicture, text: "We set it up where your privacy requires it." },
   { name: "The Outcome Is Now Live", picture: LivePicture, text: "Your private intelligence layer is active — accessible only to you, under your rules." },
 ]
 
@@ -41,6 +47,26 @@ const STEPS = [
 const Sign = ({ icon: Icon, children }: { icon: LucideIcon; children: string }) => (
   <span className="whitespace-nowrap"><Icon className="mr-[0.22em] inline size-[0.86em] -translate-y-[0.06em] text-blue" strokeWidth={1.9} aria-hidden />{children}</span>
 )
+
+function Plan({ name, icon: Icon, intro, get }: (typeof PLANS)[number]) {
+  const [run, setRun] = useState("own")
+  return (
+    <article className="row-span-4 grid grid-rows-subgrid gap-0 rounded-[24px] bg-white p-7 sm:p-10">
+      <span className="inline-flex size-12 items-center justify-center rounded-[14px] bg-blue-soft text-blue"><Icon className="size-6" strokeWidth={1.6} aria-hidden /></span>
+      <h3 className="mt-6 text-[clamp(26px,2.4vw,34px)] leading-[1.15] font-medium tracking-[-0.022em]">{name}</h3>
+      <div className="mt-4 max-w-[30em] text-ink-2">{intro.map((t) => <p key={t}>{t}</p>)}</div>
+      <div className="flex flex-col pt-9">
+        <p className="border-t border-line pt-6 text-[15px] font-medium">What you get</p>
+        <ul className="mt-4 mb-7 space-y-3.5" aria-live="polite">
+          {[...get, RELIES[run]].map((g) => (
+            <li key={g} className="flex gap-3 text-[16px] leading-[1.5] text-ink-2"><Check className="mt-[3px] size-[18px] shrink-0 text-blue" strokeWidth={2.25} aria-hidden />{g}</li>
+          ))}
+        </ul>
+        <Segments label={`${name}: where the AI runs`} options={RUNS} value={run} onChange={setRun} className="mt-auto grid w-full max-sm:[&>button]:px-1 max-sm:[&>button]:text-[14px]" />
+      </div>
+    </article>
+  )
+}
 
 export function Why() {
   return (
@@ -65,27 +91,10 @@ export function Why() {
             </p>
           </div>
           <div className={cn(broad, "mt-12 lg:mt-16")}>
-            {/* a screen, with the program open on it */}
-            <div className="mx-auto max-w-[1200px] rounded-[22px] bg-[#0b0d11] p-1.5 shadow-[0_0_0_1px_#23272e,0_48px_96px_-40px_rgb(15_18_23/0.45)] sm:rounded-[30px] sm:p-3">
-              <Stage className="rounded-[17px] px-2.5 py-6 sm:rounded-[20px] sm:px-10 sm:py-14 lg:px-20 lg:py-[72px]"><AppWindow className="relative" /></Stage>
-            </div>
+            <Galaxy className="h-[clamp(400px,72svh,680px)] max-sm:h-[420px] rounded-[20px] sm:rounded-[24px]" />
           </div>
           <div className={cn(page, "mt-16 grid gap-5 lg:mt-24 lg:grid-cols-2 lg:gap-6")}>
-            {PLANS.map((p) => (
-              <article key={p.name} className="row-span-4 grid grid-rows-subgrid gap-0 rounded-[24px] bg-white p-7 sm:p-10">
-                <span className="inline-flex size-12 items-center justify-center rounded-[14px] bg-blue-soft text-blue"><p.icon className="size-6" strokeWidth={1.6} aria-hidden /></span>
-                <h3 className="mt-6 text-[clamp(26px,2.4vw,34px)] leading-[1.15] font-medium tracking-[-0.022em]">{p.name}</h3>
-                <div className="mt-4 max-w-[30em] text-ink-2">{p.intro.map((t) => <p key={t}>{t}</p>)}</div>
-                <div className="pt-9">
-                  <p className="border-t border-line pt-6 text-[15px] font-medium">What you get</p>
-                  <ul className="mt-4 space-y-3.5">
-                    {p.get.map((g) => (
-                      <li key={g} className="flex gap-3 text-[16px] leading-[1.5] text-ink-2"><Check className="mt-[3px] size-[18px] shrink-0 text-blue" strokeWidth={2.25} aria-hidden />{g}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
+            {PLANS.map((p) => <Plan key={p.name} {...p} />)}
           </div>
         </section>
 
@@ -131,7 +140,7 @@ export function Why() {
           </Stage>
         </section>
       </main>
-      <Footer line="© 2025 Schwerkraft. Database on your device. GDPR compliant." />
+      <Footer line="© 2026 Schwerkraft. Database on your device. Built for GDPR compliance." />
     </>
   )
 }

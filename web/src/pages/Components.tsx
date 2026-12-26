@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { page } from "@/components/site/Layout"
 import { BoundaryPicture, LivePicture, VisitPicture } from "@/components/site/StepPictures"
-import { Avatar, Button, FileTile, Segments, Sources } from "@/components/site/ui"
-import { scenarios } from "@/data/scenarios"
+import { Button, Segments } from "@/components/site/ui"
 import { cn } from "@/lib/utils"
 
 /* For review only: every small part on its own, in every state. Built only with "vite build --mode review". */
@@ -24,8 +23,7 @@ function Part({ name, children }: { name: string; children: React.ReactNode }) {
 const tag = "text-[13px] text-ink-3"
 
 export function Components() {
-  const [choice, setChoice] = useState("b")
-  const mediation = scenarios.find((s) => s.id === "commercial-mediation")!
+  const [choice, setChoice] = useState("a")
   return (
     <main className={cn(page, "py-16")}>
       <h1 className="t-h1 mb-12">Components</h1>
@@ -45,16 +43,10 @@ export function Components() {
           {STATES.map((s) => <span key={`c${s}`}><Button data-show={s} size="md">Get Access</Button></span>)}
         </div>
       </Part>
-      <Part name="Choice"><Segments label="Choice" value={choice} onChange={setChoice} options={[{ id: "a", label: "Law firm" }, { id: "b", label: "M&A advisor" }, { id: "c", label: "Mediator" }]} /></Part>
+      <Part name="Choice"><Segments label="Choice" value={choice} onChange={setChoice} options={[{ id: "a", label: "On-premises" }, { id: "b", label: "GDPR EU provider" }]} /></Part>
       <Part name="Fields">
         <div className="grid gap-6 sm:grid-cols-3">
           {([["Rest", undefined], ["Pointer over it", "hover"], ["Typing", "focus"]] as const).map(([t, s]) => <label key={t}><span className="field-label">Email Address</span><input className="field" data-show={s} /><span className={cn(tag, "mt-2 block")}>{t}</span></label>)}
-        </div>
-      </Part>
-      <Part name="Sources">
-        <div className="grid items-start gap-8 lg:grid-cols-2">
-          <Sources sources={mediation.evidence.slice(0, 4)} />
-          <div className="flex flex-wrap items-center gap-3">{(["email", "pdf", "calendar", "call", "note"] as const).map((t) => <FileTile key={t} type={t} />)}{mediation.people.slice(1, 5).map((p) => <Avatar key={p.id} name={p.name} />)}</div>
         </div>
       </Part>
       <Part name="Step pictures"><div className="grid gap-6 lg:grid-cols-3"><BoundaryPicture /><VisitPicture /><LivePicture /></div></Part>
