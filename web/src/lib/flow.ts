@@ -1,118 +1,182 @@
-/* Everything that moves in the system picture: papers and small points riding along the cables, light running up the lines, and the
-   knowledge graph that keeps growing by itself. The picture below never has to be drawn again. */
+/* Everything that moves in the system picture. The picture itself is never drawn again: papers and light run along
+   its lines, and two more pictures of the same scene (one after learning, one with an answer) are uncovered bit by bit. */
 import data from "@/assets/system/lines.json"
 
 type P3 = number[]
-const { box, lines, nodes } = data as { box: { cx: number; cy: number; w: number; h: number }; lines: Record<string, { p: P3[]; v: number[] }>; nodes: number[][]; src: number[]; y1: number; z: number }
+type Data = {
+  box: { cx: number; cy: number; w: number; h: number }; lines: Record<string, { p: P3[]; v: number[] }>; nodes: number[][]; come: number[][]; go: number[][]; route: number[]
+  src: number[]; front: number[]; proof: number[]; time: number[]; chip: number[]; screen: number[]; crops: Record<"learn" | "ask", number[]>
+}
+const { box, lines, nodes, come, go, route, proof, time, chip, screen, crops, src, front } = data as unknown as Data
 const H = Math.SQRT1_2, TALL = Math.cos(Math.PI / 6)
 /* from space (x down right, y down left, z up) to the picture, both sides from 0 to 1 */
 export const place = (x: number, y: number, z: number): [number, number] => [((x - y) * H - box.cx) / box.w + 0.5, (((x + y) * H) / 2 - z * TALL - box.cy) / box.h + 0.5]
-export const BOX = [box.w, box.h], RATIO = box.w / box.h, INPUTS = data.src, FRONT: [number, number] = [data.y1, data.z]
+export const BOX = [box.w, box.h], RATIO = box.w / box.h, INPUTS = src, FRONT = front as [number, number]
 
-const COLOURS = ["#6a5fb0", "#a34d6d", "#b4513c", "#b58526", "#37775a", "#2f7f90"], BLUE = "#1a56db"
-const INK = "#1d232d", GAP = 0.105 // between two cables of one bundle
-const MID = 3.2, HALF = 2.35, FLOOR = 4.85 // the graph's plate
+const COLOURS = ["#6a5fb0", "#a34d6d", "#b4513c", "#b58526", "#37775a", "#2f7f90"], INK = "#1d232d" // the same as in tools/system/scene.py
 const clamp = (v: number) => Math.max(0, Math.min(1, v)), soft = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t) }
+/* how far something is that starts at a and takes d seconds */
+const since = (t: number, a: number, d: number) => soft((t - a) / d)
 
 type Line = { p: P3[]; seen: number[] }
 const line = (name: string): Line => {
-  const { p, v: all } = lines[name], n = all.length
-  // a paper only shows once it is clear of the object it comes from
-  const first = name.startsWith("in") ? all.lastIndexOf(0) + 3 : 0, v = all.map((q, i) => (i < first ? 0 : q))
+  const { p, v } = lines[name], n = v.length
   // soft edges where a paper slides behind something
-  return { p, seen: v.map((_, i) => { let s = 0, k = 0; for (let j = -2; j <= 2; j++) if (i + j >= 0 && i + j < n) { s += v[i + j]; k++ } return v[i] ? s / k : 0 }) }
+  return { p, seen: v.map((q, i) => { let s = 0, k = 0; for (let j = -1; j <= 1; j++) if (i + j >= 0 && i + j < n) { s += v[i + j]; k++ } return q ? s / k : 0 }) }
 }
 const at = ({ p, seen }: Line, t: number) => {
   const f = clamp(t) * (p.length - 1), i = Math.min(p.length - 2, Math.floor(f)), k = f - i, mix = (a: number, b: number) => a + (b - a) * k
   return { c: p[i].map((q, n) => mix(q, p[i + 1][n])), d: p[i + 1].map((q, n) => q - p[i][n]), o: mix(seen[i], seen[i + 1]) }
 }
-const IN = COLOURS.map((_, i) => line(`in${i}`)), AI = COLOURS.map((_, i) => line(`ai${i}`)), OUT = [0, 1, 2, 3].map((i) => line(`out${i}`)), UP = [0, 1, 2, 3].map((i) => line(`up${i}`)), TOP = [0, 1, 2].map((i) => line(`top${i}`))
+const row = (name: string, n: number) => Array.from({ length: n }, (_, i) => line(`${name}${i}`))
+const IN = row("in", 6), AI = row("ai", 6), LEARN = row("learn", 4), ASK = row("ask", 2), TOP = Object.keys(lines).filter((k) => k.startsWith("top")).map(line), ENTER = line("enter"), ANSWER = line("answer"), SOURCE = line("source")
 /* as it came: papers arrive when they arrive */
 const ARRIVE = [[0.02, 0.31, 0.44, 0.78], [0.17, 0.66], [0.08, 0.52, 0.87], [0.36, 0.71], [0.24, 0.93], [0.12, 0.48, 0.6]]
 /* the small points on the outer cables: source, which cable, where it starts, how fast */
-const BEADS = [0, 1, 2, 3, 4, 5].flatMap((i) => [-2, -1, 1, 2].flatMap((k, j) => [0, 0.5].map((s) => [i, k, (s + i * 0.29 + j * 0.23 + ((i * 7 + j * 3) % 5) * 0.06) % 1, 0.075 + ((i * 3 + j * 5) % 4) * 0.014])))
-/* what the graph learns while you watch: a new point and its links, one after the other */
-const NEW: { at: P3; r: number; to: number[] }[] = [{ at: [4.0, 4.35, FLOOR + 0.95], r: 0.13, to: [7, 9, 6] }, { at: [1.35, 3.05, FLOOR + 0.8], r: 0.11, to: [5, 0] }, { at: [5.15, 4.35, FLOOR + 0.75], r: 0.11, to: [8, 12] }]
-const ROUND = 18
+const BEADS = [0, 1, 2, 3, 4, 5].flatMap((i) => [-2, -1, 1, 2].flatMap((k, j) => [0, 0.5].map((s) => [i, k, (s + i * 0.29 + j * 0.23 + ((i * 7 + j * 3) % 5) * 0.06) % 1, 0.06 + ((i * 3 + j * 5) % 4) * 0.011])))
 
-export function flow(canvas: HTMLCanvasElement, glow: HTMLElement, still: boolean) {
+/* One round. First the AI learns: something new arrives, and an old relationship fades. Then the person asks. */
+const ROUND = 21, END = 19.8
+const NEW = [{ node: 20, at: 1.6, ties: [0, 1] }, { node: 21, at: 4, ties: [2, 3, 4] }, { node: 22, at: 6.6, ties: [5, 6] }], OLD = [3.1, 5.7, 8.2]
+const Q = 9.6 // the question leaves the person
+const T = { chip: Q + 1.1, into: Q + 1.3, enter: Q + 2, route: Q + 2.35, up: Q + 4.6, screen: Q + 5.5, source: Q + 6.1, proof: Q + 6.7 }
+
+export function flow(canvas: HTMLCanvasElement, art: { learn: string; ask: string }, still: boolean) {
   const g = canvas.getContext("2d")!
-  let W = 0, D = 0, scale = 1
-  const size = () => { const r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = canvas.width = Math.round(r.width * dpr); D = canvas.height = Math.round(r.height * dpr); scale = W / box.w }
-  const to = (x: number, y: number, z: number): [number, number] => { const [u, v] = place(x, y, z); return [u * W, v * D] }
-  const quad = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath() }
+  let m: CanvasRenderingContext2D // where the shapes are painted
+  let W = 0, D = 0, scale = 1, near = 1
+  const size = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1) * near, k = Math.min(1, (canvas.clientWidth < 640 ? 1400 : 2400) / (canvas.clientWidth * dpr))
+    W = canvas.width = Math.round(canvas.clientWidth * dpr * k); D = canvas.height = Math.round(canvas.clientHeight * dpr * k); scale = W / box.w
+    sheets.forEach(fitted)
+  }
+  const to = (p: P3): [number, number] => { const [u, v] = place(p[0], p[1], p[2]); return [u * W, v * D] }
+  /* a second picture of the scene, brought to the size it is shown in beforehand, and the sheet its visible parts are painted on */
+  type Sheet = { image: HTMLImageElement; crop: number[]; whole?: ImageBitmap; part: CanvasRenderingContext2D }
+  const sheets: Sheet[] = []
+  const picture = (url: string, crop: number[]) => {
+    const image = new Image(), sheet: Sheet = { image, crop, part: document.createElement("canvas").getContext("2d")! }
+    image.src = url; image.decode().then(() => fitted(sheet), () => {}); sheets.push(sheet); return sheet
+  }
+  const fitted = async (sheet: Sheet) => {
+    const { image, crop: [x0, y0, x1, y1] } = sheet, w = Math.round((x1 - x0) * W), h = Math.round((y1 - y0) * D), asked = W
+    if (!image.naturalWidth || !w || !h || sheet.whole?.width === w) return
+    const whole = await createImageBitmap(image, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" })
+    if (asked !== W || stopped) return whole.close()
+    sheet.whole?.close(); sheet.whole = whole; if (!frame) draw(clock)
+  }
+
+  /* uncovers parts of a second picture: `shapes` paints white where it may be seen */
+  const uncover = ({ whole, part, crop: [x0, y0, x1, y1] }: Sheet, shapes: () => void) => {
+    if (!whole) return
+    const x = x0 * W, y = y0 * D, w = Math.ceil((x1 - x0) * W), h = Math.ceil((y1 - y0) * D)
+    if (part.canvas.width !== w || part.canvas.height !== h) { part.canvas.width = w; part.canvas.height = h }
+    m = part; m.setTransform(1, 0, 0, 1, 0, 0); m.globalAlpha = 1; m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, w, h)
+    m.setTransform(1, 0, 0, 1, -x, -y); m.fillStyle = m.strokeStyle = "#fff"; m.lineCap = m.lineJoin = "round"; shapes()
+    m.setTransform(1, 0, 0, 1, 0, 0); m.globalAlpha = 1; m.globalCompositeOperation = "source-in"; m.drawImage(whole, 0, 0, (x1 - x0) * W, (y1 - y0) * D)
+    g.globalAlpha = 1; g.drawImage(part.canvas, x, y)
+  }
+  const trace = (l: Line, from: number, till: number, wide: number, alpha: number) => {
+    if (alpha <= 0 || till - from <= 0.001) return
+    const n = 48; m.globalAlpha = alpha; m.lineWidth = wide * scale; m.beginPath()
+    for (let i = 0; i <= n; i++) { const [x, y] = to(at(l, from + ((till - from) * i) / n).c); if (i) m.lineTo(x, y); else m.moveTo(x, y) }
+    m.stroke()
+  }
+  const tie = ([a, b]: number[], k: number, alpha: number) => {
+    if (k <= 0 || alpha <= 0) return
+    const p = nodes[a], q = nodes[b], end = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2]]
+    m.globalAlpha = alpha; m.lineWidth = 0.17 * scale; m.beginPath(); m.moveTo(...to(p)); m.lineTo(...to(end)); m.stroke()
+  }
+  const thing = (i: number, alpha: number) => {
+    if (alpha <= 0) return
+    const n = nodes[i], [x, y] = to(n), r = (n[3] + 0.06) * scale; m.globalAlpha = alpha
+    m.beginPath(); m.ellipse(x, y, r * 1.35, r * 0.72, 0, 0, 7); m.fill(); m.lineWidth = 0.62 * scale; m.beginPath(); m.moveTo(x, y - 0.1 * scale); m.lineTo(x, y - 0.72 * scale); m.stroke()
+  }
+  const block = (c: P3, w: number, h: number, alpha: number) => { if (alpha <= 0) return; const [x, y] = to(c); m.globalAlpha = alpha; m.fillRect(x - (w * scale) / 2, y - (h * scale) / 2, w * scale, h * scale) }
 
   /* a small paper lying on a bundle of cables */
-  const paper = (l: Line, t: number, across: P3, wide: number, long: number, top: string, mark: string) => {
+  const paper = (l: Line, t: number, wide: number, long: number, mark: string) => {
     const { c, d, o } = at(l, t), a = o * clamp(t * 14) * clamp((1 - t) * 14)
     if (a < 0.02) return
-    const n = Math.hypot(d[0], d[1], d[2]) || 1, e = d.map((q) => (q / n) * long)
-    const corner = (s: number, f: number, up: number) => to(c[0] + across[0] * wide * s + e[0] * f, c[1] + across[1] * wide * s + e[1] * f, c[2] + e[2] * f + up)
-    const face = (up: number) => quad([corner(-1, -1, up), corner(1, -1, up), corner(1, 1, up), corner(-1, 1, up)])
-    g.globalAlpha = a * 0.28; g.fillStyle = "#0b1a3a"; face(0.035); g.fill()
-    g.globalAlpha = a; g.fillStyle = "#aeb7c5"; face(0.075); g.fill(); g.fillStyle = top; face(0.095); g.fill()
+    const n = Math.hypot(d[0], d[1]) || 1, e = [d[0] / n, d[1] / n]
+    const corner = (s: number, f: number, up: number) => to([c[0] - e[1] * wide * s + e[0] * long * f, c[1] + e[0] * wide * s + e[1] * long * f, c[2] + up])
+    const face = (up: number) => { g.beginPath(); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([s, f], i) => (i ? g.lineTo(...corner(s, f, up)) : g.moveTo(...corner(s, f, up)))); g.closePath() }
+    g.globalAlpha = a * 0.28; g.fillStyle = "#0b1a3a"; face(0.03); g.fill()
+    g.globalAlpha = a; g.fillStyle = "#aeb7c5"; face(0.07); g.fill(); g.fillStyle = "#fff"; face(0.09); g.fill()
     g.lineWidth = Math.max(0.75, scale * 0.011); g.lineJoin = "miter"; g.strokeStyle = "#5c6675"; g.stroke()
     g.lineWidth = Math.max(1, scale * 0.024); g.lineCap = "butt"; g.strokeStyle = mark
-    for (const [f, s] of [[0.42, 0.1], [0, 0.6], [-0.4, 0.6]]) { const p = corner(-0.62, f, 0.095), q = corner(s, f, 0.095); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke() }
+    for (const [f, s] of [[0.42, 0.1], [0, 0.6], [-0.4, 0.6]]) { g.beginPath(); g.moveTo(...corner(-0.62, f, 0.09)); g.lineTo(...corner(s, f, 0.09)); g.stroke() }
   }
   /* a small point running along one cable of a bundle */
-  const bead = (l: Line, t: number, across: P3, off: number, colour: string) => {
-    const { c, o } = at(l, t), a = o * clamp(t * 14) * clamp((1 - t) * 14)
+  const bead = (l: Line, t: number, off: number, colour: string) => {
+    const { c, d, o } = at(l, t), a = o * clamp(t * 14) * clamp((1 - t) * 14)
     if (a < 0.02) return
-    const [x, y] = to(c[0] + across[0] * off, c[1] + across[1] * off, c[2] + 0.03)
-    g.globalAlpha = a; g.fillStyle = colour; g.beginPath(); g.arc(x, y, Math.max(1.2, scale * 0.034), 0, 7); g.fill()
+    const n = Math.hypot(d[0], d[1]) || 1, [x, y] = to([c[0] - (d[1] / n) * off, c[1] + (d[0] / n) * off, c[2] + 0.02])
+    g.globalAlpha = a; g.fillStyle = colour; g.beginPath(); g.arc(x, y, Math.max(1.1, scale * 0.032), 0, 7); g.fill()
   }
-  /* light running up a thin line */
-  const light = (l: Line, t: number, length: number) => {
+  /* light running along a thin line, from its start or, if `back`, from its end */
+  const light = (l: Line, t: number, length: number, wide = 0.05, colour = "160 200 255", back = false) => {
     if (t <= 0 || t - length >= 1) return
-    const tail = clamp(t - length), head = clamp(t), a = at(l, tail), b = at(l, head), p = to(a.c[0], a.c[1], a.c[2]), q = to(b.c[0], b.c[1], b.c[2]), c = g.createLinearGradient(...p, ...q)
-    for (let i = 0; i <= 8; i++) {
-      const s = tail + ((head - tail) * i) / 8, m = at(l, s), across = (m.c[0] - m.c[1]) / 2, deep = (m.c[0] + m.c[1]) / 2 + ((FLOOR - m.c[2]) * TALL) / H
-      const through = m.c[2] < FLOOR - 0.1 && Math.abs(deep + across - MID) < HALF && Math.abs(deep - across - MID) < HALF // behind the glass plate it is dimmer
-      c.addColorStop(i / 8, `rgb(150 195 255 / ${(m.o * clamp(1 - (t - s) / length) * (through ? 0.3 : 1)).toFixed(3)})`)
+    g.globalAlpha = 1; g.lineWidth = scale * wide; g.lineCap = "butt"
+    const n = 14, tail = clamp(t - length), head = clamp(t)
+    for (let i = 0; i < n; i++) {
+      const a = tail + ((head - tail) * i) / n, b = tail + ((head - tail) * (i + 1)) / n, p = at(l, back ? 1 - a : a), q = at(l, back ? 1 - b : b)
+      g.strokeStyle = `rgb(${colour} / ${(Math.min(p.o, q.o) * clamp(1 - (t - b) / length)).toFixed(3)})`; g.beginPath(); g.moveTo(...to(p.c)); g.lineTo(...to(q.c)); g.stroke()
     }
-    g.globalAlpha = 1; g.strokeStyle = c; g.lineWidth = scale * 0.05; g.lineCap = "butt"; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke()
   }
-  const ripple = (n: number[], k: number) => { if (k <= 0 || k >= 1) return; g.globalAlpha = (1 - k) * 0.75; g.strokeStyle = "#5b8ff5"; g.lineWidth = scale * 0.03 * (1 - k * 0.6); g.beginPath(); g.arc(...to(n[0], n[1], n[2]), scale * n[3] * (1 + k * 1.7), 0, 7); g.stroke() }
-  const point = (p: P3, r: number, grow: number, fade: number) => {
-    const [x, y] = to(p[0], p[1], p[2]), [fx, fy] = to(p[0], p[1], FLOOR), q = scale * r * grow
-    if (grow <= 0.01 || fade <= 0.01) return
-    g.globalAlpha = fade * grow; g.strokeStyle = BLUE; g.lineWidth = scale * 0.016; g.beginPath(); g.ellipse(fx, fy, scale * r * 1.5 * grow, scale * r * 0.75 * grow, 0, 0, 7); g.stroke()
-    g.strokeStyle = "#7d8796"; g.lineWidth = scale * 0.014; g.beginPath(); g.moveTo(fx, fy); g.lineTo(x, y); g.stroke()
-    const c = g.createRadialGradient(x - q * 0.35, y - q * 0.42, q * 0.05, x, y, q); c.addColorStop(0, "#8db4ff"); c.addColorStop(0.35, "#3f78ee"); c.addColorStop(1, "#1a49b8")
-    g.fillStyle = c; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill()
+  const ripple = (i: number, k: number) => { if (k <= 0 || k >= 1) return; const n = nodes[i], r = scale * n[3] * (1.2 + k * 1.1); g.globalAlpha = (1 - k) * 0.7; g.strokeStyle = "#3f78ee"; g.lineWidth = scale * 0.035 * (1 - k * 0.6); g.beginPath(); g.ellipse(...to(n), r, r / 2, 0, 0, 7); g.stroke() }
+  /* the light around the middle of the chip */
+  const pulse = (a: number) => {
+    if (a <= 0.01) return
+    g.strokeStyle = "#5b97ff"; g.lineJoin = "round"
+    for (const [w, o] of [[0.34, 0.1], [0.2, 0.16], [0.09, 0.55]]) { g.globalAlpha = a * o; g.lineWidth = w * scale; g.beginPath(); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([s, f], i) => { const p = to([chip[0] + s * 0.6, chip[1] + f * 0.6, chip[2]]); if (i) g.lineTo(...p); else g.moveTo(...p) }); g.closePath(); g.stroke() }
+  }
+  /* today, sliding along the years on the edge of the graph */
+  const today = (k: number) => {
+    const x = time[0] + (time[1] - time[0]) * k, [y0, y1, z0, z1, w] = [time[2] - 0.02, time[2] + 0.07, time[3] - 0.24, time[3] + 0.03, 0.055]
+    const side = (pts: P3[], colour: string) => { g.fillStyle = colour; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...to(p)) : g.moveTo(...to(p)))); g.closePath(); g.fill() }
+    g.globalAlpha = 1
+    side([[x - w, y1, z0], [x + w, y1, z0], [x + w, y1, z1], [x - w, y1, z1]], "#1a56db"); side([[x + w, y0, z0], [x + w, y1, z0], [x + w, y1, z1], [x + w, y0, z1]], "#1446b8"); side([[x - w, y0, z1], [x + w, y0, z1], [x + w, y1, z1], [x - w, y1, z1]], "#5f92f5")
   }
 
   const draw = (clock: number) => {
+    if (!W) return
+    const t = clock % ROUND, fade = 1 - since(t, END, ROUND - END - 0.1)
     g.clearRect(0, 0, W, D)
-    BEADS.forEach(([i, k, s, v]) => bead(IN[i], (s + clock * v) % 1, [1, 0, 0], k * GAP, INK))
-    IN.forEach((l, i) => ARRIVE[i].forEach((s) => paper(l, (s + clock * 0.105) % 1, [1, 0, 0], 0.16, 0.125, "#ffffff", COLOURS[i])))
-    AI.forEach((l, i) => { [0.25, 0.75].forEach((s) => bead(l, (s + i * 0.137 + clock * 0.16) % 1, [0, 1, 0], 0, INK)); [0, 0.5].forEach((s) => paper(l, (s + i * 0.137 + clock * 0.16) % 1, [0, -1, 0], 0.082, 0.1, "#ffffff", COLOURS[i])) })
-    // in order: evenly spaced, side by side
-    OUT.forEach((l) => [0, 0.2, 0.4, 0.6, 0.8].forEach((s) => paper(l, (s + clock * 0.13) % 1, [0, -1, 0], 0.082, 0.1, "#eef3ff", BLUE)))
-    UP.forEach((l, i) => { const t = (clock * 0.42 + i * 0.83) % 3.2; light(l, t, 0.24); ripple(nodes[i], (t - 1.02) / 0.9) })
-    TOP.forEach((l, i) => light(l, (clock * 0.55 + i * 1.15 + 0.6) % 3.6, 0.4))
-    // the graph grows by itself
-    const t = clock % ROUND, fade = 1 - soft((t - (ROUND - 1.2)) / 1.1)
-    NEW.forEach((n, i) => {
-      const s = 1.4 + i * 4.6
-      n.to.forEach((k, j) => {
-        const m = nodes[k], done = soft((t - s - 0.5 - j * 0.9) / 0.9); if (!done) return
-        const a = to(n.at[0], n.at[1], n.at[2]), b = to(m[0], m[1], m[2]), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], from = scale * n.r * 0.9, end = len - scale * m[3]
-        g.globalAlpha = fade; g.strokeStyle = BLUE; g.lineWidth = scale * 0.026; g.lineCap = "butt"; g.beginPath(); g.moveTo(a[0] + u[0] * from, a[1] + u[1] * from); g.lineTo(a[0] + u[0] * (from + (end - from) * done), a[1] + u[1] * (from + (end - from) * done)); g.stroke()
-        if (t < ROUND - 2) ripple(m, (t - s - 1.4 - j * 0.9) / 0.9)
-      })
-      point(n.at, n.r, soft((t - s) / 0.6), fade); if (t < ROUND - 2) ripple([...n.at, n.r], (t - s - 0.2) / 1)
+    BEADS.forEach(([i, k, s, v]) => { const u = (s + clock * v) % 1; bead(IN[i], u, k * (0.105 - 0.035 * u), INK) })
+    IN.forEach((l, i) => ARRIVE[i].forEach((s) => paper(l, (s + clock * 0.085) % 1, 0.15, 0.12, COLOURS[i])))
+    AI.forEach((l, i) => { [0.25, 0.75].forEach((s) => bead(l, (s + i * 0.137 + clock * 0.13) % 1, 0, INK)); [0, 0.5].forEach((s) => paper(l, (s + i * 0.137 + clock * 0.13) % 1, 0.08, 0.1, COLOURS[i])) })
+    LEARN.forEach((l, i) => light(l, (clock * 0.5 + i * 0.41) % 1.65, 0.3))
+    TOP.forEach((l, i) => light(l, (clock * 0.32 + i * 0.53) % 2.6, 0.3, 0.03, "63 120 238"))
+
+    uncover(learn, () => {
+      NEW.forEach((n) => { thing(n.node, since(t, n.at, 0.6) * fade); n.ties.forEach((k, j) => tie(come[k], since(t, n.at + 0.6 + j * 0.45, 0.6), fade)) })
+      OLD.forEach((s, i) => tie(go[i], 1, since(t, s, 1.2) * fade))
     })
-    glow.style.opacity = (0.5 - 0.5 * Math.cos(clock * 1.9)).toFixed(3)
+    if (t > Q) uncover(ask, () => {
+      trace(ASK[0], 1 - since(t, Q, 1.1), 1, 0.1, fade); trace(ASK[1], 0, since(t, T.up, 1), 0.1, fade)
+      trace(ENTER, 0, since(t, T.enter, 0.4), 0.2, fade)
+      route.forEach((n, i) => { thing(n, since(t, T.route + i * 0.55, 0.3) * fade); if (i) tie([route[i - 1], n], since(t, T.route - 0.4 + i * 0.55, 0.4), fade) })
+      trace(ANSWER, 0, since(t, T.up, 0.8), 0.12, fade); block(screen, 2.06, 0.36, since(t, T.screen, 0.4) * fade)
+      trace(SOURCE, 0, since(t, T.source, 0.6), 0.1, fade); block(proof, 1.05, 1.15, since(t, T.proof, 0.5) * fade)
+    })
+    NEW.forEach((n) => ripple(n.node, (t - n.at - 0.2) / 1.1)); route.forEach((n, i) => ripple(n, (t - T.route - i * 0.55) / 0.9))
+    if (t > Q) { light(ASK[0], (t - Q) / 1.1, 0.3, 0.06, "160 200 255", true); light(LEARN[0], (t - T.into) / 0.75, 0.4, 0.07, "205 226 255"); light(ANSWER, (t - T.up) / 0.8, 0.4, 0.06); light(ASK[1], (t - T.up) / 1, 0.3, 0.06) }
+    pulse(0.35 + 0.35 * Math.sin(clock * 2.1) + 1.3 * since(t, T.chip - 0.1, 0.2) * (1 - since(t, T.chip + 0.3, 1.2)) + 1.1 * since(t, T.up - 0.2, 0.2) * (1 - since(t, T.up + 0.2, 1.2)))
+    today(0.72 + 0.26 * (t / ROUND))
   }
 
-  let frame = 0, last = 0, clock = 11.2, seen = false
-  const tick = (now: number) => { clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); if (seen) frame = requestAnimationFrame(tick) }
+  let frame = 0, last = 0, clock = still ? END - 0.2 : 4.6, seen = false, stopped = false
+  const learn = picture(art.learn, crops.learn), ask = picture(art.ask, crops.ask)
+  const tick = (now: number) => { clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); frame = seen ? requestAnimationFrame(tick) : 0 }
   const fit = new ResizeObserver(() => { size(); draw(clock) }); fit.observe(canvas)
-  const watch = new IntersectionObserver(([e]) => { if (still || e.isIntersecting === seen) return; seen = e.isIntersecting; cancelAnimationFrame(frame); if (seen) { last = performance.now(); frame = requestAnimationFrame(tick) } })
+  const watch = new IntersectionObserver(([e]) => { if (still || e.isIntersecting === seen) return; seen = e.isIntersecting; cancelAnimationFrame(frame); frame = 0; if (seen) { last = performance.now(); frame = requestAnimationFrame(tick) } })
   watch.observe(canvas)
   // for checking single moments
-  ;(canvas as HTMLCanvasElement & { at?: (t: number) => void }).at = (t) => { cancelAnimationFrame(frame); seen = false; watch.disconnect(); size(); draw((clock = t)) }
-  return () => { watch.disconnect(); fit.disconnect(); cancelAnimationFrame(frame); seen = false }
+  ;(canvas as HTMLCanvasElement & { at?: (t: number) => void }).at = (t) => { cancelAnimationFrame(frame); frame = 0; seen = false; watch.disconnect(); size(); draw((clock = t)) }
+  return {
+    /* sharper lines while someone looks at one part from close by */
+    closer: (z: number) => { near = z; size(); draw(clock) },
+    stop: () => { stopped = true; watch.disconnect(); fit.disconnect(); cancelAnimationFrame(frame); seen = false },
+  }
 }

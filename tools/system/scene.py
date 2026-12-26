@@ -4,7 +4,7 @@ from kit import *
 OUT, WIDTH, SAMPLES = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; random.seed(4)
 EL = math.radians(30)
-BOX = dict(cx=-.35, cy=-.42, w=20., h=15.4)          # the part of the picture plane that is shown
+BOX = dict(cx=-.35, cy=-.2, w=20., h=15.5)          # the part of the picture plane that is shown
 
 INKC, BLUE = '#12161d', '#1a56db'
 # every source keeps a colour of its own, but a quiet one, and only on tabs and lines. Blue belongs to what the AI has put in order
@@ -21,9 +21,8 @@ def grid(h, x0, y0, x1, y1, z, step, w):
     for i in range(int(round((x1 - x0) / step)) + 1): h.top([(x0 + i * step, y0), (x0 + i * step, y1)], z, w)
     for i in range(int(round((y1 - y0) / step)) + 1): h.top([(x0, y0 + i * step), (x1, y0 + i * step)], z, w)
 
-ASK = os.environ.get('SHOW') == 'ask'                                # which of the AI's two jobs lights up: learning, or answering a question
-steelc = off = mat('steelc', '#7d8796', .35, .3)
-learn, ask = (off, blue) if ASK else (blue, off)
+SHOW = os.environ.get('SHOW', 'base')                                # three pictures of the same scene: at rest, after learning something new, answering a question
+ASK, NEW = SHOW == 'ask', SHOW == 'learn'; steelc = mat('steelc', '#7d8796', .35, .3)
 gr, tl = Hair(), Hair()
 def circle(r, a0=0, a1=360, n=40, x=0, y=0): return [(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 def icon(kind, f, m, k=1., r=.0125):                                 # thin signs, engraved rather than stuck on
@@ -44,31 +43,28 @@ Z = -.75; C = 4.4
 
 # ---- everything that stands on the customer's own hardware: one thin plate under database and chip -------------------
 def poly(name, pts, z, t, m, bev=.01): return prism(name, [(x, -y) for x, y in pts][::-1], t, frame('T', 0, 0, z - t), m, bev, 2)
-X0, Y0, X1, Y1, X2, Y2 = 1.45, -.1, 13.1, 4.5, 7.35, 7.35
+X0, Y0, X1, Y1, X2, Y2 = 1.9, -.1, 13.1, 4.5, 6.9, 6.9
 own = [(X0, Y0), (X1, Y0), (X1, Y1), (X2, Y1), (X2, Y2), (X0, Y2)]
 poly('own', own, Z - .5, .07, mat('own', '#dfe6f1', .16, .8)); i_ = .12
 tl.top([(X0 + i_, Y0 + i_), (X1 - i_, Y0 + i_), (X1 - i_, Y1 - i_), (X2 - i_, Y1 - i_), (X2 - i_, Y2 - i_), (X0 + i_, Y2 - i_), (X0 + i_, Y0 + i_)], Z - .497, .034)
 
-# ---- the database: a drum of three rings, full of cards just as they came ---------------------------------------------
-island('base', C - 2.55, C - 2.55, C + 2.55, C + 2.55, Z, .4); grid(gr, C - 2.4, C - 2.4, C + 2.4, C + 2.4, Z + .002, .2, .007)
-RD, PL, TI = 2.02, .13, .5
-disc('shade', C, C, Z, RD + .16, .02, steel, .004); disc('core', C, C, Z, RD - .52, 3 * (PL + TI) + PL, ink, 0)
-for k in range(4): disc('ring', C, C, Z + .02 + k * (PL + TI), RD, PL, white, .022, 160); torus('line', C, C, Z + .02 + k * (PL + TI) + PL * .5, RD + .001, .008, steelc, n=160, k=6)
+# ---- the database: the cylinder everybody knows, in three calm parts -----------------------------------------------------
+DB = 2.12; island('base', C - DB, C - DB, C + DB, C + DB, Z, .4); grid(gr, C - DB + .12, C - DB + .12, C + DB - .12, C + DB - .12, Z + .002, .2, .007)
+RD, TI, JO = 1.6, .56, .075
+disc('foot', C, C, Z, RD + .1, .025, steel, .006, 160)
 for k in range(3):
-    n = 150
-    for j in range(n):
-        a = math.radians(-60 + 210 * (j + random.uniform(-.25, .25)) / n); z = Z + .02 + PL + k * (PL + TI) + TI / 2; c_, s_ = math.cos(a), math.sin(a); u = B(c_, s_, 0); w_ = B(0, 0, 1); q = u.cross(w_)
-        f = Matrix((u, w_, q)).transposed().to_4x4(); r = RD - .3 + random.uniform(-.05, .05); f.translation = B(C + r * c_, C + r * s_, z)
-        prism('card', rounded(.42, TI - .07 + random.uniform(-.05, .02), .012, 2), .013, f, paper, .003, 1)
-        if random.random() < .34: prism('tab', rounded(.09, .11, .015, 2), .016, f @ Matrix.Translation((.235, -.13 + .13 * random.randrange(3), -.0015)), col[random.randrange(6)] if random.random() < .85 else soft, .003, 1)
-TOPZ = Z + .02 + 3 * (PL + TI) + PL
-for r in (RD - .16, .62): gr.ring(C, C, TOPZ + .002, r, .014, n=140)
-for j in range(120): a = 2 * math.pi * j / 120; l = .13 if j % 10 == 0 else .07; gr.top([(C + (RD - .16) * math.cos(a), C + (RD - .16) * math.sin(a)), (C + (RD - .16 - l) * math.cos(a), C + (RD - .16 - l) * math.sin(a))], TOPZ + .002, .009)
-disc('lid', C, C, TOPZ, .5, .035, steel, .01); torus('lid-line', C, C, TOPZ + .035, .36, .01, blue, n=80, k=6)
+    z = Z + .025 + k * (TI + JO); disc('tier', C, C, z, RD, TI, white, .045, 200)
+    if k < 2: disc('joint', C, C, z + TI - .01, RD - .035, JO + .02, ink, 0, 160)
+    u = B(math.sqrt(.5), math.sqrt(.5), 0); f = Matrix((B(math.sqrt(.5), -math.sqrt(.5), 0), B(0, 0, 1), u)).transposed().to_4x4()      # a small light and two fine lines on every part
+    for a, m_, w_, h_ in ((-14, glowb, .07, .07), ):
+        q = math.radians(45 - a); f.translation = B(C + (RD - .004) * math.cos(q), C + (RD - .004) * math.sin(q), z + TI / 2); prism('light', circle(.038)[:-1], .012, f, m_, 0)
+TOPZ = Z + .025 + 3 * TI + 2 * JO; torus('top', C, C, TOPZ, RD - .2, .007, steelc, n=160, k=6)
 if ASK:                                                              # the proof: the original card comes out
     a = math.radians(31); x, y = C + (RD + .42) * math.cos(a), C + (RD + .42) * math.sin(a); f = facing(x, y, Z + 1.05); prism('proof', rounded(.62, .8, .015, 2), .03, f, paper, .005, 2); stroke('edge', [(-.31, -.4), (.31, -.4), (.31, .4), (-.31, .4), (-.31, -.4)], f @ Matrix.Translation((0, 0, .03)), blue, .014)
     q = Hair(); [q.flat([(-.21, v_), (-.21 + l, v_)], f, w_, .034) for v_, l, w_ in ((.24, .26, .045), (.1, .42, .02), (.02, .38, .02), (-.16, .42, .02), (-.24, .25, .02))]; q.build('hair', grey); q = Hair(); q.flat([(-.23, -.07), (.23, -.07)], f, .07, .034); q.build('hair', blue)
     for t in np.arange(Z + 1.5, 5.1, .16): tube('source', [B(x, y, t), B(x, y, t + .09)], .013, blue)
+
+a = math.radians(31); PROOF = (C + (RD + .42) * math.cos(a), C + (RD + .42) * math.sin(a), Z + 1.05); PATHS['source'] = np.array([(*PROOF[:2], 5.1), (*PROOF[:2], Z + 1.45)])
 
 # ---- data inputs ---------------------------------------------------------------------------------------------------
 IX0, IX1, IY0, IY1 = -2.7, 6.3, 8.85, 10.85; YS = 9.85
@@ -155,7 +151,7 @@ grow(SRC[5])
 for i in range(6):                                                   # from every source to the drum
     a = math.radians(166 - 18.5 * i); c_, s_ = math.cos(a), math.sin(a); e = (C + RD * c_, C + RD * s_); h = Z + .03; x = SRC[i]
     p = np.vstack([[[x, YS - .15, h]], bezier((x, IY0 + .1, h), (x, IY0 - 1.5, h), (e[0] + 1.5 * c_, e[1] + 1.5 * s_, h), (e[0] + .1 * c_, e[1] + .1 * s_, h))]); PATHS[f'in{i}'] = p; cables(p, level(p), np.linspace(.105, .07, len(p)), 5, col[i])
-    prism('port', rounded(.46, .1, .01, 2), .12, frame('T', e[0] + .04 * c_, e[1] + .04 * s_, Z, a - math.pi / 2 if 0 else -(a + math.pi / 2)), dark, .006, 1)
+    prism('port', rounded(.46, .1, .01, 2), .12, frame('T', e[0] + .04 * c_, e[1] + .04 * s_, Z, -(a + math.pi / 2)), dark, .006, 1)
 
 # ---- the AI: one chip with two jobs ------------------------------------------------------------------------------------
 AX, AY, AR = 10.8, 2.2, 1.95; island('ai', AX - AR, AY - AR, AX + AR, AY + AR, Z, .4); grid(gr, AX - 1.8, AY - 1.8, AX + 1.8, AY + 1.8, Z + .002, .2, .007)
@@ -165,67 +161,66 @@ for s_ in (-1, 1):
     for i in range(17):
         a = -.88 + .11 * i
         for sw in (0, 1): b0 = (AX + a, AY + s_ * (CH + .04)) if sw else (AX + s_ * (CH + .04), AY + a); d_ = (.024, .07) if sw else (.07, .024); slab('pin', b0[0] - d_[0], b0[1] - d_[1], b0[0] + d_[0], b0[1] + d_[1], Z + .1, .06, steel, .004, .003)
-for sx, sy in ((1, 1), (1, -1), (-1, 1)):
+for side in (0, 1):                                                  # fine tracks on the two sides in front
     for i in range(12):
-        a = -.9 + .165 * i; far = (1.62, 1.78, 1.5, 1.74, 1.55, 1.8, 1.6)[i % 7]; b = a * 1.35; q = [(1.12, a), (1.2, a), (1.2 + abs(b - a), b), (far + .04, b)]
-        if sx + sy == 0 and sx < 0: q = [(w_, u) for u, w_ in q]
-        elif sx + sy == 0: q = [(u, w_) for u, w_ in q]
-        else: continue
-        tube('trace', [B(AX + u, AY + w_, Z + .006) for u, w_ in q], .008, steelc); disc('via', AX + q[-1][0], AY + q[-1][1], Z, .026, .014, ink, 0, 24)
+        a = -.9 + .165 * i; b = a * 1.35; far = (1.62, 1.78, 1.5, 1.74, 1.55, 1.8, 1.6)[i % 7]; q = [(1.12, a), (1.2, a), (1.2 + abs(b - a), b), (far + .04, b)]
+        if side: q = [(v_, u) for u, v_ in q]
+        tube('trace', [B(AX + u, AY + v_, Z + .006) for u, v_ in q], .008, steelc); disc('via', AX + q[-1][0], AY + q[-1][1], Z, .026, .014, ink, 0, 24)
 # job one, always running: from the database through the chip into the graph
 for i in range(6):
     a = math.radians(30 - 13 * i); c_, s_ = math.cos(a), math.sin(a); e = (C + RD * c_, C + RD * s_); y1 = AY + .82 - .2 * i; h = Z + .03
-    p = bezier((e[0], e[1], h), (e[0] + 1.3 * c_, e[1] + 1.3 * s_ * .4, h), (AX - AR - 1., y1, h), (AX - CH - .1, y1, h)); PATHS[f'ai{i}'] = p; cables(p, level(p), np.linspace(.07, .045, len(p)), 3, col[i] if not ASK else steelc, .011)
+    p = bezier((e[0], e[1], h), (e[0] + 1.3 * c_, e[1] + 1.3 * s_ * .4, h), (AX - AR - 1., y1, h), (AX - CH - .1, y1, h)); PATHS[f'ai{i}'] = p; cables(p, level(p), np.linspace(.07, .045, len(p)), 3, col[i], .011)
 
 # ---- the knowledge graph: people, firms, agreements, and how they are connected over time -----------------------------
 GZ, GH = 5.35, 3.7
-glass = mat('glass', '#dbe5f7', .12, .9); plate = slab('graph', C - GH, C - GH, C + GH, C + GH, GZ, .16, glass, .06, .012); plate.hide_render = 'NOPLATE' in os.environ
-g4 = Hair(); grid(g4, C - GH + .1, C - GH + .1, C + GH - .1, C + GH - .1, GZ + .003, .2, .007); hg = g4.build('hair-graph', mat('gline', '#a9b9da', .6, spec=0.)); hg.hide_render = 'NOPLATE' in os.environ
-nr = random.Random(5); BIG = []
-P_, F_, D_ = 'person', 'firm', 'deal'
-BIG = [(-2.6, .2, P_), (-2.5, -1.5, F_), (-1.35, -.75, P_), (-1.5, 1.05, F_), (-2.35, 2.45, P_), (-.95, 2.35, D_), (-.15, .9, P_), (-.3, -1.95, P_), (.05, -.55, D_), (1.0, -1.25, F_), (1.25, .25, P_), (.65, 2.0, F_), (2.0, 1.55, P_), (2.55, -.35, D_), (2.2, -2.2, P_), (2.55, 2.6, F_), (1.35, 2.75, P_), (-1.2, -2.6, D_), (-2.75, -2.75, F_), (.95, -2.75, P_)]; BIG = [(a * 1.09, b * 1.07 - .16, k) for a, b, k in BIG]
-TIES = [(0, 1), (0, 3), (0, 4), (1, 2), (2, 8), (2, 3), (3, 6), (4, 5), (5, 6), (6, 8), (7, 8), (7, 17), (1, 17), (8, 9), (9, 10), (6, 10), (6, 11), (11, 12), (10, 12), (10, 13), (9, 14), (13, 14), (12, 15), (11, 16), (5, 16), (12, 13), (7, 9), (15, 16), (1, 18), (17, 18), (9, 19), (14, 19)]
-ROUTE = [13, 10, 6, 8] ; HOT = {tuple(sorted(q)) for q in zip(ROUTE, ROUTE[1:])}; FRESH = {(0, 4), (4, 5), (5, 16), (15, 16)}
+slab('graph', C - GH, C - GH, C + GH, C + GH, GZ, .16, mat('glass', '#dbe5f7', .12, .9), .06, .012)
+g4 = Hair(); grid(g4, C - GH + .1, C - GH + .1, C + GH - .1, C + GH - .1, GZ + .003, .2, .007); g4.build('hair-graph', mat('gline', '#a9b9da', .6, spec=0.))
+P_, F_, D_ = 'person', 'firm', 'deal'; RB = {P_: .3, F_: .4, D_: .32}
+BIG = [(-2.83, .05, P_), (-2.73, -1.77, F_), (-1.47, -.96, P_), (-1.64, .96, F_), (-2.56, 2.46, P_), (-1.04, 2.35, D_), (-.16, .8, P_), (-.33, -2.25, P_), (.05, -.75, D_), (1.09, -1.5, F_), (1.36, .11, P_), (.71, 1.98, F_), (2.18, 1.5, P_), (2.78, -.53, D_), (2.4, -2.51, P_), (2.78, 2.62, F_), (1.47, 2.78, P_), (-1.31, -2.94, D_), (-3., -3.1, F_), (1.04, -3.1, P_),
+       (.2, 3.02, P_), (-.2, 1.88, D_), (3.2, .52, F_)]              # the last three are new: they come while one watches
+LATER = 20
+TIES = [(0, 1), (0, 3), (0, 4), (1, 2), (2, 8), (2, 3), (3, 6), (4, 5), (5, 6), (6, 8), (7, 8), (7, 17), (1, 17), (8, 9), (9, 10), (6, 10), (6, 11), (11, 12), (10, 12), (10, 13), (9, 14), (13, 14), (12, 15), (11, 16), (12, 13), (7, 9), (15, 16), (1, 18), (17, 18), (9, 19), (14, 19)]
+COME = [(20, 5), (20, 16), (21, 6), (21, 11), (20, 21), (22, 13), (22, 12)]                # relationships that begin
+GO = [(9, 14), (4, 5), (1, 2)]                                       # and some that end: only a trace of them stays
+ROUTE = [13, 10, 6, 8]; HOT = {tuple(sorted(q)) for q in zip(ROUTE, ROUTE[1:])}               # the way the AI goes to find an answer
 def spot(i): return C + BIG[i][0], C + BIG[i][1]
-RB = {P_: .3, F_: .4, D_: .32}
-FIG = None
+FIG = {}; people = [ink, mat('people', '#4a566b', .3, .6)]
 for i, (dx, dy, kind) in enumerate(BIG):
-    x, y = C + dx, C + dy; hot = ASK and i in ROUTE; r = RB[kind]; disc('nfoot', x, y, GZ, r, .025, white if not hot else tint, .005, 64); torus('nring', x, y, GZ + .028, r - .03, .012 if hot else .008, blue if hot else steelc, n=64, k=6)
+    if i >= LATER and not NEW: continue
+    x, y = C + dx, C + dy; hot = ASK and i in ROUTE or i >= LATER; r = RB[kind]; disc('nfoot', x, y, GZ, r, .025, tint if hot else white, .005, 64); torus('nring', x, y, GZ + .028, r - .03, .014 if hot else .008, blue if hot else steelc, n=64, k=6)
     if kind == P_:
-        if FIG is None: FIG = figure(0, 0, 0, .86, ink, math.radians(-45)); o = FIG
-        else: o = bpy.data.objects.new('figure', FIG.data); S.collection.objects.link(o)
-        o.location = B(x, y, GZ + .02); o.rotation_euler = (0, 0, math.radians((i * 53) % 90 - 45))
-        if hot: o = bpy.data.objects.new('figure', FIG.data.copy()); bpy.data.objects.remove(o)
+        tone = i % 3 == 1; o = figure(0, 0, 0, .86, people[tone], math.radians(-45)) if tone not in FIG else bpy.data.objects.new('figure', FIG[tone])
+        if tone in FIG: S.collection.objects.link(o)
+        FIG[tone] = o.data; o.location = B(x, y, GZ + .02); o.rotation_euler = (0, 0, math.radians((i * 53) % 90 - 45))
     if kind == F_:
         h = (.62, .8, .55, .72)[i % 4]; a, b = .19, .17; slab('tower', x - a, y - b, x + .05, y + b, GZ + .02 + h, h, white, .008, .006); slab('wing', x + .05, y - b, x + a + .02, y + b, GZ + .02 + h * .58, h * .58, under, .008, .006); hc = Hair()
-        for q in range(int(h / .09)):
+        for q in range(int(h / .09)):                               # rows of windows
             zf = GZ + .08 + q * .09
-            if zf < GZ + h - .02: hc.path([B(x - a + .03, y + b + .002, zf), B(x + .02, y + b + .002, zf)], (0, 0, 0) if 0 else B(0, 1, 0), .035); 
+            if zf < GZ + h - .02: hc.path([B(x - a + .03, y + b + .002, zf), B(x + .02, y + b + .002, zf)], B(0, 1, 0), .035)
             if zf < GZ + h * .58 - .02: hc.path([B(x + .08, y + b + .002, zf), B(x + a, y + b + .002, zf)], B(0, 1, 0), .035); hc.path([B(x + a + .022, y - b + .03, zf), B(x + a + .022, y + b - .03, zf)], B(1, 0, 0), .035)
-        hc.build('windows', blue if hot else dark)
+        hc.build('windows', dark)
     if kind == D_:
-        f = facing(x, y, GZ + .36); prism('deal', rounded(.44, .6, .015, 2), .03, f, paper, .005, 2); rows(f @ Matrix.Translation((0, 0, .03)), [(-.15, .18, .18)], blue if hot else ink, .003, .03); rows(f @ Matrix.Translation((0, 0, .03)), [(-.15, .08 - .07 * r, l) for r, l in enumerate((.3, .27, .3, .16))], grey, .003, .014)
-for a, b in TIES:
-    p, q = np.array(spot(a)), np.array(spot(b)); d_ = q - p; l = np.linalg.norm(d_); d_ = d_ / l; s_, e = p + d_ * (RB[BIG[a][2]] + .02), q - d_ * (RB[BIG[b][2]] + .02); hot = ASK and tuple(sorted((a, b))) in HOT; new = not ASK and (a, b) in FRESH
-    tube('tie', [B(*s_, GZ + .02), B(*e, GZ + .02)], .03 if hot else .02 if new else .012, blue if hot or new else ink)
-    for t in ((.5,) if l < 1.6 else (.36, .64)): w_ = s_ + (e - s_) * t; ball('bead', *w_, GZ + .03, .038, blue if hot or new else ink, 16)
-small = []                                                          # the many small facts: when, where, what
-while len(small) < 95:
-    a, b = nr.uniform(-GH + .2, GH - .2), nr.uniform(-GH + .2, GH - .2)
-    if any(math.hypot(a - n[0], b - n[1]) < RB[n[2]] + .1 for n in BIG) or any(math.hypot(a - n[0], b - n[1]) < .22 for n in small): continue
-    small.append((a, b)); near = sorted(range(len(BIG)), key=lambda i: math.hypot(a - BIG[i][0], b - BIG[i][1]))[:nr.choice((1, 1, 2))]; ball('fact', C + a, C + b, GZ + .03, .026, dark, 12)
-    for i in near: v_ = np.array([a - BIG[i][0], b - BIG[i][1]]); v_ /= np.linalg.norm(v_); r = RB[BIG[i][2]]; tl.top([(C + BIG[i][0] + v_[0] * r, C + BIG[i][1] + v_[1] * r), (C + a, C + b)], GZ + .012, .013)
-for a, b in ((0, 7), (4, 11), (3, 9), (10, 14), (5, 12), (1, 7)):      # relationships that reach further
-    p, q = spot(a), spot(b); l = math.hypot(p[0] - q[0], p[1] - q[1]); tube('arc', [B(*z_) for z_ in bezier((*p, GZ + .55), (*p, GZ + .55 + l * .32), (*q, GZ + .55 + l * .32), (*q, GZ + .55), 40)], .009, steelc)
-# time runs along the edge
-for j in range(61):
-    a = C - GH + .3 + (2 * GH - .6) * j / 60; tl.top([(a, C + GH - .03), (a, C + GH - (.2 if j % 10 == 0 else .1))], GZ + .004, .013)
-for j in range(6): text(str(2021 + j), .19, frame('T', C - GH + .3 + (2 * GH - .6) * (j + .5) / 6, C + GH - .24, GZ + .002), dark, .003, 'med')
-tt = C - GH + .3 + (2 * GH - .6) * 47 / 60; slab('now', tt - .06, C + GH - .14, tt + .06, C + GH + .06, GZ + .08, .26, blue, .01, .01); tl2 = Hair(); tl2.top([(tt, C + GH - .1), (tt, C - GH + .1)], GZ + .006, .016); tl2.build('hair', bluef)
-# job one goes on: the chip writes into the graph
-for i in range(4):
-    y0, y1 = 1.62 - .16 * i, C - GH + 1.35 - .3 * i; x0 = AX - AR + .42 + .0 * i; p = np.vstack([bezier((x0, y0, Z + .02), (x0, y0, 3.2), (x0 - .1, y1, GZ - .05), (C + GH - .02, y1, GZ - .05), 50)]); PATHS[f'learn{i}'] = p; m_ = blue if ASK and i == 0 else learn; tube('learn', [B(*q) for q in p], .02, m_)
-    tube('trace', [B(x0, y0, Z + .02), B(AX - CH - .1, y0, Z + .02)], .02, m_); prism('port', rounded(.12, .12, .01, 2), .07, frame('T', x0, y0, Z), dark, .006, 1)
+        f = facing(x, y, GZ + .36); prism('deal', rounded(.44, .6, .015, 2), .03, f, paper, .005, 2); f = f @ Matrix.Translation((0, 0, .03)); rows(f, [(-.15, .18, .18)], blue if hot else ink, .003, .03); rows(f, [(-.15, .08 - .07 * r, l) for r, l in enumerate((.3, .27, .3, .16))], grey, .003, .014)
+for a, b in TIES + (COME if NEW else []):
+    p, q = np.array(spot(a)), np.array(spot(b)); d_ = q - p; l = np.linalg.norm(d_); d_ = d_ / l; s_, e = p + d_ * (RB[BIG[a][2]] + .02), q - d_ * (RB[BIG[b][2]] + .02); hot = (a, b) in COME or ASK and tuple(sorted((a, b))) in HOT; gone = NEW and (a, b) in GO
+    tube('tie', [B(*s_, GZ + .02), B(*e, GZ + .02)], .026 if hot else .006 if gone else .013, blue if hot else soft if gone else ink)
+    for t in () if gone else (.5,) if l < 1.6 else (.36, .64): v_ = s_ + (e - s_) * t; ball('bead', *v_, GZ + .03, .038, blue if hot else ink, 16)
+nr = random.Random(5); small = []                                   # the many small facts. Each still shows the colour of the source it came from
+while len(small) < 150:
+    a, b = nr.uniform(-GH + .2, GH - .2), nr.uniform(-GH + .2, GH - .42)
+    if any(math.hypot(a - n[0], b - n[1]) < RB[n[2]] + .09 for n in BIG) or any(math.hypot(a - n[0], b - n[1]) < .2 for n in small): continue
+    near = sorted(range(LATER), key=lambda i: math.hypot(a - BIG[i][0], b - BIG[i][1]))[:nr.choice((1, 1, 2, 3))]; ball('fact', C + a, C + b, GZ + .03, nr.choice((.024, .03, .036)), col[nr.randrange(6)], 14)
+    for i in near: v_ = np.array([a - BIG[i][0], b - BIG[i][1]]); v_ /= np.linalg.norm(v_); r = RB[BIG[i][2]]; tl.top([(C + BIG[i][0] + v_[0] * r, C + BIG[i][1] + v_[1] * r), (C + a, C + b)], GZ + .012, .012)
+    if small and nr.random() < .5: q = min(small, key=lambda n: math.hypot(a - n[0], b - n[1])); tl.top([(C + q[0], C + q[1]), (C + a, C + b)], GZ + .012, .009)
+    small.append((a, b))
+for a, b in ((0, 7), (4, 11), (3, 9), (10, 14), (5, 12), (1, 7), (2, 11), (16, 13), (18, 19), (0, 16)):      # relationships that reach further
+    p, q = spot(a), spot(b); l = math.hypot(p[0] - q[0], p[1] - q[1]); tube('arc', [B(*z_) for z_ in bezier((*p, GZ + .55), (*p, GZ + .55 + l * .3), (*q, GZ + .55 + l * .3), (*q, GZ + .55), 40)], .008, steelc)
+T0, T1 = C - GH + .3, C + GH - .3                                    # time runs along the edge
+for j in range(61): a = T0 + (T1 - T0) * j / 60; tl.top([(a, C + GH - .03), (a, C + GH - (.2 if j % 10 == 0 else .1))], GZ + .004, .013)
+for j in range(6): text(str(2021 + j), .2, frame('T', T0 + (T1 - T0) * (j + .5) / 6, C + GH - .24, GZ + .002), dark, .003, 'med')
+for i in range(4):                                                   # job one goes on: the chip writes into the graph
+    y0, y1 = 1.62 - .16 * i, C - GH + 1.35 - .3 * i; x0 = AX - AR + .42; p = bezier((x0, y0, Z + .02), (x0, y0, 3.2), (x0 - .1, y1, GZ - .05), (C + GH - .02, y1, GZ - .05), 50); PATHS[f'learn{i}'] = p; tube('learn', [B(*q) for q in p], .02, blue)
+    tube('trace', [B(x0, y0, Z + .02), B(AX - CH - .1, y0, Z + .02)], .02, blue); prism('port', rounded(.12, .12, .01, 2), .07, frame('T', x0, y0, Z), dark, .006, 1)
 
 # ---- one screen for the person ------------------------------------------------------------------------------------------
 DZ, DH = 10.15, 1.36; island('decision', C - DH, C - DH, C + DH, C + DH, DZ, .26); grid(gr, C - DH + .1, C - DH + .1, C + DH - .1, C + DH - .1, DZ + .002, .2, .007)
@@ -234,24 +229,22 @@ f = facing(C - .72, C - .72, DZ + .98); prism('screen', rounded(2.3, 1.42, .05, 
 rows(f, [(-.96, .47, .62)], ink, .003, .06); prism('sel', rounded(1.92, .3, .03, 3), .003, f @ Matrix.Translation((0, .19, 0)), blue if ASK else tint, 0); m_ = paper if ASK else ink
 for r in range(3): prism('who', circle(.06, x=-.82, y=.19 - .32 * r)[:-1], .003, f @ Matrix.Translation((0, 0, .003)), m_ if r == 0 else soft, 0); rows(f @ Matrix.Translation((0, 0, .003)), [(-.66, .23 - .32 * r, (.8, .62, .72)[r])], m_ if r == 0 else ink, .003, .036); rows(f @ Matrix.Translation((0, 0, .003)), [(-.66, .15 - .32 * r, (1.05, 1.2, .9)[r])], (paper if ASK else grey) if r == 0 else grey, .003, .022)
 # straight from the graph to the screen: many lines become one
-for k, i in enumerate((0, 1, 2, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 17)):
-    x, y = spot(i); a = 2 * math.pi * k / 14; h = GZ + {P_: 1.0, F_: .85, D_: .72}[BIG[i][2]]; p = bezier((x, y, h), (x, y, h + 1.5), (C + .16 * math.cos(a), C + .16 * math.sin(a), DZ - 2.1), (C + .16 * math.cos(a), C + .16 * math.sin(a), DZ - .25)); PATHS[f'top{k}'] = p; tube('funnel', [B(*q) for q in p], .009, steelc)
+for k, i in enumerate((0, 2, 4, 6, 7, 10, 12, 14, 15, 17)):
+    x, y = spot(i); a = 2 * math.pi * k / 10; h = GZ + {P_: 1.0, F_: .85, D_: .72}[BIG[i][2]]; p = bezier((x, y, h), (x, y, h + 1.5), (C + .16 * math.cos(a), C + .16 * math.sin(a), DZ - 2.1), (C + .16 * math.cos(a), C + .16 * math.sin(a), DZ - .25)); PATHS[f'top{k}'] = p; tube('funnel', [B(*q) for q in p], .0065, steelc)
 disc('collar', C, C, DZ - .46, .26, .18, steel, .02)
 # job two: the person asks the same chip, the answer comes back
 for i, r in enumerate((-.055, .055)):
-    p = bezier((AX + CH + .35, AY - .55 + r, Z + .02), (AX + CH + .55, AY - .55 + r, 6.6), (AX - .6, C + .1 + r, DZ - .12 + r), (C + DH, C + .1 + r, DZ - .12 + r), 70); PATHS[f'ask{i}'] = p; tube('ask', [B(*q) for q in p], .02, ask)
-    tube('trace', [B(AX + CH + .1, AY - .55 + r, Z + .02), B(AX + CH + .35, AY - .55 + r, Z + .02)], .02, ask)
-if ASK:                                                              # the way through the graph: in at the edge, from one to the next, up to the screen
-    x, y = spot(ROUTE[-1]); tube('answer', [B(*q) for q in PATHS['top5']], .02, blue) if 0 else None
-    p = bezier((x, y, GZ + .72), (x, y, GZ + 2.2), (C, C, DZ - 2.1), (C, C, DZ - .25)); tube('answer', [B(*q) for q in p], .024, blue)
-    x, y = spot(ROUTE[0]); tube('way in', [B(C + GH - .02, C - GH + 1.35, GZ + .02), B(x + .3, y - .1, GZ + .02)], .026, blue)
+    p = bezier((AX + CH + .35, AY - .55 + r, Z + .02), (AX + CH + .55, AY - .55 + r, 6.6), (AX - .6, C + .1 + r, DZ - .12 + r), (C + DH, C + .1 + r, DZ - .12 + r), 70); PATHS[f'ask{i}'] = p; tube('ask', [B(*q) for q in p], .02, blue if ASK else steelc)
+    tube('trace', [B(AX + CH + .1, AY - .55 + r, Z + .02), B(AX + CH + .35, AY - .55 + r, Z + .02)], .02, blue if ASK else steelc)
+x, y = spot(ROUTE[-1]); PATHS['answer'] = bezier((x, y, GZ + .72), (x, y, GZ + 2.2), (C, C, DZ - 2.1), (C, C, DZ - .25)); x, y = spot(ROUTE[0]); PATHS['enter'] = np.array([(C + GH - .02, C - GH + 1.35, GZ + .02), (x + .3, y - .1, GZ + .02)], float)
+if ASK: tube('answer', [B(*q) for q in PATHS['answer']], .022, blue); tube('enter', [B(*q) for q in PATHS['enter']], .026, blue)
 gr.build('hair', faint); tl.build('hair', fine)
 
 # ---- floor shadow, light, camera ----------------------------------------------------------------------------------
 fl = mesh('floor', [(-60, -60, -2.5), (60, -60, -2.5), (60, 60, -2.5), (-60, 60, -2.5)], [(0, 1, 2, 3)], white); fl.is_shadow_catcher = True
 def area(at, to, size, power, color='#ffffff'):
     l = bpy.data.lights.new('l', 'AREA'); l.size = size; l.energy = power; l.color = lin(color)[:3]; o = bpy.data.objects.new('l', l); S.collection.objects.link(o); o.location = B(*at); o.rotation_euler = (B(*to) - B(*at)).to_track_quat('-Z', 'Y').to_euler()
-area((-10, 14, 27), (4, 4, 1), 7, 5400); area((17, 12, 8), (4, 3, 1), 12, 740, '#f2f6ff')
+area((-10, 14, 27), (4, 4, 1), 7, 5400); area((17, 12, 8), (4, 3, 1), 12, 1500, '#f6f8ff')
 w = bpy.data.worlds.new('w'); w.use_nodes = True; S.world = w; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#e9f0fd'); w.node_tree.nodes['Background'].inputs[1].default_value = .44
 cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = BOX['w']; cam.clip_end = 200; co = bpy.data.objects.new('c', cam); S.collection.objects.link(co); S.camera = co
 s2 = math.sqrt(.5)
@@ -264,12 +257,10 @@ if len(sys.argv) > 4: R.use_crop_to_border = True
 R.use_persistent_data = False
 # what the page needs to let things flow: the lines in space, and where something stands in front of them
 import json; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); lines_ = {}
-bpy.data.objects['graph'].hide_viewport = True; dg.update()
 for k, p in PATHS.items():
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; t = np.linspace(0, seg[-1], 40); q = np.stack([np.interp(t, seg, p[:, i]) for i in range(3)], 1); seen = []
     for a in q: seen.append(int(not S.ray_cast(dg, B(a[0], a[1], a[2] + .08) + back * .06, back)[0]))
     lines_[k] = dict(p=np.round(q, 3).tolist(), v=seen)
-bpy.data.objects['graph'].hide_viewport = False
-json.dump(dict(box=BOX, lines=lines_, nodes=[[*spot(i), GZ, RB[BIG[i][2]]] for i in range(len(BIG))], src=SRC, y1=IY1, z=Z), open(OUT + '.json', 'w'))
+json.dump(dict(box=BOX, lines=lines_, nodes=[[*spot(i), GZ, RB[BIG[i][2]]] for i in range(len(BIG))], later=LATER, ties=TIES, come=COME, go=GO, route=ROUTE, src=SRC, front=[IY1, Z], proof=PROOF, time=[T0, T1, C + GH, GZ], chip=[AX, AY, Z + .35], screen=[C - .72, C - .72, DZ + 1.17]), open(OUT + '.json', 'w'))
 
 bpy.ops.render.render(write_still=True)

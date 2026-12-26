@@ -2,8 +2,9 @@ import { CalendarDays, Check, FileText, Folder, Inbox, Laptop, MessagesSquare, P
 import { AppWindow } from "@/components/site/AppWindow"
 import { broad, Footer, Nav, page } from "@/components/site/Layout"
 import { BoundaryPicture, LivePicture, VisitPicture } from "@/components/site/StepPictures"
+import { Stage } from "@/components/site/Stage"
 import { ButtonLink } from "@/components/site/ui"
-import { Universe } from "@/components/site/Universe"
+import world from "@/assets/system/world.webp"
 import { cn } from "@/lib/utils"
 
 /* Wording is verbatim from the original site (main: pages/enterprise/index.html). */
@@ -66,10 +67,7 @@ export function Why() {
           <div className={cn(broad, "mt-12 lg:mt-16")}>
             {/* a screen, with the program open on it */}
             <div className="mx-auto max-w-[1200px] rounded-[22px] bg-[#0b0d11] p-1.5 shadow-[0_0_0_1px_#23272e,0_48px_96px_-40px_rgb(15_18_23/0.45)] sm:rounded-[30px] sm:p-3">
-              <div className="relative overflow-hidden rounded-[17px] px-2.5 py-6 sm:rounded-[20px] sm:px-10 sm:py-14 lg:px-20 lg:py-[72px]">
-                <Universe camera={{ zoom: 6.4, offset: [0.3, 0.12], tilt: -0.8 }} />
-                <AppWindow className="relative" />
-              </div>
+              <Stage className="rounded-[17px] px-2.5 py-6 sm:rounded-[20px] sm:px-10 sm:py-14 lg:px-20 lg:py-[72px]"><AppWindow className="relative" /></Stage>
             </div>
           </div>
           <div className={cn(page, "mt-16 grid gap-5 lg:mt-24 lg:grid-cols-2 lg:gap-6")}>
@@ -120,15 +118,17 @@ export function Why() {
 
         {/* 5: get early access */}
         <section className={cn(broad, "pb-6")} aria-labelledby="cta-title">
-          <div className="relative overflow-hidden rounded-[24px] bg-night text-white">
-            <Universe camera={{ zoom: 3.6, offset: [0.5, -0.05], tilt: -0.7 }} className="opacity-90" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-night/90 via-night/40 to-transparent" />
-            <div className="relative px-7 py-24 sm:px-14 lg:px-24 lg:py-36">
+          <Stage light="72% 50%" className="rounded-[24px]">
+            <div className="relative px-7 pt-14 sm:px-14 lg:px-24 lg:py-36">
               <h2 id="cta-title" className="t-h2">Get early access</h2>
-              <p className="t-lead mt-4 text-white/75">Tell us what you want Schwerkraft to remember.</p>
-              <ButtonLink href="/access/" look="light" className="mt-9">Get Access</ButtonLink>
+              <p className="t-lead mt-4">Tell us what you want Schwerkraft to remember.</p>
+              <ButtonLink href="/access/" className="mt-9">Get Access</ButtonLink>
             </div>
-          </div>
+            {/* the knowledge graph from close by */}
+            <div className="relative h-56 sm:h-96 max-lg:overflow-hidden max-lg:mask-t-from-80% lg:mask-b-from-75% lg:absolute lg:inset-y-0 lg:right-0 lg:-z-[1] lg:h-auto lg:w-[56%] xl:w-[60%]">
+              <img src={world} alt="" loading="lazy" className="absolute top-1/2 left-1/2 w-[170%] max-w-none -translate-x-[51.8%] -translate-y-[41.5%]" />
+            </div>
+          </Stage>
         </section>
       </main>
       <Footer line="© 2025 Schwerkraft. Database on your device. GDPR compliant." />

@@ -28,7 +28,7 @@ export function AppWindow({ className }: { className?: string }) {
   const line = (on: boolean) => cn("flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors", on ? "bg-blue-soft" : "hover:bg-surface")
 
   return (
-    <div className={cn("overflow-hidden rounded-[14px] bg-white text-ink shadow-[0_0_0_1px_rgb(15_18_23/0.1),0_32px_80px_-16px_rgb(0_0_0/0.55)]", className)}>
+    <div className={cn("overflow-hidden rounded-[14px] bg-white text-ink shadow-[0_0_0_1px_rgb(15_18_23/0.1),0_24px_60px_-20px_rgb(15_18_23/0.28)]", className)}>
       <div className="relative flex h-11 items-center border-b border-line bg-[#fafbfc] px-4">
         <span className="flex gap-2" aria-hidden>{[0, 1, 2].map((i) => <i key={i} className="size-[11px] rounded-full bg-[#d5dae0]" />)}</span>
         <span className="absolute inset-0 flex items-center justify-center gap-2 text-[13px] font-medium text-ink-2"><RookMark className="h-3 w-auto" />Schwerkraft</span>

@@ -1,6 +1,7 @@
-import { Story } from "@/components/site/Story"
-import { Footer, Nav, page } from "@/components/site/Layout"
+import { broad, Footer, Nav, page } from "@/components/site/Layout"
+import { System } from "@/components/site/System"
 import { ButtonLink } from "@/components/site/ui"
+import { NAMES } from "@/data/names"
 import { cn } from "@/lib/utils"
 
 export function Home() {
@@ -9,6 +10,7 @@ export function Home() {
       <Nav current="home" />
       <main id="main">
         <section className={cn(page, "flex flex-col items-center pt-28 pb-10 text-center sm:pt-32 lg:pb-12")} aria-labelledby="hero-title">
+          <p className="mb-5 text-[18px] leading-[1.35] font-medium tracking-[-0.014em] text-ink-2 sm:mb-6 sm:text-[clamp(20px,1.8vw,26px)]">Specialized software for: <span className="whitespace-nowrap text-ink">commercial negotiations and disputes</span></p>
           <h1 id="hero-title" className="t-display max-w-[13em]">Intelligence without surrendering your data.</h1>
           <p className="t-lead mt-6 max-w-[40em] text-balance">
             When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.
@@ -19,7 +21,9 @@ export function Home() {
           </div>
         </section>
 
-        <Story />
+        <section id="demo" className={cn(broad, "scroll-mt-3")} aria-label={NAMES.parts.join(", ")}>
+          <System names={NAMES} className="max-sm:px-3" />
+        </section>
 
         <section className={cn(page, "relative z-10 bg-white py-20 lg:py-32")} aria-labelledby="founder-teaser">
           <div className="grid overflow-hidden rounded-[24px] bg-surface lg:grid-cols-[5fr_7fr]">

@@ -7,10 +7,7 @@ export type Finding = { title: string; detail: string; sources: string[] }
 export type Scenario = { id: string; question: string; findings: Finding[]; people: Person[]; evidence: Source[] }
 
 export const scenarios = raw as unknown as Scenario[]
-export const LABELS: Record<string, string> = { "law-firm-germany": "Law firm", "boutique-ma-advisory": "M&A advisor", "commercial-mediation": "Mediator" }
 
-const ONE: Record<SourceType, string> = { email: "email", pdf: "document", calendar: "meeting", call: "call note", note: "note" }
-export const countOf = (n: number, type: SourceType) => `${n} ${ONE[type]}${n === 1 ? "" : "s"}`
 export const initials = (name: string) => name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()
 
 export type Link = { a: string; b: string; sources: string[] }

@@ -1,28 +1,24 @@
-"""Turns the renders into what the page loads. Usage: finish.py RENDERFOLDER WEBFOLDER"""
+"""Turns the renders into what the page loads: the picture at rest, and two thin pictures with only what lights up. Usage: finish.py RENDERFOLDER WEBFOLDER"""
 import sys, json, numpy as np
 from PIL import Image
-from scipy.ndimage import maximum_filter
+from scipy.ndimage import maximum_filter, gaussian_filter
 src, web = sys.argv[1], sys.argv[2]
+CROPS = dict(learn=(.32, .24, .73, .56), ask=(.42, 0, .94, .93))          # the same numbers as in render.sh
 load = lambda n: np.asarray(Image.open(f'{src}/{n}.png').convert('RGBA')).astype(np.float32) / 255
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
-a = load('a'); h, w = a.shape[:2]
-def put(crop, x0, y0):                                              # a cropped render back at its place
-    x, y = round(x0 * w), round(y0 * h); return x, y, crop.shape[1], crop.shape[0]
-b = load('b'); x, y, bw, bh = put(b, .33, .2); sl = np.s_[y:y + bh, x:x + bw]
-def shade(q, ox=0, oy=0):                                           # the shadow on the floor: lighter, a little blue, gone before the edge
-    rgb, al = q[..., :3], q[..., 3]; lum = rgb.max(-1); near = maximum_filter(np.where(al > .995, lum, 0), 5)
-    c = np.where(al > .995, 1, np.where(near > .15, np.clip(lum * al / np.maximum(near, .15), 0, al), al * step(.85, .99, al)))          # how much of the point is island, the rest is floor
-    rows = (np.arange(q.shape[0]) + oy)[:, None] / h; low = step(.36, .44, rows); c = c * low + al * step(.03, .12, al) * (1 - low)                          # no floor up there: thin lines of the graph stay whole
-    floor = np.clip((al - c) / np.maximum(1 - c, 1e-3), 0, 1) * (c < .999); yy, xx = np.mgrid[0:q.shape[0], 0:q.shape[1]]; u, v = (xx + ox) / w, (yy + oy) / h
-    s = floor * .34 * step(0, .09, u) * step(0, .09, 1 - u) * step(0, .07, 1 - v) * (1 - c); part = rgb * np.where(al > .995, 1, al)[..., None] * (c > 0)[..., None]
-    return np.concatenate([part + np.array([.10, .18, .36], np.float32) * s[..., None], (c + s)[..., None]], -1).astype(np.float32)
-pa, pb = shade(a), shade(b, x, y); SEE = .3                   # how far one sees through the plate
-pa[sl] = pa[sl] * (1 - SEE) + pb * SEE
-al = pa[..., 3:]; out = np.concatenate([pa[..., :3] / np.maximum(al, 1e-4), al], -1)
-img = lambda q: Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype('uint8'))
-img(out).save(f'{web}/world.webp', quality=86, alpha_quality=90, method=6)
-g = load('g'); x, y, gw, gh = put(g, .72, .62); base = a[y:y + gh, x:x + gw]; diff = step(.01, .09, np.abs(g[..., :3] - base[..., :3]).max(-1, keepdims=True)) * g[..., 3:]
-yy, xx = np.mgrid[0:gh, 0:gw]; diff = diff * (step(0, .12, xx / gw) * step(0, .12, 1 - xx / gw) * step(0, .12, yy / gh) * step(0, .12, 1 - yy / gh))[..., None]
-img(np.concatenate([g[..., :3], diff], -1)).save(f'{web}/brain.webp', quality=80, alpha_quality=80, method=6)
-d = json.load(open(f'{src}/a.png.json')); d.pop('brain'); d['nodes'] = np.round(d['nodes'], 3).tolist(); d['src'] = np.round(d['src'], 3).tolist()
-json.dump(d, open(f'{web}/lines.json', 'w'), separators=(',', ':'))
+save = lambda q, n, k: Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype('uint8')).save(f'{web}/{n}.webp', quality=k, alpha_quality=90, method=6)
+base = load('base'); h, w = base.shape[:2]
+def shade(q, ox=0, oy=0):
+    """the shadow on the floor becomes lighter, a little blue, and is gone before the edge"""
+    rgb, al = q[..., :3], q[..., 3]; lum = rgb.max(-1); near = maximum_filter(np.where(al > .995, lum, 0), 5); v = (np.arange(q.shape[0]) + oy)[:, None] / h; u = (np.arange(q.shape[1]) + ox)[None] / w
+    c = np.where(al > .995, 1, np.where(near > .15, np.clip(lum * al / np.maximum(near, .15), 0, al), al * step(.85, .99, al)))          # how much of the point is an object, the rest is floor
+    low = step(.55, .62, v); c = c * low + al * step(.03, .12, al) * (1 - low)                                                      # no floor up there: thin lines stay whole
+    s = np.clip((al - c) / np.maximum(1 - c, 1e-3), 0, 1) * (c < .999) * .34 * step(0, .09, u) * step(0, .09, 1 - u) * step(0, .03, 1 - v) * (1 - c); s = np.maximum(s - .014, 0); part = rgb * np.where(al > .995, 1, al)[..., None] * (c > 0)[..., None]
+    out = np.concatenate([part + np.array([.10, .18, .36], np.float32) * s[..., None], (c + s)[..., None]], -1); out[..., :3] /= np.maximum(out[..., 3:], 1e-4); return out.astype(np.float32)
+flat = shade(base); save(flat, 'world', 86)
+for name, (x0, y0, x1, y1) in CROPS.items():
+    q = load(name); x, y = round(x0 * w), round(y0 * h); H, W = q.shape[:2]; a = base[y:y + H, x:x + W]; q, a = q[:a.shape[0], :a.shape[1]], a
+    diff = np.abs(q[..., :3] * q[..., 3:] - a[..., :3] * a[..., 3:]).max(-1); mask = step(.05, .11, gaussian_filter(diff, .7)); mask = np.clip(gaussian_filter(maximum_filter(mask, 3), .6), 0, 1); lit = shade(q, x, y); lit[..., 3] *= mask; save(lit, name, 84)
+d = json.load(open(f'{src}/base.png.json')); rnd = lambda v: [rnd(q) for q in v] if isinstance(v, list) else round(v, 3)
+for k in ('nodes', 'src', 'front', 'proof', 'time', 'chip', 'screen'): d[k] = rnd(d[k])
+d['crops'] = CROPS; json.dump(d, open(f'{web}/lines.json', 'w'), separators=(',', ':'))

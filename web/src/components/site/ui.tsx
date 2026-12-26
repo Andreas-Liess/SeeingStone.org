@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 
 /* The small parts every page is made of. They are shown on their own, in every state, on the page pages/Components.tsx. */
 
-type ButtonProps = { children: React.ReactNode; look?: "ink" | "line" | "light"; size?: "lg" | "md"; arrow?: boolean; className?: string; "data-show"?: string }
-const look = (p: ButtonProps) => cn("btn", p.look === "line" && "btn-line", p.look === "light" && "btn-light", p.size === "md" && "btn-md", p.className)
+type ButtonProps = { children: React.ReactNode; look?: "ink" | "line"; size?: "lg" | "md"; arrow?: boolean; className?: string; "data-show"?: string }
+const look = (p: ButtonProps) => cn("btn", p.look === "line" && "btn-line", p.size === "md" && "btn-md", p.className)
 
 export function ButtonLink({ href, ...p }: ButtonProps & { href: string }) {
   return <a href={href} className={look(p)} data-show={p["data-show"]}>{p.children}{p.arrow && <ArrowRight className="go" aria-hidden />}</a>

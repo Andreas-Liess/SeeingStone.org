@@ -5,7 +5,6 @@ from mathutils import Matrix, Vector
 
 WORK = os.environ.get('SYSTEM_WORK', '/tmp/system')      # where brain.py left the brain and the letters
 FONT = {}
-DRAFT = 'DRAFT' in os.environ; KEEP = ('#0b5ce2', '#3b7bff', '#1a56db')      # DRAFT: everything grey except the blue
 B = lambda x, y, z: Vector((y, x, z))
 def lin(h):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
@@ -13,7 +12,6 @@ def lin(h):
 MATS = {}
 def mat(name, color, rough=.45, coat=0., glow=0., alpha=1., trans=0., spec=.4, metal=0.):
     if name in MATS: return MATS[name]
-    if DRAFT and color.lower() not in KEEP: r, g, b, _ = lin(color); q = (.3 * r + .59 * g + .11 * b) ** .4545; q = .5 + .42 * q if q > .25 else .3; color = '#' + f'{round(q * 255):02x}' * 3      # grey layout
     m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']
     p.inputs['Base Color'].default_value = lin(color); p.inputs['Roughness'].default_value = rough
     p.inputs['Coat Weight'].default_value = coat; p.inputs['Coat Roughness'].default_value = .12

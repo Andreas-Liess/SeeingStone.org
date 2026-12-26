@@ -1,18 +1,9 @@
 import { page } from "@/components/site/Layout"
 import { System } from "@/components/site/System"
+import { NAMES } from "@/data/names"
 import { cn } from "@/lib/utils"
 
-/* For review only: the system picture on its own. All names are working titles. */
+/* For review only: the system picture on its own. */
 export function Picture() {
-  return (
-    <main className={cn(page, "py-6 lg:py-10")}>
-      <div className="rounded-2xl bg-[radial-gradient(ellipse_at_50%_52%,#e9edf4_0%,#f1f4f8_55%,#f7f8fa_100%)] p-3 sm:p-6 lg:px-10 lg:pt-8 lg:pb-3">
-        <System
-          titles={{ inputs: "Data inputs", database: "Database", learning: "Continuous learning", graph: "Knowledge graph", decision: "Decision" }}
-          sections={["As it came", "In order"]}
-          sources={["Email", "Calendar", "PDFs", "Contracts", "Business cards", "Paper"]}
-        />
-      </div>
-    </main>
-  )
+  return <main className={cn(page, "py-6 lg:py-10")}><System names={NAMES} /></main>
 }

@@ -12,7 +12,6 @@
   --color-ink-3: #646c78;
   --color-line: #e3e6ea;
   --color-surface: #f5f6f8;
-  --color-night: #04060a;
   --color-blue: #1a56db;
   --color-blue-soft: #edf3fe;
   --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
@@ -47,15 +46,11 @@
   }
   .btn-md { height: 40px; padding: 0 18px; font-size: 15px; }
   .btn-line { --bg: #fff; --fg: var(--color-ink); --edge: #d3d8de; }
-  .btn-light { --bg: #fff; --fg: var(--color-ink); }
   .btn:hover, .btn[data-show="hover"] { --bg: #2b313a; }
   .btn-line:hover, .btn-line[data-show="hover"] { --bg: var(--color-surface); --edge: #b9c0c9; }
-  .btn-light:hover, .btn-light[data-show="hover"] { --bg: #e6eaf0; }
   .btn:active, .btn[data-show="pressed"] { transform: scale(0.975); --bg: #000; }
   .btn-line:active, .btn-line[data-show="pressed"] { --bg: #e9ecf0; }
-  .btn-light:active, .btn-light[data-show="pressed"] { --bg: #d6dce5; }
   .btn:focus-visible, .btn[data-show="focus"] { outline: 2px solid var(--color-blue); outline-offset: 3px; }
-  .btn-light:focus-visible, .btn-light[data-show="focus"] { outline-color: #fff; }
   .btn .go { width: 16px; height: 16px; margin-right: -4px; stroke-width: 2; transition: transform 220ms var(--ease-out-soft); }
   .btn:hover .go, .btn[data-show="hover"] .go { transform: translateX(3px); }
 

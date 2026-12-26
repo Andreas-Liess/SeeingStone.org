@@ -14,7 +14,6 @@ const COLOURS = [
   { name: "Line", hex: "#E3E6EA", use: "Edges" },
   { name: "Surface", hex: "#F5F6F8", use: "Quiet areas" },
   { name: "Blue", hex: "#1A56DB", use: "Only what is chosen or can be used", on: "6.2 : 1 on white" },
-  { name: "Night", hex: "#04060A", use: "Only behind the universe" },
 ]
 const TYPE = [["t-display", "Display", "80 / 83"], ["t-h1", "Title", "64 / 68"], ["t-h2", "Section", "52 / 57"], ["t-h3", "Step", "26 / 32"], ["t-lead", "Lead", "21 / 32"], ["", "Text", "17 / 26"]]
 const STATES = [undefined, "hover", "focus", "pressed"]
@@ -31,7 +30,7 @@ export function Components() {
     <main className={cn(page, "py-16")}>
       <h1 className="t-h1 mb-12">Components</h1>
       <Part name="Colours">
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
           {COLOURS.map((c) => <li key={c.name}><span className="block h-24 rounded-2xl shadow-[inset_0_0_0_1px_rgb(15_18_23/0.08)]" style={{ background: c.hex }} /><p className="mt-3 text-[15px] font-medium">{c.name}</p><p className={tag}>{c.hex}</p><p className={tag}>{c.use}</p>{c.on && <p className={tag}>{c.on}</p>}</li>)}
         </ul>
       </Part>
@@ -45,7 +44,6 @@ export function Components() {
           {STATES.map((s) => <Button key={`b${s}`} data-show={s} look="line">Security Architecture</Button>)}
           {STATES.map((s) => <span key={`c${s}`}><Button data-show={s} size="md">Get Access</Button></span>)}
         </div>
-        <div className="mt-6 inline-grid grid-cols-[repeat(4,auto)] gap-8 rounded-[20px] bg-night p-7">{STATES.map((s) => <Button key={`d${s}`} data-show={s} look="light">Get Access</Button>)}</div>
       </Part>
       <Part name="Choice"><Segments label="Choice" value={choice} onChange={setChoice} options={[{ id: "a", label: "Law firm" }, { id: "b", label: "M&A advisor" }, { id: "c", label: "Mediator" }]} /></Part>
       <Part name="Fields">
