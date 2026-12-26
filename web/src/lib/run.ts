@@ -65,7 +65,7 @@ export function run(root: HTMLElement, still: boolean) {
     // the words beside each layer light up once the email has got that far
     const known = (name: string, a: number, b: number) => show(name, 0.2 + 0.8 * step(a, b) * out)
     known("known-kept", 2.3, 2.8); known("known-read", 4.4, 5.3); known("known-linked", 7.2, 7.9)
-    show("answer", step(8.45, 8.85) * out); show("waiting", 1 - step(8.2, 8.45) * out)
+    show("answer", step(8.45, 8.85) * out); show("waiting", 1 - step(8.2, 8.45) * (1 - step(13.8, 14.2)))
   }
 
   if (still) { parcels(0); climb(0.6); scene(8.85, mix(...LINK, DRAWN), DRAWN, 1); each("card", (el) => { el.style.boxShadow = "none" }); return () => {} }
