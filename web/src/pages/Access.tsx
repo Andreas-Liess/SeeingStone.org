@@ -24,7 +24,7 @@ export function Access() {
     <>
       <Nav current="access" />
       <main id="main" className="relative overflow-hidden">
-        <GravityField ink="#1d3326" brass="#a87722" zoom={3.1} offset={[-0.62, -0.42]} className="max-lg:hidden" />
+        <GravityField alone ink="#1d3326" brass="#a87722" zoom={3.1} offset={[-0.62, -0.42]} className="max-lg:hidden" />
         <div className={cn(wide, "relative grid gap-12 pt-32 pb-20 lg:min-h-svh lg:grid-cols-2 lg:gap-20 lg:pt-40 lg:pb-28")}>
           <div>
             <h1 className="text-[clamp(52px,8.2vw,150px)] leading-[0.88] tracking-[-0.055em]">Get Early Access</h1>

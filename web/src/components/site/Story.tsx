@@ -21,11 +21,11 @@ function touched(graph: Graph, finding: Scenario["findings"][number] | undefined
 function sceneFor(step: number, graph: Graph, s: Scenario, person: string | null): Scene {
   const W = window.innerWidth, H = window.innerHeight, phone = W < 1024
   const fit = phone ? Math.min(1, W / H / 1.02) : Math.min(1, W / H / 1.55)
-  if (step === 0) return galaxy(phone ? { zoom: 2.5 * Math.min(1, W / H + 0.25), offset: [0.1, 0.42] } : { zoom: 3.5, offset: [0.12, 0.3] })
+  if (step === 0) return galaxy(phone ? { zoom: 2.5 * Math.min(1, W / H + 0.25), offset: [0.1, 0.42] } : { zoom: 3.1, offset: [0.26, 0.32] })
 
   const index = new Map(graph.nodes.map((n, i) => [n.id, i]))
   const R = 1.62
-  const masses = graph.nodes.map((n) => [n.x * R, n.id === graph.you ? 0 : Math.sin(n.x * 5 + n.y * 3) * 0.1, -n.y * R, n.id === graph.you ? 0.3 : 0.14 + 0.012 * n.sources.length])
+  const masses = graph.nodes.map((n) => [n.x * R, n.id === graph.you ? 0 : Math.sin(n.x * 5 + n.y * 3) * 0.1, -n.y * R, n.id === graph.you ? 0.56 : 0.27 + 0.013 * n.sources.length])
   const finding = s.findings[step - 2]
   const { links: lit, people } = touched(graph, finding, person)
   const quiet = !finding && !person
@@ -39,9 +39,10 @@ function sceneFor(step: number, graph: Graph, s: Scenario, person: string | null
     tones: graph.nodes.map((n) => [people.has(n.id) ? 0.95 : 0.22, 0]),
     yaw: finding ? [0.14, -0.12, 0.08][step - 2] : 0,
     tilt: -1.05,
-    zoom: 3.6 * fit * (person ? 1.35 : finding ? (phone ? 0.88 : 1.08) : 1),
+    zoom: 3.6 * fit * (person ? 1.35 : finding ? (phone ? 0.78 : 1.08) : 1),
     look,
-    offset: phone ? [0, finding ? 0.45 : 0.36] : person ? [0.2, 0.2] : [0.39, -0.03],
+    far: 0.35,
+    offset: phone ? [0, finding ? 0.51 : 0.36] : person ? [0.2, 0.2] : [0.39, -0.03],
   }
 }
 
@@ -82,7 +83,7 @@ export function Story({ children }: { children: React.ReactNode }) {
         const { x, y, radius } = place(i)
         const half = label.offsetWidth / 2
         const left = Math.max(half + 8, Math.min(canvas.current!.clientWidth - half - 8, x))
-        label.style.transform = `translate(${left.toFixed(1)}px, ${(y + radius * 0.8 + 6).toFixed(1)}px) translateX(-50%)`
+        label.style.transform = `translate(${left.toFixed(1)}px, ${(y + radius * 0.5 + 6).toFixed(1)}px) translateX(-50%)`
       }),
     })
     field.current = gravity

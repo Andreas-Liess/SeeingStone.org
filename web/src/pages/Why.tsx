@@ -54,7 +54,7 @@ export function Why() {
         {/* 2: your PC, for you and for small teams */}
         <section id="security" className="relative overflow-hidden bg-[var(--deep)] text-white" aria-labelledby="pc-title">
           <div className="relative flex min-h-[92svh] flex-col justify-end">
-            <GravityField ink="#dfe9d8" brass="#e0b365" zoom={3.9} offset={[0.35, 0.3]} tilt={-0.62} yaw={0.9} />
+            <GravityField dark ink="#dfe9d8" brass="#e0b365" zoom={3.5} offset={[0.36, 0.34]} tilt={-0.78} yaw={0.3} />
             <div className={cn(wide, "relative w-full pt-40 pb-14 lg:pb-20")}>
               <h2 id="pc-title" className={cn(title, "max-w-[15ch]")}>Your PC becomes the place where business memory lives.</h2>
               <p className="mt-8 text-[19px] leading-[1.5] text-white/80 lg:text-[23px]">

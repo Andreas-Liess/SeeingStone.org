@@ -13,7 +13,9 @@ export function Home() {
               <h1 id="hero-title" className="text-[clamp(44px,7.5vw,136px)] leading-[0.92] tracking-[-0.055em]">
                 Intelligence without surrendering your data.
               </h1>
-              <div>
+              <div className="relative">
+                {/* keeps the stars out of the small text */}
+                <div aria-hidden className="absolute -inset-4 -z-10 rounded-[40px] bg-white/85 blur-2xl" />
                 <p className="text-[17px] leading-[1.5] lg:text-[19px]">
                   When employees leave, their relationships and agreements stay with you. Schwerkraft finds the relationships hidden in your emails and documents, keeping 100% of your data on your own servers.
                 </p>
